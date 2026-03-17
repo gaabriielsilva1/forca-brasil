@@ -19,10 +19,20 @@ const Footer = () => {
         <div>
           <h4 className="text-sm font-bold text-white uppercase mb-4 tracking-wider">Navegação Rápida</h4>
           <ul className="space-y-2 text-sm font-medium text-gray-400">
-            <li><Link to="/" className="hover:text-militar transition-colors">Início</Link></li>
-            <li><Link to="/catalogo" className="hover:text-militar transition-colors">Catálogo Completo</Link></li>
-            <li><Link to="/carrinho" className="hover:text-militar transition-colors">Seu Carrinho</Link></li>
-            <li><Link to="/login" className="hover:text-militar transition-colors">Minha Conta</Link></li>
+            <li><Link to="/" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Início</Link></li>
+            <li><Link to="/catalogo" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Catálogo Completo</Link></li>
+            <li><Link to="/carrinho" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Seu Carrinho</Link></li>
+            <li><Link to="/login" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Minha Conta</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-bold text-white uppercase mb-4 tracking-wider">Atendimento & Políticas</h4>
+          <ul className="space-y-2 text-sm font-medium text-gray-400">
+            <li><Link to="/politicas?tab=termos" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Termos de Uso</Link></li>
+            <li><Link to="/politicas?tab=privacidade" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Privacidade & LGPD</Link></li>
+            <li><Link to="/politicas?tab=devolucoes" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Trocas e Devoluções</Link></li>
+            <li><a href="https://wa.me/5548999999999" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors">WhatsApp de Suporte</a></li>
           </ul>
         </div>
 
@@ -44,8 +54,13 @@ const Footer = () => {
           </form>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 text-center text-xs font-bold uppercase tracking-wider text-gray-500">
-        &copy; {new Date().getFullYear()} Força Brasil Militar. Todos os direitos reservados.
+      <div className="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold uppercase tracking-wider text-gray-500">
+        <span>&copy; {new Date().getFullYear()} Força Brasil Militar. Todos os direitos reservados.</span>
+        <div className="flex gap-4">
+          <Link to="/politicas?tab=termos" onClick={() => window.scrollTo(0, 0)} className="hover:text-gray-300 transition-colors">Termos</Link>
+          <Link to="/politicas?tab=privacidade" onClick={() => window.scrollTo(0, 0)} className="hover:text-gray-300 transition-colors">Privacidade</Link>
+          <Link to="/politicas?tab=devolucoes" onClick={() => window.scrollTo(0, 0)} className="hover:text-gray-300 transition-colors">Devoluções</Link>
+        </div>
       </div>
     </footer>
   );

@@ -1,11 +1,12 @@
 import React from 'react';
-import { Trash2, ShoppingCart, ArrowRight } from 'lucide-react';
+import { Trash2, ShoppingCart, ArrowRight, AlertTriangle } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 
 const Cart = () => {
   const { cartItems, removerDoCarrinho, updateQuantity, cartTotal } = useShop();
+  const hasControlledItems = cartItems.some(item => item.isControlled);
 
   return (
     <div className="bg-superficie flex-1 py-12">
@@ -15,6 +16,21 @@ const Cart = () => {
            <ShoppingCart size={32} className="text-militar" />
            <h1 className="text-3xl font-black uppercase text-gray-900">Carrinho de Compras</h1>
         </div>
+
+        {/* PCE Warning */}
+        {hasControlledItems && (
+          <div className="mb-6 bg-amber-50 border border-amber-300 border-l-4 border-l-amber-500 p-4 flex gap-3 items-start">
+            <AlertTriangle className="text-amber-500 shrink-0 mt-0.5" size={20} />
+            <div>
+              <h3 className="text-amber-800 font-black text-[10px] uppercase tracking-widest mb-1">
+                🔒 Produtos Controlados (PCE) no seu carrinho
+              </h3>
+              <p className="text-amber-700 text-[10px] font-bold leading-relaxed uppercase">
+                Um ou mais itens exigem verificação de documentação (RG, CR ou Funcional). Nossa equipe entrará em contato via WhatsApp após o pagamento para validação. Sem validação, o produto não será despachado e o valor será reembolsado.
+              </p>
+            </div>
+          </div>
+        )}
         
         {cartItems.length === 0 ? (
           <div className="bg-white p-16 rounded-sm shadow-sm border border-gray-200 text-center flex flex-col items-center">

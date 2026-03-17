@@ -13,6 +13,10 @@ const Catalog = () => {
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedSubCategory, setSelectedSubCategory] = useState('');
   const [maxPrice, setMaxPrice] = useState(1000);
+  const [showOnlyControlled, setShowOnlyControlled] = useState(false);
+  const [hideControlled, setHideControlled] = useState(false);
+  const [sortOrder, setSortOrder] = useState('featured');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [sizeModal, setSizeModal] = useState({ isOpen: false, product: null });
   const [isLoading, setIsLoading] = useState(true);
   
@@ -53,18 +57,34 @@ const Catalog = () => {
     setSelectedCategory('');
     setSelectedSubCategory('');
     setMaxPrice(1000);
+    setShowOnlyControlled(false);
+    setHideControlled(false);
     setSearchTerm('');
+    setSortOrder('featured');
   };
 
   const filteredProducts = useMemo(() => {
-    return mockData.filter(product => {
+    let result = mockData.filter(product => {
       const matchSearch = searchTerm === '' || product.name.toLowerCase().includes(searchTerm.toLowerCase());
       const matchCat = selectedCategory === '' || product.category === selectedCategory;
       const matchSub = selectedSubCategory === '' || product.subCategory === selectedSubCategory;
       const matchPrice = product.price <= maxPrice;
-      return matchSearch && matchCat && matchSub && matchPrice;
+      
+      const matchPCE = 
+        (!showOnlyControlled || product.isControlled) && 
+        (!hideControlled || !product.isControlled);
+
+      return matchSearch && matchCat && matchSub && matchPrice && matchPCE;
     });
-  }, [selectedCategory, selectedSubCategory, maxPrice, searchTerm]);
+
+    // Sort Logic
+    if (sortOrder === 'price-low') result.sort((a, b) => a.price - b.price);
+    if (sortOrder === 'price-high') result.sort((a, b) => b.price - a.price);
+    if (sortOrder === 'name-az') result.sort((a, b) => a.name.localeCompare(b.name));
+    if (sortOrder === 'name-za') result.sort((a, b) => b.name.localeCompare(a.name));
+
+    return result;
+  }, [selectedCategory, selectedSubCategory, maxPrice, searchTerm, showOnlyControlled, hideControlled, sortOrder]);
 
   // Simulação de carregamento para demonstrar os Skeletons
   useEffect(() => {
@@ -80,9 +100,14 @@ const Catalog = () => {
     <div className="bg-white flex-1 py-10">
       <div className="max-w-[1400px] mx-auto px-4 flex flex-col md:flex-row gap-12">
         
-        {/* Sidebar - Clean List Style with Subs */}
-        <aside className="w-full md:w-56 flex-shrink-0">
-          <div className="sticky top-28">
+        {/* Sidebar - Collapsible on Mobile */}
+        <aside className={`${isSidebarOpen ? 'block' : 'hidden'} md:block w-full md:w-56 flex-shrink-0 transition-all duration-300`}>
+          <div className="sticky top-28 bg-white p-4 md:p-0 border border-gray-100 md:border-none shadow-lg md:shadow-none mb-8 md:mb-0">
+            <div className="flex justify-between items-center md:hidden mb-6">
+               <h2 className="text-sm font-black text-gray-900 uppercase tracking-widest">Filtros</h2>
+               <button onClick={() => setIsSidebarOpen(false)} className="text-gray-400"><XCircle size={24} /></button>
+            </div>
+
             <h2 className="text-sm font-black text-gray-900 uppercase mb-6 tracking-widest border-b border-gray-100 pb-2">
               Categorias
             </h2>
@@ -104,7 +129,6 @@ const Catalog = () => {
                     {cat}
                   </button>
                   
-                  {/* Subcategories visible only when parent is selected */}
                   {selectedCategory === cat && (
                     <div className="ml-4 space-y-2 border-l border-gray-100 pl-4 py-1">
                       {categoryConfig[cat].map(sub => (
@@ -120,6 +144,39 @@ const Catalog = () => {
                   )}
                 </div>
               ))}
+            </div>
+
+            {/* PCE FILTER - THE "MUITO MAIS FILTRADO" PART */}
+            <div className="mt-12">
+              <h2 className="text-sm font-black text-gray-900 uppercase mb-6 tracking-widest border-b border-gray-100 pb-2">
+                Restrição (PCE)
+              </h2>
+              <div className="space-y-3 px-1">
+                <label className="flex items-center gap-2 cursor-pointer group">
+                  <input 
+                    type="checkbox" 
+                    checked={showOnlyControlled} 
+                    onChange={() => {
+                      setShowOnlyControlled(!showOnlyControlled);
+                      if (!showOnlyControlled) setHideControlled(false);
+                    }}
+                    className="w-4 h-4 accent-militar"
+                  />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 group-hover:text-militar">Apenas Controlados</span>
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer group">
+                  <input 
+                    type="checkbox" 
+                    checked={hideControlled} 
+                    onChange={() => {
+                      setHideControlled(!hideControlled);
+                      if (!hideControlled) setShowOnlyControlled(false);
+                    }}
+                    className="w-4 h-4 accent-escarlate"
+                  />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 group-hover:text-escarlate">Esconder Controlados</span>
+                </label>
+              </div>
             </div>
 
             <div className="mt-12">
@@ -143,7 +200,7 @@ const Catalog = () => {
               </div>
             </div>
 
-            {(selectedCategory || maxPrice < 1000 || searchTerm) && (
+            {(selectedCategory || maxPrice < 1000 || searchTerm || showOnlyControlled || hideControlled) && (
               <button 
                 onClick={clearFilters} 
                 className="mt-10 w-full flex items-center justify-center gap-2 text-[10px] font-black text-gray-400 hover:text-escarlate transition-colors uppercase tracking-widest border border-gray-200 py-3 rounded-none"
@@ -156,13 +213,33 @@ const Catalog = () => {
 
         {/* Content */}
         <main className="flex-1">
-          <div className="flex justify-between items-center mb-8 border-b border-gray-100 pb-4">
-             <span className="text-gray-400 font-bold text-[10px] uppercase tracking-widest">
-               {searchTerm && <strong className="text-militar">Resultado para: "{searchTerm}" <span className="mx-2">|</span> </strong>}
-               {filteredProducts.length} itens encontrados
-             </span>
-             <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-               Ordenar por: <span className="text-gray-800 cursor-pointer hover:text-militar ml-1">Destaques</span>
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 border-b border-gray-100 pb-4 gap-4">
+             <div className="flex items-center gap-4">
+               <button 
+                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                 className="flex items-center gap-2 bg-gray-900 text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-militar transition-colors shrink-0"
+               >
+                 <Filter size={14} /> 
+                 {isSidebarOpen ? 'Fechar Filtros' : 'Abrir Filtros'}
+               </button>
+               <span className="text-gray-400 font-bold text-[10px] uppercase tracking-widest">
+                 {searchTerm && <strong className="text-militar">Resultado para: "{searchTerm}" <span className="mx-2">|</span> </strong>}
+                 {filteredProducts.length} itens encontrados
+               </span>
+             </div>
+             <div className="flex items-center text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+               Ordenar por: 
+               <select 
+                 value={sortOrder} 
+                 onChange={(e) => setSortOrder(e.target.value)}
+                 className="bg-transparent text-gray-800 outline-none cursor-pointer hover:text-militar ml-1 font-black uppercase"
+               >
+                 <option value="featured">Destaques</option>
+                 <option value="price-low">Menor Preço</option>
+                 <option value="price-high">Maior Preço</option>
+                 <option value="name-az">Nome (A-Z)</option>
+                 <option value="name-za">Nome (Z-A)</option>
+               </select>
              </div>
           </div>
 
