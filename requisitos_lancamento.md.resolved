@@ -1,0 +1,67 @@
+# 🎯 Checklist de Lançamento: E-commerce Força Brasil
+
+Este documento detalha as etapas necessárias para transformar o protótipo atual em uma operação de e-commerce profissional, segura e escalável.
+
+---
+
+## 🛑 FASE 1: Crítico para o Lançamento (MVP)
+Estes itens são obrigatórios para que a loja possa transacionar e ser aberta ao público.
+
+### 🏗️ Arquitetura & Dados
+- [ ] **Migração para Banco de Dados Real:** Substituir [mockData.js](file:///c:/Users/gabri/OneDrive/%C3%81rea%20de%20Trabalho/For%C3%A7aBrasil/src/data/mockData.js) por uma base de dados (ex: Supabase/PostgreSQL).
+- [ ] **Autenticação de Usuários:** Implementar Login/Cadastro seguro usando JWT ou provedores (Supabase/Firebase).
+- [ ] **Persistência do Carrinho:** Garantir que itens não sumam ao atualizar a página (LocalStorage/Sync com Banco).
+
+### 🛒 Checkout & Pagamentos
+- [ ] **Fluxo de Checkout Completo:** Desenvolver as telas de Identificação > Endereço > Pagamento.
+- [ ] **Integração de Gateway:** Conectar com Stripe, Mercado Pago ou Pagar.me.
+- [ ] **Webhooks de Pagamento:** Sistema para receber confirmação de pagamento e atualizar o status do pedido automaticamente.
+- [ ] **Cálculo de Frete Real:** Integração com API (Correios/Melhor Envio) baseada no peso e dimensões dos produtos.
+
+### 🔐 Segurança & LGPD
+- [ ] **Páginas Jurídicas:** Criar páginas de "Termos de Uso", "Política de Privacidade" e "Trocas e Devoluções".
+- [ ] **Validação de Formulários:** Implementar validações rigorosas em todos os campos de input (Zod/React Hook Form).
+- [ ] **Certificado SSL/HTTPS:** Garantir que o ambiente de produção esteja 100% seguro.
+
+### 📩 Comunicação Transacional
+- [ ] **E-mails de Pedido:** Configurar disparos automáticos para "Pedido Recebido" e "Pagamento Aprovado".
+
+---
+
+## ⚡ FASE 2: Otimização de Performance e SEO
+Focado em trazer tráfego e garantir uma experiência de navegação fluida.
+
+### 🔍 SEO (Busca)
+- [ ] **Metadados Dinâmicos:** Títulos e descrições únicas para cada produto.
+- [ ] **Sitemap & Robots.txt:** Gerar arquivos para indexação do Google.
+- [ ] **Schema Markup:** Implementar JSON-LD para que Preço e Estoque apareçam nos resultados de busca.
+
+### 🚀 Performance
+- [ ] **Otimização de Imagens:** Implementar redimensionamento automático e formato WebP.
+- [ ] **Lazy Loading:** Carregamento sob demanda de componentes e imagens pesadas.
+- [ ] **TanStack Query:** Implementar cache inteligente para evitar loadings desnecessários.
+
+---
+
+## 🛠️ FASE 3: Painel Administrativo (Backoffice)
+Ferramentas para o gestor da loja operar o negócio.
+
+- [ ] **Dashboard de Pedidos:** Interface para gerenciar vendas, imprimir etiquetas e inserir códigos de rastreio.
+- [ ] **Gestão de Inventário:** Tela para adicionar/editar produtos e controlar o estoque real.
+- [ ] **Gestão de Clientes:** Visualização da base de usuários cadastrados.
+
+---
+
+## ✨ FASE 4: Melhorias Futuras (Experiência Premium)
+Diferenciais competitivos para aumentar a taxa de conversão.
+
+- [ ] **Filtros Avançados:** Filtros por padrão de camuflagem, material (Cordura, Ripstop) e resistência.
+- [ ] **Avaliações com Fotos:** Permitir que clientes enviem fotos e comentários sobre os produtos.
+- [ ] **Recuperação de Carrinho Abandonado:** E-mails automáticos para clientes que não finalizaram a compra.
+- [ ] **Sistema de Cupons:** Criação de códigos de desconto para campanhas de marketing.
+
+---
+
+### 📝 Notas do Arquiteto
+> [!IMPORTANT]
+> A prioridade máxima deve ser a **Fase 1**. Sem um banco de dados real e um fluxo de pagamento seguro, o site permanece sendo apenas um catálogo visual. Recomendo iniciar pela integração com o **Supabase** para gerenciar produtos e usuários.
