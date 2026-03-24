@@ -12,6 +12,9 @@ import Admin from './pages/Admin';
 import ProductDetail from './pages/ProductDetail';
 import Checkout from './pages/Checkout';
 import Policies from './pages/Policies';
+import Profile from './pages/Profile';
+import MyOrders from './pages/MyOrders';
+import About from './pages/About';
 import ScrollToTop from './components/ScrollToTop';
 import { Toaster } from 'react-hot-toast';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -74,8 +77,13 @@ function App() {
               <Route path="/admin" element={<Admin />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/politicas" element={<Policies />} />
+              <Route path="/perfil" element={<Profile />} />
+              <Route path="/meus-pedidos" element={<MyOrders />} />
+              <Route path="/sobre" element={<About />} />
+              <Route path="/privacidade" element={<Policies activeTab="privacidade" />} />
+              <Route path="/termos" element={<Policies activeTab="termos" />} />
               <Route path="/produto/:id" element={<ProductDetail />} />
-              <Route path="*" element={<div className="flex-1 flex items-center justify-center p-20 text-center"><h1 className="text-3xl font-black text-gray-800 uppercase">404 - Base não encontrada</h1></div>} />
+              <Route path="*" element={<div className="flex-1 flex items-center justify-center p-20 text-center"><h1 className="text-3xl font-black text-gray-800 uppercase">404 - Página não encontrada</h1></div>} />
             </Routes>
           </Layout>
         </ErrorBoundary>

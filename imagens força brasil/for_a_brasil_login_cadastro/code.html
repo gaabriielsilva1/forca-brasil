@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FORÇA BRASIL | Acesso Tático</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@300..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ba1a20",
+              "on-secondary": "#ffffff",
+              "primary-container": "#ff8a81",
+              "on-surface-variant": "#45483f",
+              "on-error-container": "#93000a",
+              "secondary": "#4a6456",
+              "tertiary-container": "#a3b18a",
+              "tertiary-fixed-dim": "#becca3",
+              "primary-fixed": "#ffdad6",
+              "tertiary-fixed": "#dae8be",
+              "on-primary-fixed-variant": "#930010",
+              "on-error": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "on-secondary-fixed-variant": "#324c3f",
+              "background": "#f8f9fa",
+              "on-tertiary-fixed": "#141f05",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-secondary-fixed": "#062015",
+              "secondary-fixed": "#ccead8",
+              "surface-tint": "#ba1a20",
+              "outline-variant": "#c6c8bb",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "on-primary-fixed": "#410003",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "tertiary": "#566342",
+              "surface": "#f8f9fa",
+              "surface-bright": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "on-surface": "#191c1d",
+              "on-background": "#191c1d",
+              "error-container": "#ffdad6",
+              "surface-container-high": "#e7e8e9",
+              "inverse-on-surface": "#f0f1f2",
+              "on-primary-container": "#86000d",
+              "on-tertiary-container": "#384425",
+              "surface-container-low": "#f3f4f5",
+              "inverse-primary": "#ffb3ac",
+              "surface-container": "#edeeef",
+              "secondary-fixed-dim": "#b0cdbc",
+              "secondary-container": "#ccead8",
+              "outline": "#76786e",
+              "surface-container-highest": "#e1e3e4",
+              "on-secondary-container": "#4f6a5c"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .cta-gradient {
+        background: linear-gradient(135deg, #ba1a20 0%, #86000d 100%);
+      }
+      .sharp-shadow:hover {
+        box-shadow: 2px 2px 0px 0px rgba(25, 28, 29, 0.1);
+        transform: translate(-2px, -2px);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Top Navigation (Restricted for Login: Simple Anchor) -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-black tracking-tighter text-on-surface font-headline uppercase">FORÇA BRASIL</span>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-headline font-bold tracking-tight uppercase text-on-surface opacity-80 hover:opacity-100 transition-colors duration-150" href="#">Home</a>
+<a class="font-headline font-bold tracking-tight uppercase text-on-surface opacity-80 hover:opacity-100 transition-colors duration-150" href="#">Loja</a>
+</div>
+</div>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-on-surface" data-icon="person">person</span>
+<span class="material-symbols-outlined text-on-surface" data-icon="shopping_cart">shopping_cart</span>
+</div>
+</div>
+<div class="bg-surface-container h-[2px] w-full"></div>
+</nav>
+<main class="min-h-screen flex flex-col md:flex-row pt-[72px]">
+<!-- Left Side: Tactical Cinematic Visual -->
+<section class="relative w-full md:w-1/2 lg:w-3/5 h-[409px] md:h-auto overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-on-surface/20 to-transparent z-10"></div>
+<img alt="Soldado em ambiente de treinamento na natureza" class="absolute inset-0 w-full h-full object-cover" data-alt="Cinematic shot of a elite soldier in nature environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDojApOhinjHnpb8rzQlKvTcZVKsV6XUekrRa8p6phFAW3Ifk25gwQ83FgCEFU9MtPAxbUo1_CwLJ-51bQ7jgF9x_wG1Kt4_olH6jIDy9MmH5NNMEWoVz9nRkIeJAQakPweLHNEQokA4myp-9h27KeHumLbrrGUYFWc1elXUZdvqnfof-x_A8xrZpIvXN_ZU3KlLhtPPDQHaCHOCCTdhUcQ-jhS_rraeaCNKPP_93NMRqjOxrflMpHINqTHgYIGF00hwZNRtW9uKMA"/>
+<div class="absolute bottom-12 left-12 z-20 hidden md:block max-w-md">
+<h1 class="font-headline text-5xl font-black text-white leading-none tracking-tighter uppercase mb-4">TACTICAL<br/>ARCHITECT<br/>SPEC</h1>
+<p class="text-white/80 font-body text-sm tracking-widest uppercase">Elite performance engineering for the modern operator.</p>
+</div>
+</section>
+<!-- Right Side: Login & Registration Container -->
+<section class="w-full md:w-1/2 lg:w-2/5 bg-tertiary-container/10 flex flex-col justify-center items-center px-8 py-16 md:px-16 lg:px-24">
+<div class="w-full max-w-sm">
+<div class="mb-12">
+<h2 class="font-headline text-3xl font-black tracking-tighter text-on-surface uppercase mb-2">ACESSO OPERACIONAL</h2>
+<p class="text-on-surface-variant font-body text-sm">Insira suas credenciais para acessar o sistema.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label text-[10px] font-bold uppercase tracking-[0.2em] text-tertiary" for="email">Email de Cadastro</label>
+<input class="w-full bg-surface border-none border-b border-outline-variant/30 focus:ring-0 focus:border-tertiary p-4 font-body text-sm placeholder:text-outline/50 placeholder:uppercase placeholder:text-[10px] placeholder:tracking-widest" id="email" placeholder="exemplo@forcabrasil.com.br" type="email"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label text-[10px] font-bold uppercase tracking-[0.2em] text-tertiary" for="password">Chave de Acesso</label>
+<a class="text-[10px] font-bold uppercase tracking-widest text-primary hover:underline" href="#">Esqueceu?</a>
+</div>
+<input class="w-full bg-surface border-none border-b border-outline-variant/30 focus:ring-0 focus:border-tertiary p-4 font-body text-sm placeholder:text-outline/50 placeholder:uppercase placeholder:text-[10px] placeholder:tracking-widest" id="password" placeholder="••••••••••••" type="password"/>
+</div>
+<div class="pt-4 space-y-4">
+<button class="w-full cta-gradient text-on-primary font-headline font-black uppercase tracking-tighter py-5 sharp-shadow transition-all duration-200" type="submit">
+                            Entrar
+                        </button>
+<div class="relative flex py-4 items-center">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="flex-shrink mx-4 font-label text-[10px] uppercase tracking-widest text-outline">Ou</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+<button class="w-full border-2 border-on-surface text-on-surface font-headline font-black uppercase tracking-tighter py-5 sharp-shadow transition-all duration-200 bg-transparent hover:bg-on-surface hover:text-white" type="button">
+                            Criar Conta
+                        </button>
+</div>
+</form>
+<div class="mt-12 flex items-center justify-between opacity-40">
+<div class="flex gap-4">
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-on-surface"></div>
+<div class="w-2 h-2 bg-tertiary"></div>
+</div>
+<span class="font-label text-[9px] font-bold tracking-[0.3em] uppercase">SYSTEM ID: FB-PR-001</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Simple Footer for Focused Task -->
+<footer class="bg-tertiary-container dark:bg-on-tertiary-container">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 gap-6 max-w-[1920px] mx-auto">
+<div class="flex flex-col gap-2">
+<span class="font-headline text-lg font-black text-on-surface uppercase tracking-tighter">FORÇA BRASIL</span>
+<span class="font-body text-xs font-bold uppercase tracking-widest text-on-surface opacity-70">© 2024 FORÇA BRASIL | TACTICAL ARCHITECT SPEC</span>
+</div>
+<div class="flex gap-8">
+<a class="font-body text-xs font-bold uppercase tracking-widest text-on-surface opacity-70 hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">Shopping Cart</a>
+<a class="font-body text-xs font-bold uppercase tracking-widest text-on-surface opacity-70 hover:text-primary transition-all duration-200 hover:translate-x-1" href="#">Terms of Service</a>
+<a class="font-body text-xs font-bold uppercase tracking-widest text-primary underline underline-offset-4" href="#">Login</a>
+</div>
+</div>
+</footer>
+</body></html>

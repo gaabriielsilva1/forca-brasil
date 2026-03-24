@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>COLETE TÁTICO V1 | OPERAÇÃO TÁTICA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#ccead8",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "on-surface-variant": "#45483f",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed": "#410003",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed-dim": "#b0cdbc",
+                        "secondary-container": "#ccead8",
+                        "on-primary-fixed-variant": "#930010",
+                        "primary": "#ba1a20",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-highest": "#e1e3e4",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#becca3",
+                        "on-error-container": "#93000a",
+                        "secondary": "#4a6456",
+                        "surface-container": "#edeeef",
+                        "surface-tint": "#ba1a20",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c8bb",
+                        "inverse-surface": "#2e3132",
+                        "outline": "#76786e",
+                        "on-secondary-container": "#4f6a5c",
+                        "tertiary": "#566342",
+                        "on-secondary-fixed": "#062015",
+                        "tertiary-fixed": "#dae8be",
+                        "on-surface": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-container": "#ff8a81",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "inverse-primary": "#ffb3ac",
+                        "tertiary-container": "#a3b18a",
+                        "on-tertiary-container": "#384425",
+                        "on-tertiary-fixed": "#141f05",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#86000d",
+                        "surface-variant": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "background": "#f8f9fa",
+                        "primary-fixed": "#ffdad6",
+                        "on-secondary-fixed-variant": "#324c3f",
+                        "on-tertiary-fixed-variant": "#3f4b2c"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sharp-shadow:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px 0px #191c1d1a;
+        }
+        .technical-gradient {
+            background: linear-gradient(135deg, #ba1a20 0%, #86000d 100%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="bg-[#f8f9fa] dark:bg-zinc-900 border-b-0 bg-[#edeeef] dark:bg-zinc-800 sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#191c1d] dark:text-zinc-100 tracking-tighter font-headline uppercase">OPERAÇÃO TÁTICA</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-[#191c1d] dark:text-zinc-400 font-medium font-headline uppercase tracking-tighter hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-100 px-2 py-1" href="#">Home</a>
+<a class="text-[#ba1a20] border-b-2 border-[#ba1a20] pb-1 font-headline uppercase tracking-tighter font-bold" href="#">Loja</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-100">
+<span class="material-symbols-outlined text-[#191c1d] dark:text-zinc-100">search</span>
+</button>
+<button class="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-100">
+<span class="material-symbols-outlined text-[#191c1d] dark:text-zinc-100">person</span>
+</button>
+<button class="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-100 relative">
+<span class="material-symbols-outlined text-[#191c1d] dark:text-zinc-100">shopping_cart</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-12">
+<!-- Breadcrumb & Status -->
+<div class="flex justify-between items-center mb-10">
+<div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-outline">
+<span>EQUIPAMENTO</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span>PROTEÇÃO</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-on-surface">COLETE TÁTICO V1</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-primary"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest">EM ESTOQUE: PRONTO PARA ENVIO</span>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Side: Gallery Bento -->
+<div class="lg:col-span-7 grid grid-cols-2 gap-4">
+<div class="col-span-2 aspect-[4/5] bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Frente do colete tático preto com sistema molle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIsQCLMW0J2s_oU1tCkn5nqSEWtlpi0pJGtfp7ZDjke1dNZoV-pAwukJkD4gBJm76GfNl0HXSpzWDhEy8CQ83-ARUuF5s0QtkOo5bQ_Y6r0ZeQhxQ4c36imm8SXHczpb9wRSJiBDH6eShgp5FXqAQfV82ELpKWIzfkjGiNAnY_r3WRT0YJb85qtEW4rjIo2Uudq6QL-zCSil5PoFhHZwynT5eWjhYYoLJ7qHofbp-k7e-R7y7M6EHi_or1wgXHvxe7H4aSl-gu5y4"/>
+<div class="absolute bottom-4 left-4 bg-on-surface text-surface px-3 py-1 text-[10px] font-black tracking-widest uppercase">VISTA FRONTAL_01</div>
+</div>
+<div class="aspect-square bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Detalhe das fivelas e costura reforçada" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqJQB9N-15eMvjZSkIu6Ic6b8ShQ1aJLQtVfLt-e7HHTbTe2ol2jZu3kjSZPkATyXWBoUDKSr2u537Uy7CvWvMCf4rrSrL4uXxLyuGpZS919_f4E2th75junbkZ-VjQ9a7oPDoKzLYA741dbS1vPKC8uAsEcdNdkC33MAKjGY16DbE-7SP8mdZo5o5a7FBLjVV3HnWbaBqXmPrcjC_6XN09a9yG84HkId7g2evPOsf5D3uszcGYFXiF_tTjeD3OvbHkjmC1dJ2RPQ"/>
+</div>
+<div class="aspect-square bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Vista lateral do suporte de placas balísticas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ_9Uu8As3Mgy7OiwA-ROe-ACrixzcbcmXGcPnXzeK4gTgUVw0k0rlDVM_JBsIFNPAKgJX72VSJmLLKsAxzc5IcViVufE0cNDEz9kXuo0RbtlhTRFS4sgtmqW40HPzmBIEwxaZRJ7XEVc15bA4yis9dxBTlaJLUV7CP47OYsFUCjidM0Uzhlw6tcWzGmMM-MlZlaW9JpcLC9ZDSwrFtDlTPLFnxvBB0UVjuSd3jME62_efa0PTN5wpw97TmT2SY-Cgcwvkr9k8VhY"/>
+</div>
+</div>
+<!-- Right Side: Details -->
+<div class="lg:col-span-5 sticky top-28">
+<div class="space-y-1">
+<h2 class="text-[12px] font-bold text-tertiary tracking-[0.3em] uppercase">SÉRIE ELITE PERFORMANCE</h2>
+<h1 class="text-5xl font-black font-headline tracking-tighter leading-none mb-6">COLETE TÁTICO V1</h1>
+</div>
+<div class="mt-8 mb-10">
+<div class="flex items-baseline gap-4">
+<span class="text-4xl font-black font-headline tracking-tighter text-on-surface">R$ 1.890,00</span>
+<span class="text-lg text-outline line-through font-headline tracking-tighter">R$ 2.450,00</span>
+</div>
+<p class="text-xs font-bold text-tertiary mt-2 tracking-widest uppercase">Ou 12x de R$ 157,50 sem juros</p>
+</div>
+<!-- Variant Selectors -->
+<div class="space-y-10">
+<!-- Color -->
+<div>
+<label class="text-[10px] font-bold uppercase tracking-[0.2em] mb-4 block">SELECT_COLOR_ID</label>
+<div class="flex gap-3">
+<button class="w-12 h-12 bg-black border-2 border-primary ring-2 ring-offset-2 ring-transparent transition-all"></button>
+<button class="w-12 h-12 bg-[#3f4b2c] border-2 border-transparent hover:border-on-surface transition-all"></button>
+<button class="w-12 h-12 bg-[#554d3e] border-2 border-transparent hover:border-on-surface transition-all"></button>
+</div>
+</div>
+<!-- Size -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<label class="text-[10px] font-bold uppercase tracking-[0.2em]">SIZE_CHART (USA)</label>
+<button class="text-[9px] font-black underline tracking-widest uppercase">GUIA DE MEDIDAS</button>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-3 text-sm font-bold border-2 border-outline-variant hover:border-on-surface transition-all uppercase">SM</button>
+<button class="py-3 text-sm font-bold border-2 border-on-surface bg-on-surface text-surface uppercase">MD</button>
+<button class="py-3 text-sm font-bold border-2 border-outline-variant hover:border-on-surface transition-all uppercase">LG</button>
+<button class="py-3 text-sm font-bold border-2 border-outline-variant hover:border-on-surface transition-all uppercase">XL</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-6 space-y-4">
+<button class="w-full technical-gradient text-on-primary py-5 font-black font-headline text-xl tracking-tighter uppercase sharp-shadow transition-all active:translate-y-1">
+                            ADICIONAR AO CARRINHO
+                        </button>
+<button class="w-full border-2 border-on-surface py-4 font-bold tracking-[0.2em] text-[11px] uppercase hover:bg-on-surface hover:text-surface transition-all">
+                            RESERVAR EM LOJA FÍSICA
+                        </button>
+</div>
+</div>
+<!-- Specs List -->
+<div class="mt-16 space-y-8">
+<div class="border-t border-outline-variant pt-8">
+<h3 class="text-[11px] font-black tracking-widest uppercase mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">settings_input_component</span>
+                            ESPECIFICAÇÕES TÉCNICAS
+                        </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2">
+<span class="text-[10px] font-bold text-outline tracking-widest uppercase">MATERIAL_SHELL</span>
+<span class="text-xs font-black uppercase tracking-tight">Cordura® 1000D Nylon</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-[10px] font-bold text-outline tracking-widest uppercase">PESO_TOTAL</span>
+<span class="text-xs font-black uppercase tracking-tight">1.45 KG (Vazio)</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-[10px] font-bold text-outline tracking-widest uppercase">SISTEMA_ACOPLAGEM</span>
+<span class="text-xs font-black uppercase tracking-tight">Laser Cut MOLLE</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-[10px] font-bold text-outline tracking-widest uppercase">CERTIFICAÇÃO</span>
+<span class="text-xs font-black uppercase tracking-tight">NIJ Standard-0101.06</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Content Section -->
+<section class="mt-24 py-20 px-12 bg-tertiary-container text-on-tertiary-container relative overflow-hidden">
+<div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+<span class="text-[12rem] font-black font-headline leading-none">V.1</span>
+</div>
+<div class="max-w-4xl">
+<h2 class="text-4xl font-black font-headline tracking-tighter mb-8 leading-tight">ENGENHARIA DE CAMPO: <br/>CONSTRUÍDO PARA A MISSÃO.</h2>
+<div class="grid md:grid-cols-2 gap-12">
+<p class="text-sm leading-relaxed font-medium">
+                        O Colete Tático V1 não é apenas um acessório; é uma interface de defesa modular. Utilizando nylon Cordura® 1000D de grau militar e costuras triplas em pontos de estresse, ele oferece a durabilidade necessária para ambientes hostis. O sistema de liberação rápida permite remoção instantânea em emergências.
+                    </p>
+<p class="text-sm leading-relaxed font-medium">
+                        Equipado com o sistema Laser Cut MOLLE de última geração, o V1 reduz o peso total do equipamento sem comprometer a capacidade de carga. O interior acolchoado com mesh 3D garante ventilação superior em operações prolongadas sob calor intenso.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Newsletter Section (Tonal Shift) -->
+<section class="mt-24 border-2 border-on-surface p-12 grid md:grid-cols-2 items-center gap-12">
+<div>
+<h3 class="text-2xl font-black font-headline tracking-tighter uppercase mb-2">RELATÓRIOS DE CAMPO</h3>
+<p class="text-xs font-bold tracking-widest text-outline uppercase">Assine para receber novos lançamentos e briefings técnicos.</p>
+</div>
+<div class="flex">
+<input class="flex-1 bg-surface-container border-0 px-6 font-bold text-[10px] tracking-widest uppercase focus:ring-1 focus:ring-on-surface" placeholder="ENDEREÇO_DE_EMAIL" type="email"/>
+<button class="bg-on-surface text-surface px-8 py-4 font-black text-[10px] tracking-[0.2em] uppercase hover:bg-primary transition-colors">CADASTRAR</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#a3b18a] dark:bg-[#3a442c] mt-24">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-10 gap-6 max-w-7xl mx-auto">
+<div class="flex flex-col gap-4">
+<span class="text-lg font-black text-[#191c1d] font-headline tracking-tighter uppercase">OPERAÇÃO TÁTICA</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-100">© 2024 OPERAÇÃO TÁTICA. ELITE PERFORMANCE SECURED.</span>
+</div>
+<nav class="flex gap-8">
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Termos</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Privacidade</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Contato</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Envio</a>
+</nav>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-[#191c1d] cursor-pointer hover:text-[#ba1a20]">shield</span>
+<span class="material-symbols-outlined text-[#191c1d] cursor-pointer hover:text-[#ba1a20]">verified_user</span>
+</div>
+</div>
+</footer>
+</body></html>

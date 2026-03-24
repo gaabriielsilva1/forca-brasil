@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#191c1d",
+              "background": "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#ffb3ac",
+              "surface-container-low": "#f3f4f5",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#141f05",
+              "surface-container": "#edeeef",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "on-surface": "#191c1d",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#e1e3e4",
+              "surface-bright": "#f8f9fa",
+              "surface": "#f8f9fa",
+              "on-secondary-fixed": "#062015",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary-container": "#384425",
+              "secondary-fixed": "#ccead8",
+              "inverse-on-surface": "#f0f1f2",
+              "primary": "#ba1a20",
+              "tertiary": "#566342",
+              "on-primary-container": "#86000d",
+              "outline-variant": "#c6c8bb",
+              "primary-container": "#ff8a81",
+              "on-surface-variant": "#45483f",
+              "on-primary-fixed": "#410003",
+              "primary-fixed": "#ffdad6",
+              "tertiary-container": "#a3b18a",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "secondary-container": "#ccead8",
+              "error": "#ba1a1a",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed-dim": "#b0cdbc",
+              "error-container": "#ffdad6",
+              "outline": "#76786e",
+              "tertiary-fixed-dim": "#becca3",
+              "secondary": "#4a6456",
+              "on-secondary-fixed-variant": "#324c3f",
+              "surface-tint": "#ba1a20",
+              "on-secondary-container": "#4f6a5c",
+              "tertiary-fixed": "#dae8be",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-primary-fixed-variant": "#930010",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .tactical-gradient {
+            background: linear-gradient(135deg, #ba1a20 0%, #86000d 100%);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fa] dark:bg-[#191c1d]">
+<div class="flex justify-between items-center px-6 py-4 max-w-[1920px] mx-auto">
+<div class="text-2xl font-black text-[#191c1d] dark:text-[#f8f9fa] tracking-tighter uppercase">FORÇA BRASIL</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="font-['Space_Grotesk'] font-bold tracking-tight uppercase text-xs text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20]" href="#">EQUIPMENT</a>
+<a class="font-['Space_Grotesk'] font-bold tracking-tight uppercase text-xs text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20]" href="#">APPAREL</a>
+<a class="font-['Space_Grotesk'] font-bold tracking-tight uppercase text-xs text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20]" href="#">ACCESSORIES</a>
+<a class="font-['Space_Grotesk'] font-bold tracking-tight uppercase text-xs text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20]" href="#">SUPPORT</a>
+</nav>
+<div class="flex items-center space-x-6">
+<button class="active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface">shopping_cart</span>
+</button>
+<button class="active:scale-95 transition-transform text-[#ba1a20]">
+<span class="material-symbols-outlined filled-icon">person</span>
+</button>
+</div>
+</div>
+<div class="bg-[#a3b18a] dark:bg-[#3a4d39] h-[4px]"></div>
+</header>
+<main class="pt-24 min-h-screen flex max-w-[1920px] mx-auto">
+<!-- SideNavBar -->
+<aside class="flex flex-col h-screen sticky top-20 h-full w-64 bg-[#f8f9fa] dark:bg-[#191c1d] hidden lg:flex">
+<div class="p-8 pb-4">
+<div class="font-['Space_Grotesk'] uppercase tracking-widest text-xs font-bold text-on-surface opacity-50">OPERATOR DASHBOARD</div>
+<div class="font-['Space_Grotesk'] uppercase tracking-widest text-xs text-[#ba1a20]">ID: BR-7742</div>
+</div>
+<nav class="flex-1 mt-4">
+<a class="flex items-center px-8 py-4 bg-[#edeeef] dark:bg-[#2c3132] text-[#ba1a20] border-l-4 border-[#ba1a20] font-bold font-['Space_Grotesk'] uppercase tracking-widest text-xs transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-4">account_circle</span>
+                    Profile
+                </a>
+<a class="flex items-center px-8 py-4 text-[#191c1d] dark:text-[#f8f9fa] opacity-70 hover:bg-[#a3b18a]/20 font-['Space_Grotesk'] uppercase tracking-widest text-xs transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-4">home_pin</span>
+                    Address Book
+                </a>
+<a class="flex items-center px-8 py-4 text-[#191c1d] dark:text-[#f8f9fa] opacity-70 hover:bg-[#a3b18a]/20 font-['Space_Grotesk'] uppercase tracking-widest text-xs transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-4">credit_card</span>
+                    Saved Cards
+                </a>
+<a class="flex items-center px-8 py-4 text-[#191c1d] dark:text-[#f8f9fa] opacity-70 hover:bg-[#a3b18a]/20 font-['Space_Grotesk'] uppercase tracking-widest text-xs transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-4">bookmark</span>
+                    Wishlist
+                </a>
+</nav>
+</aside>
+<!-- Content Area -->
+<div class="flex-1 px-6 md:px-12 py-8 bg-surface">
+<div class="mb-12">
+<h1 class="text-4xl md:text-5xl font-black tracking-tight text-on-surface uppercase mb-2">Meu Perfil</h1>
+<div class="w-24 h-1 bg-primary"></div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-12">
+<!-- Personal Details Bento Section -->
+<div class="xl:col-span-2 space-y-12">
+<div class="bg-surface-container-lowest p-8 relative">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-[10px] font-bold tracking-widest text-tertiary uppercase bg-tertiary-container px-2 py-1">UNCLASSIFIED</span>
+</div>
+<h2 class="text-xl font-bold uppercase tracking-wider mb-8 flex items-center">
+<span class="material-symbols-outlined mr-2">contact_page</span>
+                            Informações Pessoais
+                        </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Nome Completo</label>
+<p class="text-lg font-medium border-b border-outline-variant pb-2">RICARDO ALMEIDA</p>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Rank / ID de Operador</label>
+<p class="text-lg font-medium border-b border-outline-variant pb-2">CAPITÃO / #BR-7742</p>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">E-mail de Serviço</label>
+<p class="text-lg font-medium border-b border-outline-variant pb-2">r.almeida@operacoes.gov.br</p>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Telefone Encriptado</label>
+<p class="text-lg font-medium border-b border-outline-variant pb-2">+55 (11) 98765-4321</p>
+</div>
+</div>
+<button class="mt-10 tactical-gradient text-on-primary px-8 py-3 font-bold uppercase tracking-widest text-xs hover:translate-x-1 hover:-translate-y-1 transition-transform shadow-[4px_4px_0px_0px_rgba(25,28,29,1)] active:scale-95">
+                            Editar Protocolo
+                        </button>
+</div>
+<!-- Security Section -->
+<div class="bg-surface-container p-8">
+<h2 class="text-xl font-bold uppercase tracking-wider mb-8 flex items-center">
+<span class="material-symbols-outlined mr-2">security</span>
+                            Segurança da Conta
+                        </h2>
+<div class="max-w-md space-y-6">
+<div class="space-y-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Senha Atual</label>
+<input class="w-full bg-surface border-none focus:ring-2 focus:ring-tertiary p-3 text-sm" placeholder="••••••••••••" type="password"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Nova Senha</label>
+<input class="w-full bg-surface border-none focus:ring-2 focus:ring-tertiary p-3 text-sm" type="password"/>
+</div>
+<button class="border-2 border-on-surface text-on-surface px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-on-surface hover:text-surface transition-colors">
+                                Atualizar Chave de Acesso
+                            </button>
+</div>
+</div>
+</div>
+<!-- Profile Photo / Stats Section -->
+<div class="space-y-8">
+<div class="bg-on-background text-surface p-8 text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+<div class="mb-6 relative inline-block">
+<div class="w-48 h-48 mx-auto bg-surface-container-highest flex items-center justify-center grayscale">
+<img class="w-full h-full object-cover" data-alt="Rugged military operator profile portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRT6-LeB8Ng_AgxgR_8UY7xEZSoisUVN_4zRdOU4_rsd8U5xFD0vWQigBqsl_CMmKHHk__sCkYsOANma3LuDKTmW2K_oYvzS8kMg6triqpQgS4X_DfYpJhjd5ng0VaDPClgpUpGO6EMBJtr8zF6AKfKyYELWHBaoUkJWXE_Ki9trkiLzLbuNDjiO7wHFKJFlXfXgLp_9v-qcPtPrcOknyLguwyBcDRDpT1MGKpoNmcbfPwZmr08Kkqqq-m4M4pmc0uhAtMKczerOw"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary p-2 active:scale-90">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<h3 class="text-2xl font-black uppercase tracking-tighter mb-1">R. ALMEIDA</h3>
+<p class="text-xs tracking-widest text-tertiary-container font-bold mb-6">Membro desde Out/2022</p>
+<div class="grid grid-cols-2 gap-4 text-left border-t border-surface-variant/20 pt-6">
+<div>
+<p class="text-[10px] uppercase text-outline-variant">Missões</p>
+<p class="text-xl font-bold">42</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-outline-variant">Status</p>
+<div class="flex items-center space-x-2">
+<div class="w-2 h-2 bg-primary animate-pulse"></div>
+<p class="text-xl font-bold uppercase">Ativo</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-tertiary-container p-6 text-on-tertiary-container">
+<p class="text-[10px] font-black uppercase tracking-[0.2em] mb-4">Avisos de Sistema</p>
+<div class="space-y-4">
+<div class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-sm mt-1">info</span>
+<p class="text-xs leading-relaxed">Sua entrega #9921 está em trânsito para a base de distribuição local.</p>
+</div>
+<div class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-sm mt-1">warning</span>
+<p class="text-xs leading-relaxed">O item "Colete Tático Gen.3" em sua lista de desejos está com estoque crítico.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Wishlist Section Header -->
+<div class="mt-24 mb-12">
+<h1 class="text-4xl md:text-5xl font-black tracking-tight text-on-surface uppercase mb-2">Lista de Desejos</h1>
+<div class="w-24 h-1 bg-primary"></div>
+</div>
+<!-- Wishlist Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-24">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest group relative">
+<div class="aspect-square overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale hover:grayscale-0" data-alt="Tactical black operator backpack professional grade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx0o7z1lllCdXPT3kmhUur6anLGBYMuuAgOapMHMwxlDlpwrs-1c1MqTEO85rcUFiatsE-H1AxlHxfHthCZLWvcBU1aMOE8NB0Z_4F8gp4wzyToGPMYXmon9652oZAf7OqpzC87FW4CBUA12z9VVnZ5mtBm7flBywLsHr-KZlUaQ8DYxBRrpYzzt5EQqpJHAaEscXWt-ZJp0aLyPDbYPdNy3dKpYDCpipw6-uO1NzXDGK0Lg-30BIs7ROT69LaSTMxclw_SzZIxGg"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">Equipamento</p>
+<span class="material-symbols-outlined filled-icon text-primary text-lg">bookmark</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-4 uppercase">Mochila Assault 45L Tactical</h3>
+<p class="text-xl font-black mb-6">R$ 849,00</p>
+<button class="w-full tactical-gradient text-on-primary py-4 font-bold uppercase tracking-widest text-xs active:scale-95 transition-transform flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+<span>Adicionar à Carga</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest group relative">
+<div class="aspect-square overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale hover:grayscale-0" data-alt="Military grade field watch rugged design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD9gi3ON1JxUg607134xC4dV0xATJCujAdikr5M6O6qzni4HuLpwuJym9qGqUnXiLh2VFWAGIpLUlhKBX55PgQrTvywwhziSVoUVRr1vusSSXmmJaG-acueTVdC8FXaYHETY5asuoa7lUTUA6_NjtpWJnkAs5KZbuICl6ZonzCgTcwu6tOEbtuSrNPGgu5l3PY1wbiTWwIKAXa-4uQUyFjYweEGnly0N_EgU4JCyeLW9OcCDJRso5LRJ-yPFawek9Ja0tQ81enSI4"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">Acessórios</p>
+<span class="material-symbols-outlined filled-icon text-primary text-lg">bookmark</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-4 uppercase">Relógio Field Ops Titanium</h3>
+<p class="text-xl font-black mb-6">R$ 1.290,00</p>
+<button class="w-full tactical-gradient text-on-primary py-4 font-bold uppercase tracking-widest text-xs active:scale-95 transition-transform flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+<span>Adicionar à Carga</span>
+</button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-on-primary text-[9px] font-black px-2 py-1 tracking-tighter">ESTOQUE BAIXO</span>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest group relative">
+<div class="aspect-square overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale hover:grayscale-0" data-alt="High performance tactical running boots" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeUEnEvWtRSS9gxvij1-jbeVwhgiWFpA7IaczpCTcSuyGz4vmaRHLQduGft9Sc-msUNwUf-boJiwZsYPr0tLuE3j75e3YVw_2anNU8jrVvuN0NAtkPEngzhtsT7r8LfjXSb1949AYinly7n6MeBF34W5OsGmMjn6gOF0VxvSQwEhgnhQAQQJPlMvjiOYK3KqVexqPw2ptENJsT8EovYOOnJQwMXjXfyrfBL2CiVrcsml7Nm5zC2W-fKkMKQFoK7ga1NFEljTGCVBg"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">Calçados</p>
+<span class="material-symbols-outlined filled-icon text-primary text-lg">bookmark</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-4 uppercase">Bota Raptor All-Terrain</h3>
+<p class="text-xl font-black mb-6">R$ 670,00</p>
+<button class="w-full tactical-gradient text-on-primary py-4 font-bold uppercase tracking-widest text-xs active:scale-95 transition-transform flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+<span>Adicionar à Carga</span>
+</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest group relative">
+<div class="aspect-square overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale hover:grayscale-0" data-alt="Tactical protective gloves carbon fiber" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArxlY3jz7CydFqh7UAbhx3fZNQ5TiD2hZcDl9Pt_vlHT83ej-rS8KBEE-VqoeqSObowCaCpt-DrVmCjC8dfU-ufBC4k79GY9lRt0i9Xfa9c5tuQ4II-zDo7QbdkuvppHKrj0Ce5lq_ilNB9aEhC4CE7pyu8VLtnkfZwct0AHe2tNtPqPS-y_v1TktD8f27evzKhVBZliSIijG8Ur8xWP1eWFyXmVft2iD0LMPIRcVOUHgcNw78w1JNIfZgtG6qvXlnEnGgrwnvQAY"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">Acessórios</p>
+<span class="material-symbols-outlined filled-icon text-primary text-lg">bookmark</span>
+</div>
+<h3 class="font-bold text-lg leading-tight mb-4 uppercase">Luvas Carbon Core V2</h3>
+<p class="text-xl font-black mb-6">R$ 245,00</p>
+<button class="w-full tactical-gradient text-on-primary py-4 font-bold uppercase tracking-widest text-xs active:scale-95 transition-transform flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+<span>Adicionar à Carga</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-[#a3b18a] dark:bg-[#3a4d39]">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-12 py-16 w-full">
+<div class="space-y-4">
+<div class="font-['Space_Grotesk'] font-black text-xl text-[#191c1d]">FORÇA BRASIL</div>
+<p class="font-['Inter'] text-sm text-[#191c1d] opacity-80 leading-relaxed max-w-xs">Equipamentos de elite para operações críticas. Desenvolvido para quem não aceita falhas.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-['Space_Grotesk'] font-bold text-xs uppercase tracking-widest text-[#191c1d]">Logística</h4>
+<nav class="flex flex-col space-y-2">
+<a class="font-['Inter'] text-sm text-[#191c1d] opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Shipping Policy</a>
+<a class="font-['Inter'] text-sm text-[#191c1d] opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Returns</a>
+<a class="font-['Inter'] text-sm text-[#191c1d] opacity-80 hover:text-[#ba1a20] transition-colors" href="#">FAQ</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="font-['Space_Grotesk'] font-bold text-xs uppercase tracking-widest text-[#191c1d]">Suporte</h4>
+<nav class="flex flex-col space-y-2">
+<a class="font-['Inter'] text-sm text-[#191c1d] opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Tech Support</a>
+<a class="font-['Inter'] text-sm text-[#191c1d] opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Privacy Protocol</a>
+</nav>
+</div>
+<div class="space-y-6">
+<h4 class="font-['Space_Grotesk'] font-bold text-xs uppercase tracking-widest text-[#191c1d]">Sinal de Comunicação</h4>
+<div class="flex space-x-4">
+<div class="w-10 h-10 bg-[#191c1d] flex items-center justify-center text-surface">
+<span class="material-symbols-outlined text-sm">share</span>
+</div>
+<div class="w-10 h-10 bg-[#191c1d] flex items-center justify-center text-surface">
+<span class="material-symbols-outlined text-sm">mail</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-12 py-6 border-t border-[#191c1d]/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest font-bold text-[#191c1d] opacity-60">© 2024 FORÇA BRASIL | TACTICAL ARCHITECT SPEC</span>
+<div class="flex items-center space-x-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-[#191c1d]">All Systems Nominal</span>
+</div>
+</div>
+</footer>
+<!-- Mobile Navigation (Bottom Bar) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-highest z-50 flex justify-around items-center py-4 border-t-4 border-primary">
+<button class="flex flex-col items-center space-y-1">
+<span class="material-symbols-outlined text-on-surface opacity-50">home</span>
+</button>
+<button class="flex flex-col items-center space-y-1">
+<span class="material-symbols-outlined text-on-surface opacity-50">search</span>
+</button>
+<button class="flex flex-col items-center space-y-1 text-primary">
+<span class="material-symbols-outlined filled-icon">person</span>
+</button>
+<button class="flex flex-col items-center space-y-1">
+<span class="material-symbols-outlined text-on-surface opacity-50">shopping_cart</span>
+</button>
+</div>
+</body></html>

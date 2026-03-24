@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#f8f9fa",
+              "primary": "#ba1a20",
+              "secondary-fixed-dim": "#b0cdbc",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "on-secondary-fixed-variant": "#324c3f",
+              "secondary": "#4a6456",
+              "primary-fixed-dim": "#ffb3ac",
+              "outline-variant": "#c6c8bb",
+              "on-primary-fixed": "#410003",
+              "surface-variant": "#e1e3e4",
+              "on-primary-fixed-variant": "#930010",
+              "background": "#f8f9fa",
+              "tertiary": "#566342",
+              "on-surface": "#191c1d",
+              "tertiary-fixed-dim": "#becca3",
+              "primary-container": "#ff8a81",
+              "surface-dim": "#d9dadb",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-tint": "#ba1a20",
+              "on-tertiary-container": "#384425",
+              "error": "#ba1a1a",
+              "on-surface-variant": "#45483f",
+              "on-secondary-container": "#4f6a5c",
+              "surface-container-low": "#f3f4f5",
+              "surface": "#f8f9fa",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#ccead8",
+              "tertiary-container": "#a3b18a",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed": "#dae8be",
+              "inverse-on-surface": "#f0f1f2",
+              "on-primary-container": "#86000d",
+              "surface-container": "#edeeef",
+              "on-background": "#191c1d",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "surface-container-high": "#e7e8e9",
+              "on-tertiary-fixed": "#141f05",
+              "primary-fixed": "#ffdad6",
+              "on-secondary-fixed": "#062015",
+              "inverse-primary": "#ffb3ac",
+              "surface-container-highest": "#e1e3e4",
+              "secondary-container": "#ccead8",
+              "outline": "#76786e",
+              "on-error": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-shadow-tactical {
+            text-shadow: 2px 2px 0px rgba(25, 28, 29, 0.2);
+        }
+        .anodized-gradient {
+            background: linear-gradient(135deg, #ba1a20 0%, #86000d 100%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- TopNavBar Component -->
+<nav class="bg-stone-50 dark:bg-stone-900 flex justify-between items-center w-full px-6 py-4 max-w-none docked full-width top-0 z-50 fixed border-none">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-stone-900 dark:text-stone-50 tracking-tighter font-headline uppercase">FORÇA BRASIL</span>
+<div class="hidden md:flex gap-6">
+<a class="font-['Space_Grotesk'] uppercase tracking-tighter text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 transition-colors duration-150" href="#">Home</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-tighter text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 transition-colors duration-150" href="#">Loja</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container px-3 py-1">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-bold tracking-widest uppercase w-32" placeholder="BUSCAR" type="text"/>
+</div>
+<button class="material-symbols-outlined text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 p-2 transition-colors">shopping_cart</button>
+<button class="material-symbols-outlined text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 p-2 transition-colors">person</button>
+</div>
+</nav>
+<div class="bg-stone-200 dark:bg-stone-800 h-[2px] w-full mt-[72px]"></div>
+<!-- Main Hero Section: NOSSA MISSÃO -->
+<section class="relative h-[819px] w-full overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 bg-stone-900/60 z-10"></div>
+<img alt="Missão Tática" class="absolute inset-0 w-full h-full object-cover" data-alt="Professional tactical operator in a cinematic desert environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnWiqKAKK2kGAHLgO5PlTwOFSl9UhYIMGi-vY_JdL3pnSPzm3zaF8A9zMWE5uSmJdqd5xZxSZJjwmikoqkufxT_XR-0HXFotQuG7t0-h5g14EVWYp8p3zdPyzPV8j8yH2_6nFPH1LSAqOxYQa8ExKUbli1jqzXT0CjnVosxduRW2QvIv3ZTXcqmi_ZZn4hAqN_zfwqOYEGME5kCmuQIX3XEocTFU65K4bTCerSdjrebAbM-62d7HwYGFl_mgKfuHSQdWyxLzC3vjo"/>
+<div class="relative z-20 text-center px-4 max-w-5xl">
+<span class="bg-primary text-on-primary px-3 py-1 font-headline font-bold text-sm tracking-[0.2em] mb-6 inline-block uppercase">OPERACIONAL</span>
+<h1 class="text-white font-headline font-black text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tighter mb-6">NOSSA MISSÃO</h1>
+<p class="text-white/90 font-headline text-xl md:text-2xl max-w-2xl mx-auto uppercase tracking-wide leading-snug">
+                Projetar e fornecer o equipamento definitivo para quem exige o impossível. Engenharia de precisão para a elite brasileira.
+            </p>
+</div>
+<!-- UI Decorative Elements -->
+<div class="absolute bottom-10 left-10 z-20 hidden md:block">
+<div class="flex flex-col gap-2">
+<div class="w-12 h-[2px] bg-primary"></div>
+<div class="w-8 h-[2px] bg-white/30"></div>
+<div class="w-4 h-[2px] bg-white/10"></div>
+</div>
+</div>
+</section>
+<!-- Content Section 1: A ORIGEM -->
+<section class="bg-surface py-24 md:py-32">
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-5">
+<h2 class="font-headline font-black text-5xl md:text-6xl text-on-surface tracking-tighter uppercase mb-8 flex flex-col">
+<span>A ORIGEM</span>
+<span class="h-2 w-24 bg-primary mt-2"></span>
+</h2>
+<p class="font-headline text-xl font-bold text-primary mb-12 tracking-tight">FUNDADA EM 2012. BATIZADA PELO FOGO.</p>
+</div>
+<div class="lg:col-span-7 space-y-8">
+<div class="bg-surface-container p-8 md:p-12 relative">
+<span class="absolute top-0 right-0 p-4 font-headline text-surface-dim font-black text-8xl opacity-30 select-none">12'</span>
+<p class="text-on-surface text-lg md:text-xl leading-relaxed font-light mb-6">
+    A <strong class="font-bold">FORÇA BRASIL</strong> nasceu da necessidade real de quem opera no limite. Iniciamos nossa jornada em 2012, em um pequeno laboratório de prototipagem focado exclusivamente em durabilidade extrema para as Forças Especiais.
+</p>
+<p class="text-on-surface text-lg md:text-xl leading-relaxed font-light mb-6">
+    Nossa história não é sobre acessórios, é sobre sobrevivência. Cada costura, cada polímero e cada liga metálica que utilizamos passa por testes de estresse que simulam as condições mais hostis do território nacional. Da umidade amazônica ao calor abrasador do sertão, a precisão é nossa única constante.
+</p>
+<p class="text-on-surface text-lg md:text-xl leading-relaxed font-light">
+    Hoje, somos referência para operadores que não aceitam falhas. Projetamos o futuro da prontidão tática no Brasil.
+</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="bg-tertiary-container/20 p-6 flex flex-col justify-end h-40">
+<span class="text-primary font-headline font-black text-3xl">10+</span>
+<span class="text-on-surface text-xs font-black uppercase tracking-widest">Anos de Inovação</span>
+</div>
+<div class="bg-tertiary-container/20 p-6 flex flex-col justify-end h-40">
+<span class="text-primary font-headline font-black text-3xl">500+</span>
+<span class="text-on-surface text-xs font-black uppercase tracking-widest">Testes de Campo</span>
+</div>
+<div class="bg-tertiary-container/20 p-6 flex flex-col justify-end h-40 col-span-2 md:col-span-1">
+<span class="text-primary font-headline font-black text-3xl">0.0%</span>
+<span class="text-on-surface text-xs font-black uppercase tracking-widest">Taxa de Falha</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Section 2: VALORES DE ELITE -->
+<section class="bg-tertiary-container py-24 md:py-32">
+<div class="container mx-auto px-6">
+<div class="mb-16">
+<h2 class="font-headline font-black text-4xl md:text-5xl text-on-tertiary-container tracking-tighter uppercase mb-4">VALORES DE ELITE</h2>
+<div class="w-full h-px bg-on-tertiary-container/20"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0.5 bg-on-tertiary-container/10">
+<!-- Card 1: PRECISÃO -->
+<div class="bg-surface p-10 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">target</span>
+<h3 class="font-headline font-black text-2xl text-on-surface uppercase mb-4">PRECISÃO</h3>
+<p class="text-on-surface-variant font-medium leading-relaxed">
+                        No campo, milímetros decidem o destino. Nossos projetos são milimetricamente ajustados para garantir performance absoluta.
+                    </p>
+</div>
+<!-- Card 2: DURABILIDADE -->
+<div class="bg-surface p-10 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">shield</span>
+<h3 class="font-headline font-black text-2xl text-on-surface uppercase mb-4">DURABILIDADE</h3>
+<p class="text-on-surface-variant font-medium leading-relaxed">
+                        Equipamento que não quebra. Utilizamos materiais de grau militar certificados para suportar anos de abuso operacional contínuo.
+                    </p>
+</div>
+<!-- Card 3: RESPEITO -->
+<div class="bg-surface p-10 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">handshake</span>
+<h3 class="font-headline font-black text-2xl text-on-surface uppercase mb-4">RESPEITO</h3>
+<p class="text-on-surface-variant font-medium leading-relaxed">
+                        Honramos aqueles que servem. Nosso compromisso é com a integridade e a confiança mútua entre a marca e o operador.
+                    </p>
+</div>
+<!-- Card 4: PRONTIDÃO -->
+<div class="bg-surface p-10 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">bolt</span>
+<h3 class="font-headline font-black text-2xl text-on-surface uppercase mb-4">PRONTIDÃO</h3>
+<p class="text-on-surface-variant font-medium leading-relaxed">
+                        Sempre prontos para o combate. Inovamos constantemente para que você esteja sempre um passo à frente da ameaça.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Section 3: O QUE NOS MOVE -->
+<section class="relative py-32 md:py-48 overflow-hidden">
+<div class="absolute inset-0 bg-on-surface z-10 opacity-70"></div>
+<img alt="Tactical Training Background" class="absolute inset-0 w-full h-full object-cover grayscale" data-alt="Monochrome close-up of tactical gear during training" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCedVSKn-NoUQcji1ovMBkGHmd15UaBmciwTXiSSIj7UJJarr6MO8IdsJP1RN-gNbwZvUi-a_PRn07dDwmclziW9yKo_j_nFoLfLRs7xbV7FfzekYrrzO5foGntSIzfvz4iyrQ-B9Fl_lCIS1vdhSwjXDFCiQ62tK3znwBdYGXf3pvABv-zLsUHIvQREVqcPeH_OeCmpsmTVMtxMdPcKHE32nifIVHB1k0OWr34l_ESjIg2AwmNN8QC5lnq02ilcYfnChM56d7WvZY"/>
+<div class="container mx-auto px-6 relative z-20">
+<div class="max-w-4xl">
+<h2 class="font-headline font-black text-5xl md:text-7xl lg:text-8xl text-white tracking-tighter uppercase mb-12 leading-[0.85]">
+                    O QUE <span class="text-primary italic">NOS MOVE</span>
+</h2>
+<div class="space-y-8">
+<p class="text-white text-2xl md:text-3xl font-headline font-light leading-snug">
+                        Não fabricamos apenas produtos. Criamos ferramentas que protegem vidas, garantem o sucesso de missões e definem o padrão de excelência tática no Brasil.
+                    </p>
+<p class="text-white/60 text-xl md:text-2xl font-headline font-light uppercase tracking-widest italic">
+                        - TACTICAL ARCHITECT SPEC.
+                    </p>
+<div class="pt-8">
+<button class="anodized-gradient text-white px-10 py-5 font-headline font-black text-lg tracking-widest uppercase hover:-translate-y-1 hover:translate-x-1 transition-transform border-none outline-none ring-0">
+                            CONHEÇA A LINHA 2024
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Component -->
+<footer class="bg-[#a3b18a] dark:bg-[#3e4a2e] flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 gap-6 docked full-width bottom-0">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="text-xl font-black text-stone-900 dark:text-stone-50 font-headline tracking-tighter">FORÇA BRASIL</span>
+<p class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-stone-800 dark:text-stone-200 opacity-80">© FORÇA BRASIL. TACTICAL ARCHITECT SPEC. ALL RIGHTS RESERVED.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-stone-800 dark:text-stone-200 opacity-80 hover:opacity-100 hover:text-red-700 dark:hover:text-red-400 transition-all hover:-translate-y-1" href="#">Missão</a>
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-stone-800 dark:text-stone-200 opacity-80 hover:opacity-100 hover:text-red-700 dark:hover:text-red-400 transition-all hover:-translate-y-1" href="#">História</a>
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-stone-800 dark:text-stone-200 opacity-80 hover:opacity-100 hover:text-red-700 dark:hover:text-red-400 transition-all hover:-translate-y-1" href="#">Valores</a>
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-stone-800 dark:text-stone-200 opacity-80 hover:opacity-100 hover:text-red-700 dark:hover:text-red-400 transition-all hover:-translate-y-1" href="#">Termos</a>
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-stone-800 dark:text-stone-200 opacity-80 hover:opacity-100 hover:text-red-700 dark:hover:text-red-400 transition-all hover:-translate-y-1" href="#">Privacidade</a>
+</div>
+</footer>
+</body></html>

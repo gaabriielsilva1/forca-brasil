@@ -1,211 +1,254 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Truck, ShieldCheck, Headset, ChevronLeft, ChevronRight, Percent, ShoppingCart } from 'lucide-react';
-import { mockData } from '../data/mockData';
+import { ArrowRight, ShoppingCart } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { toast } from 'react-hot-toast';
 import heroImg from '../assets/hero.png';
 import QuickSizeModal from '../components/QuickSizeModal';
 
-const banners = [
-  {
-    id: 1,
-    title: "Equipamento de Elite",
-    subtitle: "Resistência máxima para missões críticas.",
-    image: heroImg
-  },
-  {
-    id: 2,
-    title: "Cutelaria Tática",
-    subtitle: "Lâminas de alta performance em aço carbono.",
-    image: "https://images.unsplash.com/photo-1589104082498-34eb1df4d9d1?w=1200&q=80"
-  },
-  {
-    id: 3,
-    title: "Vestuário Operacional",
-    subtitle: "Conforto e camuflagem para todos os terrenos.",
-    image: "https://images.unsplash.com/photo-1596541530949-c1e1ecaca779?w=1200&q=80"
-  }
-];
+// ─── Reusable Product Card ────────────────────────────────────────────────────
+const ProductCard = ({ product, onAddToCart, badge }) => (
+  <div className="group flex flex-col bg-white border border-[var(--color-border)] h-full">
+    <Link to={`/produto/${product.id}`} className="relative overflow-hidden aspect-square bg-[var(--color-cream)] flex items-center justify-center p-6">
+      {badge && (
+        <span className="absolute top-3 left-3 bg-[var(--color-ink)] text-white text-[10px] font-bold px-2 py-1 uppercase tracking-widest z-10">
+          {badge}
+        </span>
+      )}
+      <img
+        src={product.image}
+        alt={product.name}
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      />
+    </Link>
+    <div className="p-5 flex flex-col flex-1">
+      <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--color-muted)] mb-1">
+        {product.subCategory || product.category}
+      </span>
+      <Link to={`/produto/${product.id}`}>
+        <h3 className="text-base font-bold text-[var(--color-ink)] uppercase leading-tight hover:text-[var(--color-cta)] transition-colors line-clamp-2 mb-1">
+          {product.name}
+        </h3>
+      </Link>
+      <p className="text-[12px] text-[var(--color-muted)] line-clamp-1 mb-4">{product.description}</p>
+      
+      <div className="mt-auto pt-3 border-t border-[var(--color-border)] flex items-end justify-between">
+        <div className="flex flex-col">
+          {product.oldPrice && (
+            <span className="text-[11px] line-through text-[var(--color-muted)] leading-none mb-1">
+              R$ {product.oldPrice.toFixed(2).replace('.', ',')}
+            </span>
+          )}
+          <span className="font-heading text-2xl text-[var(--color-cta)] leading-none">
+            R$ {product.price.toFixed(2).replace('.', ',')}
+          </span>
+        </div>
+        <button
+          onClick={() => onAddToCart(product)}
+          className="w-10 h-10 bg-[var(--color-ink)] text-white flex items-center justify-center hover:bg-[var(--color-cta)] transition-all transform hover:scale-105 active:scale-95 shadow-md"
+        >
+          <ShoppingCart size={18} />
+        </button>
+      </div>
+    </div>
+  </div>
+);
 
+// ─── Home Page ───────────────────────────────────────────────────────────────
 const Home = () => {
-  const [currentBanner, setCurrentBanner] = useState(0);
-  const [discountIndex, setDiscountIndex] = useState(0);
-  const { adicionarAoCarrinho } = useShop();
+  const { products, loading, adicionarAoCarrinho } = useShop();
   const [sizeModal, setSizeModal] = useState({ isOpen: false, product: null });
 
-  // Filter items with "discount" (mocking some as discounted)
-  const discountedItems = mockData.map(item => ({
-    ...item,
-    oldPrice: item.price * 1.2
-  })).slice(0, 6);
+  const topSellers = products.slice(0, 4);
+  const newArrivals = products.slice(8, 12);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentBanner((prev) => (prev + 1) % banners.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const nextBanner = () => setCurrentBanner((prev) => (prev + 1) % banners.length);
-  const prevBanner = () => setCurrentBanner((prev) => (prev - 1 + banners.length) % banners.length);
+  const handleAddToCart = (product) => {
+    if (product.sizes) {
+      setSizeModal({ isOpen: true, product });
+    } else {
+      adicionarAoCarrinho(product);
+      toast.success(`${product.name} adicionado!`, { icon: '📦' });
+    }
+  };
 
   return (
-    <div className="bg-superficie">
-      {/* Rotating Hero Banner */}
-      <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center bg-black overflow-hidden">
-        {banners.map((banner, index) => (
-          <div 
-            key={banner.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentBanner ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
-            style={{ 
-              backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${banner.image})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center'
-            }}
-          >
-            <div className="h-full flex flex-col items-center justify-center text-center px-4">
-              <h1 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter mb-4 animate-fadeInUp">
-                {banner.title}
-              </h1>
-              <div className="w-20 h-1 bg-escarlate mb-6"></div>
-              <p className="text-lg md:text-xl text-gray-200 mb-10 font-medium max-w-2xl mx-auto">
-                {banner.subtitle}
-              </p>
-              <Link to="/catalogo" className="bg-escarlate text-white px-10 py-4 font-black text-sm rounded-sm uppercase tracking-wider hover:bg-red-800 transition-all transform hover:scale-105 shadow-xl">
-                Ver Equipamentos
+    <div className="bg-[var(--color-cream)] relative overflow-x-hidden">
+      {/* ── HERO ───────────────────────────────────────────────────────── */}
+      {/* ── HERO ───────────────────────────────────────────────────────── */}
+      <section className="relative h-[calc(100vh-5rem)] flex items-center overflow-hidden">
+        {/* Imagem de Fundo em Camada Total */}
+        <div 
+          className="absolute inset-0 w-full h-full bg-cover bg-center"
+          style={{ 
+            backgroundImage: `url(${heroImg})`,
+            backgroundColor: 'var(--color-ink)' // Fallback
+          }}
+        />
+        
+        {/* Gradiente de Legibilidade - do canto inferior esquerdo para cima */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-ink)]/90 via-[var(--color-ink)]/40 to-transparent z-0" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+          <div className="animate-in fade-in slide-in-from-bottom-6 duration-1000">
+            <h1 className="text-white text-6xl md:text-[110px] leading-[0.85] font-black mb-8 tracking-tighter uppercase italic drop-shadow-2xl">
+              EQUIPAMENTOS<br /><span className="text-white">DE QUALIDADE</span>
+            </h1>
+            
+            <div className="w-48 h-1.5 bg-[var(--color-cta)] mb-8 shadow-lg shadow-[var(--color-cta)]/20" />
+            
+            <p className="text-white/90 text-base md:text-xl font-medium mb-12 max-w-lg leading-relaxed border-l-2 border-white/20 pl-6">
+              A melhor seleção de equipamentos para suas aventuras. Qualidade e resistência em cada detalhe para o seu dia a dia.
+            </p>
+
+            <div className="flex flex-wrap gap-6">
+              <Link
+                to="/catalogo"
+                className="bg-[var(--color-cta)] text-white px-12 py-5 text-[12px] font-black uppercase tracking-[0.2em] hover:bg-[var(--color-cta-hover)] transition-all transform hover:-translate-y-1 shadow-2xl shadow-[var(--color-cta)]/40"
+              >
+                Ver Coleção
               </Link>
+              <a
+                href="https://wa.me/5511999999999"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-transparent border-2 border-white/40 text-white px-12 py-5 text-[12px] font-black uppercase tracking-[0.2em] hover:bg-white hover:text-[var(--color-ink)] transition-all transform hover:-translate-y-1"
+              >
+                Fale Conosco
+              </a>
             </div>
           </div>
-        ))}
-        
-        {/* Banner Controls */}
-        <button onClick={prevBanner} className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/10 hover:bg-white/20 p-2 rounded-full text-white transition-colors">
-          <ChevronLeft size={32} />
-        </button>
-        <button onClick={nextBanner} className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/10 hover:bg-white/20 p-2 rounded-full text-white transition-colors">
-          <ChevronRight size={32} />
-        </button>
-        
-        {/* Banner Indicators */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-          {banners.map((_, i) => (
-            <button 
-              key={i} 
-              onClick={() => setCurrentBanner(i)}
-              className={`w-3 h-3 rounded-full transition-all ${i === currentBanner ? 'bg-escarlate w-8' : 'bg-white/50'}`}
-            />
-          ))}
-        </div>
-      </section>
-      
-      {/* Icons Section (Restored to larger size) */}
-      <section className="py-20 bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="px-6 py-10 border border-gray-100 rounded-sm shadow-sm hover:shadow-md transition-shadow hover:border-militar group bg-superficie">
-               <div className="w-16 h-16 mx-auto bg-militar text-white flex items-center justify-center rounded-sm mb-6 group-hover:bg-escarlate transition-colors">
-                  <Truck size={32} />
-               </div>
-               <h3 className="text-xl font-black text-gray-800 mb-3 uppercase tracking-wide">Pronta Entrega</h3>
-               <p className="text-gray-600 font-medium leading-relaxed">Amplo estoque verificado para envio imediato para todas as frentes no território nacional.</p>
-            </div>
-            <div className="px-6 py-10 border border-gray-100 rounded-sm shadow-sm hover:shadow-md transition-shadow hover:border-militar group bg-superficie">
-               <div className="w-16 h-16 mx-auto bg-militar text-white flex items-center justify-center rounded-sm mb-6 group-hover:bg-escarlate transition-colors">
-                  <ShieldCheck size={32} />
-               </div>
-               <h3 className="text-xl font-black text-gray-800 mb-3 uppercase tracking-wide">100% Original</h3>
-               <p className="text-gray-600 font-medium leading-relaxed">Trabalhamos estritamente com equipamentos operacionais certificados pelos melhores fabricantes.</p>
-            </div>
-            <div className="px-6 py-10 border border-gray-100 rounded-sm shadow-sm hover:shadow-md transition-shadow hover:border-militar group bg-superficie">
-               <div className="w-16 h-16 mx-auto bg-militar text-white flex items-center justify-center rounded-sm mb-6 group-hover:bg-escarlate transition-colors">
-                  <Headset size={32} />
-               </div>
-               <h3 className="text-xl font-black text-gray-800 mb-3 uppercase tracking-wide">Suporte Especializado</h3>
-               <p className="text-gray-600 font-medium leading-relaxed">Especialistas com conhecimento prático prontos para te ajudar na escolha do melhor carregamento.</p>
-            </div>
         </div>
       </section>
 
-      {/* Discounted Items Carousel */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between mb-10">
-            <div className="flex items-center gap-3">
-              <div className="bg-escarlate text-white p-2 text-xl">
-                <Percent size={24} />
+      {/* ── TOP SELLERS ────────────────────────────────────────────────── */}
+      <section className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <div className="flex items-center gap-3 mb-1">
+                <div className="w-1 h-6 bg-[var(--color-cta)]" />
+                <h2 className="text-4xl text-[var(--color-ink)]">MAIS VENDIDOS</h2>
               </div>
-              <h2 className="text-3xl font-black text-gray-900 uppercase tracking-tighter">Ofertas Sugeridas</h2>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted)] ml-4">
+                Confira os produtos mais desejados pelos nossos clientes
+              </p>
             </div>
-            <div className="flex gap-2">
-              <button 
-                onClick={() => setDiscountIndex(prev => Math.max(0, prev - 1))}
-                className={`p-2 rounded-full border border-gray-200 transition-colors ${discountIndex === 0 ? 'text-gray-300' : 'hover:bg-militar hover:text-white'}`}
-              >
-                <ChevronLeft size={24} />
-              </button>
-              <button 
-                onClick={() => setDiscountIndex(prev => Math.min(discountedItems.length - 3, prev + 1))}
-                className={`p-2 rounded-full border border-gray-200 transition-colors ${discountIndex >= discountedItems.length - 3 ? 'text-gray-300' : 'hover:bg-militar hover:text-white'}`}
-              >
-                <ChevronRight size={24} />
-              </button>
-            </div>
+            <Link
+              to="/catalogo"
+              className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-cta)] hover:underline flex items-center gap-1"
+            >
+              Ver Catálogo <ArrowRight size={12} />
+            </Link>
           </div>
 
-          <div className="overflow-hidden">
-            <div 
-              className="flex transition-transform duration-500 ease-in-out" 
-              style={{ transform: `translateX(-${discountIndex * (100 / 3)}%)` }}
-            >
-              {discountedItems.map(item => (
-                <div key={item.id} className="w-full md:w-1/3 flex-shrink-0 px-3">
-                  <div className="bg-white border border-gray-200 rounded-sm shadow-sm hover:shadow-lg transition-all group h-full flex flex-col">
-                    <Link to={`/produto/${item.id}`} className="relative aspect-[4/5] overflow-hidden bg-gray-50 border-b border-gray-100 flex items-center justify-center">
-                      <img src={item.image} alt={item.name} className="object-cover h-full w-full group-hover:scale-110 transition-transform duration-700" />
-                      <div className="absolute top-4 right-4 bg-escarlate text-white font-black px-3 py-1 text-sm rounded-sm animate-pulse">
-                        -20%
-                      </div>
-                    </Link>
-                    <div className="p-6 flex flex-col flex-1">
-                      <span className="text-[10px] font-black text-militar uppercase tracking-widest mb-2">{item.category}</span>
-                      <Link to={`/produto/${item.id}`}>
-                        <h3 className="font-bold text-gray-900 mb-4 h-12 overflow-hidden leading-tight text-lg hover:text-militar transition-colors">{item.name}</h3>
-                      </Link>
-                      <div className="mt-auto flex items-end justify-between">
-                        <div>
-                          <p className="text-gray-400 line-through text-sm">R$ {item.oldPrice.toFixed(2)}</p>
-                          <p className="text-3xl font-black text-escarlate">R$ {item.price.toFixed(2)}</p>
-                        </div>
-                        <button 
-                          onClick={() => {
-                            if (item.sizes) {
-                              setSizeModal({ isOpen: true, product: item });
-                            } else {
-                              adicionarAoCarrinho(item);
-                              toast.success(`${item.name} pronto para combate!`, { icon: '📦' });
-                            }
-                          }}
-                          className="bg-militar text-white p-3 hover:bg-black transition-colors"
-                        >
-                          <ShoppingCart size={20} />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {topSellers.map((product, i) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={handleAddToCart}
+                badge={i === 0 ? 'Novidade' : undefined}
+              />
+            ))}
           </div>
         </div>
       </section>
 
-      <QuickSizeModal 
-        isOpen={sizeModal.isOpen} 
+      {/* ── PROMOTIONS (Ex-Novidades) ────────────────────────────────── */}
+      <section className="bg-white py-16 border-t border-[var(--color-border)]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <div className="flex items-center gap-3 mb-1">
+                <div className="w-1 h-6 bg-[var(--color-cta)]" />
+                <h2 className="text-4xl text-[var(--color-ink)] uppercase">PROMOÇÕES</h2>
+              </div>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted)] ml-4">
+                Aproveite nossas ofertas em itens selecionados
+              </p>
+            </div>
+            <Link
+              to="/catalogo"
+              className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-cta)] hover:underline flex items-center gap-1"
+            >
+              Ver Tudo <ArrowRight size={12} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {newArrivals.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={{
+                  ...product,
+                  oldPrice: product.price * 1.25 // Simulando preço anterior
+                }}
+                onAddToCart={handleAddToCart}
+                badge="Oferta"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── IMPACT CATEGORIES ────────────────────────────────────────── */}
+      <section className="bg-[var(--color-tactical)] py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            {/* Categoria 1: Tática */}
+            <div className="relative h-[480px] group overflow-hidden flex items-end p-8">
+              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" 
+                   style={{ backgroundImage: `url(${products[0]?.image})` }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              <div className="relative z-10 w-full animate-in fade-in slide-in-from-bottom-4">
+                <span className="text-[var(--color-tactical-muted)] text-[10px] font-black uppercase tracking-[0.3em] mb-2 block">Premium Selection</span>
+                <h3 className="text-white text-4xl font-black italic uppercase tracking-tighter mb-6">VESTUÁRIO<br />E ACESSÓRIOS</h3>
+                <Link to="/catalogo?cat=Vestuário" className="inline-block bg-white text-[var(--color-ink)] px-8 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[var(--color-cta)] hover:text-white transition-all shadow-xl">
+                  Explorar Agora
+                </Link>
+              </div>
+            </div>
+
+            {/* Categoria 2: Cutelaria */}
+            <div className="relative h-[480px] group overflow-hidden flex items-end p-8">
+              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" 
+                   style={{ backgroundImage: `url(${products[12]?.image})` }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              <div className="relative z-10 w-full">
+                <span className="text-[var(--color-tactical-muted)] text-[10px] font-black uppercase tracking-[0.3em] mb-2 block">Lâminas e Ferramentas</span>
+                <h3 className="text-white text-4xl font-black italic uppercase tracking-tighter mb-6">CUTELARIA<br />DE PRECISÃO</h3>
+                <Link to="/catalogo?cat=Cutelaria" className="inline-block bg-white text-[var(--color-ink)] px-8 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[var(--color-cta)] hover:text-white transition-all shadow-xl">
+                  Ver Coleção
+                </Link>
+              </div>
+            </div>
+
+            {/* Categoria 3: Camping/Mochilas */}
+            <div className="relative h-[480px] group overflow-hidden flex items-end p-8">
+              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" 
+                   style={{ backgroundImage: `url(${products[16]?.image})` }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              <div className="relative z-10 w-full">
+                <span className="text-[var(--color-tactical-muted)] text-[10px] font-black uppercase tracking-[0.3em] mb-2 block">Exploração Outdoor</span>
+                <h3 className="text-white text-4xl font-black italic uppercase tracking-tighter mb-6">AVENTURA E<br />CAMPING</h3>
+                <Link to="/catalogo?cat=Camping" className="inline-block bg-white text-[var(--color-ink)] px-8 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[var(--color-cta)] hover:text-white transition-all shadow-xl">
+                  Ver Coleção
+                </Link>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <QuickSizeModal
+        isOpen={sizeModal.isOpen}
         onClose={() => setSizeModal({ isOpen: false, product: null })}
         product={sizeModal.product}
         onConfirm={(size) => {
           adicionarAoCarrinho({ ...sizeModal.product, size });
-          toast.success(`${sizeModal.product.name} (${size}) pronto para combate!`, { icon: '📦' });
+          toast.success(`${sizeModal.product.name} (${size}) adicionado!`, { icon: '📦' });
         }}
       />
     </div>

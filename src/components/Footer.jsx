@@ -1,65 +1,86 @@
-
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Instagram, Facebook } from 'lucide-react';
+import FBLogo from './FBLogo';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#1a1f18] text-gray-300 py-12 border-t-4 border-escarlate mt-auto">
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-[var(--color-sage)] text-white">
+      <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        {/* Brand */}
         <div>
-          <h3 className="text-xl font-black text-white uppercase mb-4 tracking-wider">Força Brasil</h3>
-          <p className="text-sm leading-relaxed mb-6 font-medium text-gray-400">Equipamentos táticos e de sobrevivência testados em condições extremas para missões reais.</p>
-          <div className="flex gap-4">
-            <a href="#" className="w-10 h-10 rounded-sm bg-gray-800 flex items-center justify-center hover:bg-militar transition-colors text-white"><Instagram size={20} /></a>
-            <a href="#" className="w-10 h-10 rounded-sm bg-gray-800 flex items-center justify-center hover:bg-militar transition-colors text-white"><Facebook size={20} /></a>
+          <FBLogo />
+          <p className="text-[11px] font-medium leading-relaxed text-white/70 max-w-[220px] mt-4">
+            Equipamentos de alta performance projetados para o seu dia a dia e aventuras. Desenvolvidos para durabilidade e resistência absoluta.
+          </p>
+          <div className="flex gap-3 mt-5">
+            {['📦', '🗺️', '⭐'].map((icon, i) => (
+              <span key={i} className="w-8 h-8 bg-white/10 rounded flex items-center justify-center text-sm hover:bg-white/20 transition-colors cursor-pointer">
+                {icon}
+              </span>
+            ))}
           </div>
         </div>
 
+        {/* Institucional */}
         <div>
-          <h4 className="text-sm font-bold text-white uppercase mb-4 tracking-wider">Navegação Rápida</h4>
-          <ul className="space-y-2 text-sm font-medium text-gray-400">
-            <li><Link to="/" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Início</Link></li>
-            <li><Link to="/catalogo" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Catálogo Completo</Link></li>
-            <li><Link to="/carrinho" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Seu Carrinho</Link></li>
-            <li><Link to="/login" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Minha Conta</Link></li>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-4">Institucional</p>
+          <ul className="space-y-2 text-[12px] font-medium text-white/80">
+            <li><Link to="/sobre" onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Sobre Nós</Link></li>
+            <li><Link to="/politicas?tab=termos" onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Termos de Uso</Link></li>
+            <li><Link to="/politicas?tab=privacidade" onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Privacidade</Link></li>
+            <li><Link to="/politicas?tab=devolucoes" onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Devoluções</Link></li>
           </ul>
         </div>
 
+        {/* Suporte */}
         <div>
-          <h4 className="text-sm font-bold text-white uppercase mb-4 tracking-wider">Atendimento & Políticas</h4>
-          <ul className="space-y-2 text-sm font-medium text-gray-400">
-            <li><Link to="/politicas?tab=termos" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Termos de Uso</Link></li>
-            <li><Link to="/politicas?tab=privacidade" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Privacidade & LGPD</Link></li>
-            <li><Link to="/politicas?tab=devolucoes" onClick={() => window.scrollTo(0, 0)} className="hover:text-militar transition-colors">Trocas e Devoluções</Link></li>
-            <li><a href="https://wa.me/5548999999999" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors">WhatsApp de Suporte</a></li>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-4">Suporte</p>
+          <ul className="space-y-2 text-[12px] font-medium text-white/80">
+            <li>
+              <a href="https://wa.me/5548999999999" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                Envio
+              </a>
+            </li>
+            <li><Link to="/politicas?tab=devolucoes" onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Devoluções</Link></li>
+            <li>
+              <a href="https://wa.me/5548999999999" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                Contato
+              </a>
+            </li>
           </ul>
         </div>
 
+        {/* Newsletter */}
         <div>
-          <h4 className="text-sm font-bold text-white uppercase mb-4 tracking-wider">Contato & Local</h4>
-          <ul className="space-y-3 text-sm font-medium text-gray-400">
-            <li className="flex gap-3"><MapPin size={18} className="text-militar flex-shrink-0" /> <span>Rua Centenário, 456<br />Centro - Criciúma/SC</span></li>
-            <li className="flex gap-3 items-center"><Phone size={18} className="text-militar" /> <span>(11) 99999-9999</span></li>
-            <li className="flex gap-3 items-center"><Mail size={18} className="text-militar" /> <span>contato@forcabrasil.com.br</span></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-sm font-bold text-white uppercase mb-4 tracking-wider">Newsletter</h4>
-          <p className="text-sm font-medium mb-4 text-gray-400">Receba novidades e equipamentos no seu email, recruta.</p>
-          <form className="flex rounded-sm overflow-hidden">
-            <input type="email" placeholder="SEU EMAIL..." className="w-full px-3 py-2 bg-gray-800 outline-none text-white text-sm" />
-            <button type="submit" className="bg-escarlate px-4 font-bold text-white uppercase text-sm hover:bg-red-800 transition-colors">Assinar</button>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-4">Novidades</p>
+          <p className="text-[11px] text-white/70 mb-3 leading-relaxed">
+            Cadastre-se para receber ofertas exclusivas e atualizações sobre novos produtos.
+          </p>
+          <form className="flex" onSubmit={(e) => e.preventDefault()}>
+            <input
+              type="email"
+              placeholder="Digite seu e-mail"
+              className="flex-1 bg-white/10 text-white text-[11px] px-3 py-2 outline-none placeholder:text-white/40 border border-white/20"
+            />
+            <button
+              type="submit"
+              className="bg-[var(--color-cta)] px-3 py-2 text-white hover:bg-[var(--color-cta-hover)] transition-colors"
+            >
+              ▶
+            </button>
           </form>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold uppercase tracking-wider text-gray-500">
-        <span>&copy; {new Date().getFullYear()} Força Brasil Militar. Todos os direitos reservados.</span>
-        <div className="flex gap-4">
-          <Link to="/politicas?tab=termos" onClick={() => window.scrollTo(0, 0)} className="hover:text-gray-300 transition-colors">Termos</Link>
-          <Link to="/politicas?tab=privacidade" onClick={() => window.scrollTo(0, 0)} className="hover:text-gray-300 transition-colors">Privacidade</Link>
-          <Link to="/politicas?tab=devolucoes" onClick={() => window.scrollTo(0, 0)} className="hover:text-gray-300 transition-colors">Devoluções</Link>
+
+      {/* Bottom bar */}
+      <div className="border-t border-white/10 px-6 py-4">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 text-[10px] font-medium text-white/50 uppercase tracking-widest">
+          <span>© 2024 Força Brasil. Sua loja completa de equipamentos e aventura.</span>
+          <div className="flex gap-6">
+            <Link to="/politicas?tab=termos" onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Termos</Link>
+            <Link to="/politicas?tab=privacidade" onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Privacidade</Link>
+            <Link to="/politicas?tab=devolucoes" onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Devoluções</Link>
+          </div>
         </div>
       </div>
     </footer>

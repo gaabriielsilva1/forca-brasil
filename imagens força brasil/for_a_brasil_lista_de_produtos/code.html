@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FORÇA BRASIL | Tactical Precision Engineered</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#ffb3ac",
+              "surface-container-low": "#f3f4f5",
+              "on-background": "#191c1d",
+              "background": "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#141f05",
+              "surface-container": "#edeeef",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "on-surface": "#191c1d",
+              "surface-dim": "#d9dadb",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#e1e3e4",
+              "surface-bright": "#f8f9fa",
+              "on-secondary-fixed": "#062015",
+              "surface": "#f8f9fa",
+              "on-tertiary-container": "#384425",
+              "surface-container-highest": "#e1e3e4",
+              "secondary-fixed": "#ccead8",
+              "inverse-on-surface": "#f0f1f2",
+              "tertiary": "#566342",
+              "on-primary-container": "#86000d",
+              "primary": "#ba1a20",
+              "outline-variant": "#c6c8bb",
+              "primary-container": "#ff8a81",
+              "on-surface-variant": "#45483f",
+              "on-primary-fixed": "#410003",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "primary-fixed": "#ffdad6",
+              "tertiary-container": "#a3b18a",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "error": "#ba1a1a",
+              "secondary-container": "#ccead8",
+              "error-container": "#ffdad6",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed-dim": "#b0cdbc",
+              "outline": "#76786e",
+              "tertiary-fixed-dim": "#becca3",
+              "secondary": "#4a6456",
+              "on-secondary-fixed-variant": "#324c3f",
+              "surface-tint": "#ba1a20",
+              "on-secondary-container": "#4f6a5c",
+              "on-primary-fixed-variant": "#930010",
+              "on-error-container": "#93000a",
+              "tertiary-fixed": "#dae8be",
+              "primary-fixed-dim": "#ffb3ac"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #ba1a20 0%, #86000d 100%);
+        }
+        .btn-primary-gradient:hover {
+            transform: translate(2px, -2px);
+            box-shadow: -4px 4px 0px rgba(25, 28, 29, 0.1);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: #a3b18a; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-50 bg-[#a3b18a] dark:bg-[#3e4a2e] border-0 no-borders">
+<div class="text-2xl font-black tracking-tighter text-[#191c1d] dark:text-white font-headline uppercase">
+            FORÇA BRASIL
+        </div>
+<div class="hidden md:flex items-center space-x-8 font-headline uppercase tracking-widest font-bold text-xs">
+<a class="text-[#191c1d] border-b-4 border-[#ba1a20] pb-1" href="#">EQUIPMENT</a>
+<a class="text-[#191c1d]/80 hover:text-[#191c1d] transition-colors" href="#">APPAREL</a>
+<a class="text-[#191c1d]/80 hover:text-[#191c1d] transition-colors" href="#">TACTICAL</a>
+<a class="text-[#191c1d]/80 hover:text-[#191c1d] transition-colors" href="#">TRAINING</a>
+<a class="text-[#191c1d]/80 hover:text-[#191c1d] transition-colors" href="#">NEW ARRIVALS</a>
+</div>
+<div class="flex items-center space-x-6">
+<div class="hidden lg:flex items-center bg-surface-container px-3 py-1 border-0">
+<span class="material-symbols-outlined text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-[10px] w-48 font-headline tracking-widest uppercase" placeholder="SEARCH MISSION DATA..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-[#191c1d] hover:bg-[#191c1d]/5 p-2 transition-colors active:scale-95 duration-100">person</button>
+<button class="material-symbols-outlined text-[#191c1d] hover:bg-[#191c1d]/5 p-2 transition-colors active:scale-95 duration-100">shopping_cart</button>
+</div>
+</nav>
+<div class="flex">
+<!-- SideNavBar / Filters -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-64px)] sticky top-16 p-6 space-y-4 bg-[#f8f9fa] dark:bg-[#191c1d] w-64 border-r-0 tonal-layering">
+<div class="mb-6">
+<h2 class="text-on-surface font-headline font-black text-lg tracking-tighter">FILTERS</h2>
+<p class="text-[10px] font-headline font-bold text-primary tracking-widest">MISSION PARAMETERS</p>
+</div>
+<div class="space-y-2 overflow-y-auto pr-2">
+<div class="flex items-center space-x-3 p-3 bg-[#a3b18a] text-[#191c1d] font-black border-l-4 border-[#ba1a20] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-sm">category</span>
+<span class="font-headline text-xs tracking-tighter uppercase">CATEGORIES</span>
+</div>
+<div class="flex items-center space-x-3 p-3 text-[#191c1d]/60 dark:text-white/60 hover:bg-[#edeeef] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-sm">payments</span>
+<span class="font-headline text-xs tracking-tighter uppercase">PRICE RANGE</span>
+</div>
+<div class="flex items-center space-x-3 p-3 text-[#191c1d]/60 dark:text-white/60 hover:bg-[#edeeef] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-sm">factory</span>
+<span class="font-headline text-xs tracking-tighter uppercase">BRAND</span>
+</div>
+<div class="flex items-center space-x-3 p-3 text-[#191c1d]/60 dark:text-white/60 hover:bg-[#edeeef] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-sm">straighten</span>
+<span class="font-headline text-xs tracking-tighter uppercase">SIZE</span>
+</div>
+<div class="flex items-center space-x-3 p-3 text-[#191c1d]/60 dark:text-white/60 hover:bg-[#edeeef] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-sm">palette</span>
+<span class="font-headline text-xs tracking-tighter uppercase">COLOR</span>
+</div>
+<div class="flex items-center space-x-3 p-3 text-[#191c1d]/60 dark:text-white/60 hover:bg-[#edeeef] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="font-headline text-xs tracking-tighter uppercase">RATING</span>
+</div>
+</div>
+<button class="mt-auto btn-primary-gradient text-white font-headline font-bold py-4 text-xs tracking-[0.2em] transition-all active:scale-95">
+                APPLY FILTERS
+            </button>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 bg-surface">
+<!-- Header Section -->
+<header class="mb-12 flex justify-between items-end">
+<div>
+<h1 class="text-5xl font-headline font-black tracking-tighter text-on-surface mb-2">EQUIPAMENTO TÁTICO</h1>
+<div class="flex space-x-4 text-[10px] font-headline font-bold tracking-widest text-on-surface-variant">
+<span>DISPLAYING 24 UNITS</span>
+<span class="text-primary">•</span>
+<span>SORT BY: POPULARITY</span>
+</div>
+</div>
+<div class="flex space-x-2">
+<div class="w-10 h-10 flex items-center justify-center bg-surface-container-high cursor-pointer">
+<span class="material-symbols-outlined text-sm">grid_view</span>
+</div>
+<div class="w-10 h-10 flex items-center justify-center bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-sm">view_list</span>
+</div>
+</div>
+</header>
+<!-- Product Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+<!-- Product 1 -->
+<div class="group cursor-pointer">
+<div class="relative bg-surface-container-high overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Rugged multicam tactical backpack on concrete" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_L_71Xj9WnUY82fDq8Rw2I86QS0x_DCs1g5_mRgohWjBxMVwUgsFgrLIg-97ldVhXCEZA6LMUYoy3_0E_bqbJQnbXUL-kJhQVVgo8CnGhjjjuu6Y17X-cM4KSxz3aMb1OidBsUZrVvRG7YP0FmfMb2rIQ8arF4YlL2BCRb2S4toi_j1IHw4pHtGLdPpq_voliKQ2OOTECr4ZMyh_IvvTBiYKwLSsnlwIv4pG2KooxuZx5zpPGTy7TH4QFKUhbSsu8LOwkWEXCMnU"/>
+<div class="absolute top-4 left-0 bg-primary text-white text-[9px] font-headline font-bold px-3 py-1 tracking-widest uppercase">New Arrival</div>
+<div class="absolute inset-0 bg-on-surface/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline font-bold text-sm tracking-tight uppercase">Mochila Tática Alpha-7</h3>
+<span class="font-headline font-black text-primary text-sm">R$ 849,90</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary/30">star</span>
+<span class="text-[9px] font-bold text-on-surface-variant ml-2 tracking-tighter">(128 REVIEWS)</span>
+</div>
+<button class="w-full btn-primary-gradient text-white py-3 text-[10px] font-headline font-black tracking-widest transition-all">ADICIONAR AO CARRINHO</button>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="group cursor-pointer">
+<div class="relative bg-surface-container-high overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Heavy duty black combat boots in studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD31_wWGA8eGB4zYw4YI5GNGqsvf82wI-8g2L57dJ1Mnzw3CfGfeO3QOzbGFB7WhgZv_6KviryN7kwblAOCXYGQ6xnwh1cpCJl9yJ3jFWjun0qGiagD5n0xPMgHebTRmiXIVVIlJj7UGUHYbZRSvEUEJbM5zgBD0dThoQKmsB_D_ExdlPeLAiT26cComq_cpB5f3ao_zJaSTrdT0dcpAWVP4BnBQWBE6C4TS9uVj_e3iYZBV2GJcguytB3t3ww75GSHUwBNQIlpsD4"/>
+<div class="absolute inset-0 bg-on-surface/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline font-bold text-sm tracking-tight uppercase">Bota de Combate Desert Storm</h3>
+<span class="font-headline font-black text-primary text-sm">R$ 629,00</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[9px] font-bold text-on-surface-variant ml-2 tracking-tighter">(242 REVIEWS)</span>
+</div>
+<button class="w-full btn-primary-gradient text-white py-3 text-[10px] font-headline font-black tracking-widest transition-all">ADICIONAR AO CARRINHO</button>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="group cursor-pointer">
+<div class="relative bg-surface-container-high overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Compression running shirt displayed on mannequin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgtdBdvqkRfpPDRaSO78hk0Z-YVR71J9e3i1I5oHBjf4MVGJYVLzqF63pBnkTIRPATOOTWvKzt06xJ93c_r6XitnqBqH8nWA8hmnIVzNTjgvb22iBzG1BCx2WetWw7zk0ZH2ayemuXa2pVDjxxc0H9EoK8dgOioUUlm6Sc8IZdjpVef8qqM_Z0s788d4aKLic8ekajZP5EjSk1LcXpvWLSqh_cPnpDY4Q3UP08klgTt8ixb4ZW7PNICAt3S_0L-1tZB22bBukLtoY"/>
+<div class="absolute top-4 left-0 bg-tertiary text-white text-[9px] font-headline font-bold px-3 py-1 tracking-widest uppercase">Best Seller</div>
+<div class="absolute inset-0 bg-on-surface/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline font-bold text-sm tracking-tight uppercase">Camisa Térmica Delta Force</h3>
+<span class="font-headline font-black text-primary text-sm">R$ 189,90</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary/30">star</span>
+<span class="text-[9px] font-bold text-on-surface-variant ml-2 tracking-tighter">(96 REVIEWS)</span>
+</div>
+<button class="w-full btn-primary-gradient text-white py-3 text-[10px] font-headline font-black tracking-widest transition-all">ADICIONAR AO CARRINHO</button>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="group cursor-pointer">
+<div class="relative bg-surface-container-high overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern 4-person camping tent in pine forest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfOXXwP5LXowAs1yRoWdws7bhEAXQz9FmqX00-LZyqdg_nJXhBjaxQ-UAnUXQSP_lx1IsTD9_klHosRzDAD7o8tMHRC7jQ1jKJTy-VuD1zdtci3RYgT-zfRFgsZkdX-uhsQvXy0T4f8XcZ8NmZYB8PoBfNH9UWfMtIjh1NbtP68F6JY5TLCsroRG5wQReJZMTXT7j6Pb54x48LZusTrP9r_-VTjw4j-41F9rs-AXgIZmZva8cNJSXLs4h3sH-p_Z3enPQxX3Bcuoo"/>
+<div class="absolute inset-0 bg-on-surface/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline font-bold text-sm tracking-tight uppercase">Barraca Expedição 4P XT</h3>
+<span class="font-headline font-black text-primary text-sm">R$ 1.450,00</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[12px] text-primary/30">star</span>
+<span class="text-[9px] font-bold text-on-surface-variant ml-2 tracking-tighter">(54 REVIEWS)</span>
+</div>
+<button class="w-full btn-primary-gradient text-white py-3 text-[10px] font-headline font-black tracking-widest transition-all">ADICIONAR AO CARRINHO</button>
+</div>
+</div>
+</section>
+<!-- Pagination -->
+<div class="mt-16 flex justify-center items-center space-x-2">
+<button class="px-6 py-2 bg-surface-container text-on-surface font-headline font-bold text-[10px] tracking-widest uppercase hover:bg-tertiary-container transition-colors">Anterior</button>
+<button class="w-10 h-10 bg-primary text-white font-headline font-black text-xs">1</button>
+<button class="w-10 h-10 bg-surface-container text-on-surface font-headline font-bold text-xs hover:bg-surface-container-high">2</button>
+<button class="w-10 h-10 bg-surface-container text-on-surface font-headline font-bold text-xs hover:bg-surface-container-high">3</button>
+<button class="px-6 py-2 bg-surface-container text-on-surface font-headline font-bold text-[10px] tracking-widest uppercase hover:bg-tertiary-container transition-colors">Próximo</button>
+</div>
+<!-- Recommended Carousel Placeholder -->
+<section class="mt-24">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-3xl font-headline font-black tracking-tighter text-on-surface">PRODUTOS RECOMENDADOS</h2>
+<div class="flex space-x-2">
+<button class="w-10 h-10 bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="w-10 h-10 bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6 opacity-80">
+<div class="bg-surface-container aspect-square p-4 flex flex-col items-center justify-center">
+<img class="mb-4 mix-blend-multiply h-24 object-contain" data-alt="Red tactical running sneakers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5SWkbymMyE2cfYv_ivaI8FNlnwdx1un7uJCxW3t4yiMTPH5Kzv36CCNpqfUaclhRfU4lv9aMpVNQTHNLmWSXYzaWJed1V_nFjs36-6rQxWjTT00eTgiVb2InLCWE6QivhS_RqmDyakyX09vd58vs1IOjIGLKyCW_DZeNrnvgeOF9Iu0wGxuAxveLfW13oR-umU5i8aCPaqSj1yh-COlZkpy1fjqu4ymvSEXJLzM4-oV2gi_EqMQXYHLTJf1rFLl7eB4rKHU8rrnk"/>
+<span class="text-[10px] font-headline font-black tracking-widest uppercase text-center">Tênis Trail Runner</span>
+<span class="text-primary font-black text-xs">R$ 499,00</span>
+</div>
+<div class="bg-surface-container aspect-square p-4 flex flex-col items-center justify-center">
+<img class="mb-4 mix-blend-multiply h-24 object-contain" data-alt="Tactical flashlight on wood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEwNFKxGCI0x7WZzmqNIiPztUysZh9V29xT992AjF_ZPuC4H7M5DDuNjAyUsWSN4J4gurRnjD2AoKeW66zcS5JfVWh5_TgqrMnYmWDC5pqXBH6KcrGjwpms0LmPg-1the1HKBkGVSubFnVqdJaQRPxiSzg7B_rGkEOCwW0HUeUghAkSLNmJEniHt-lnNpQdPuN0CgRfd9Du9z-V9qp9T20PgwbQjYmdPfzAFKz-naaR1BRNVxP_I-GHuDnhcsBJCVF-BFA4F8yMCw"/>
+<span class="text-[10px] font-headline font-black tracking-widest uppercase text-center">Lanterna Ultra-LED</span>
+<span class="text-primary font-black text-xs">R$ 259,00</span>
+</div>
+<div class="bg-surface-container aspect-square p-4 flex flex-col items-center justify-center">
+<img class="mb-4 mix-blend-multiply h-24 object-contain" data-alt="Camo pattern water bottle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbODkh8Iyefc6393eeaxQK9PZoAHneRHp9EL9k6A921FoUiUuiiom_Y5PEbimkHbvVGZd_llvrPYE_wVq0svU_tRO0K_-bQgLQZcybiL4bTA9QYlDWSvnFB95KwUbsYEUgxxgYWpoqsfkyXSHCcbVEgIK29VMsNcXD0zetOAg-yu4LV5v856lVCdJdAv7Hme8utr95Iy64XRKgy9JrhicglhDjXhWyQabaisSLmr-Eu6W9P5D8JDK78uOC3mDUOa2LljMAL-AgB6k"/>
+<span class="text-[10px] font-headline font-black tracking-widest uppercase text-center">Cantil Militar 1L</span>
+<span class="text-primary font-black text-xs">R$ 89,00</span>
+</div>
+<div class="bg-surface-container aspect-square p-4 flex flex-col items-center justify-center">
+<img class="mb-4 mix-blend-multiply h-24 object-contain" data-alt="Stainless steel multi-tool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcLS65i25qPJuFK17t5GrpknHuSzYl6J_UJ4eznV9ZwTj7b0y4WD3uPEvSqOOytdVFjB3J3gFBYci-mJLq2FCjS-CFO2LG_HQwHIRi6RBHx5fybKXXS2-kFi4Xh7WP-k-2tvzvQWIoosyLldtKdHF4pdyb8YWpTd9N_4_sDqfzZZ62fAXUx-JB0fK4gMOe2fHhjDanGVh9DjrnHBmlJAxq968hL3D1JUEVxFtTu_79Q2Jja7GJUm8JJVww65JqL5j6BuuBh13AH3Q"/>
+<span class="text-[10px] font-headline font-black tracking-widest uppercase text-center">Canivete Multiuso</span>
+<span class="text-primary font-black text-xs">R$ 175,00</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="grid grid-cols-1 md:grid-cols-4 gap-8 px-12 py-16 w-full mt-auto bg-[#a3b18a] dark:bg-[#2d361e] border-0">
+<div class="col-span-1 md:col-span-1">
+<div class="text-xl font-bold font-headline text-[#191c1d] mb-6 tracking-tighter uppercase">FORÇA BRASIL</div>
+<p class="font-body text-sm tracking-tight text-[#191c1d]/70 leading-relaxed">
+                © 2024 FORÇA BRASIL. TACTICAL PRECISION ENGINEERED. PREPARING THE ELITE FOR ANY TERRAIN.
+            </p>
+</div>
+<div class="flex flex-col space-y-4">
+<h4 class="font-headline font-black text-xs tracking-widest text-[#191c1d]">COMPANY</h4>
+<a class="font-body text-sm tracking-tight text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 duration-200 uppercase" href="#">PRIVACY POLICY</a>
+<a class="font-body text-sm tracking-tight text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 duration-200 uppercase" href="#">TERMS OF SERVICE</a>
+</div>
+<div class="flex flex-col space-y-4">
+<h4 class="font-headline font-black text-xs tracking-widest text-[#191c1d]">SUPPORT</h4>
+<a class="font-body text-sm tracking-tight text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 duration-200 uppercase" href="#">SHIPPING &amp; RETURNS</a>
+<a class="font-body text-sm tracking-tight text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 duration-200 uppercase" href="#">CONTACT TECH SUPPORT</a>
+</div>
+<div class="flex flex-col space-y-4">
+<h4 class="font-headline font-black text-xs tracking-widest text-[#191c1d]">PARTNERS</h4>
+<a class="font-body text-sm tracking-tight text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 duration-200 uppercase" href="#">WHOLESALE</a>
+<div class="flex space-x-4 pt-4">
+<span class="material-symbols-outlined text-[#191c1d] hover:text-primary cursor-pointer">rss_feed</span>
+<span class="material-symbols-outlined text-[#191c1d] hover:text-primary cursor-pointer">share</span>
+</div>
+</div>
+</footer>
+</body></html>

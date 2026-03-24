@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #ba1a20;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-container": "#86000d",
+                        "surface-container": "#edeeef",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "on-secondary-fixed": "#062015",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed": "#dae8be",
+                        "surface-variant": "#e1e3e4",
+                        "primary": "#ba1a20",
+                        "on-tertiary-fixed-variant": "#3f4b2c",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-container": "#384425",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d9dadb",
+                        "on-background": "#191c1d",
+                        "on-surface-variant": "#45483f",
+                        "on-secondary-fixed-variant": "#324c3f",
+                        "on-surface": "#191c1d",
+                        "surface-tint": "#ba1a20",
+                        "on-primary-fixed-variant": "#930010",
+                        "tertiary": "#566342",
+                        "outline": "#76786e",
+                        "primary-fixed": "#ffdad6",
+                        "tertiary-fixed-dim": "#becca3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#141f05",
+                        "on-secondary-container": "#4f6a5c",
+                        "secondary-fixed-dim": "#b0cdbc",
+                        "secondary": "#4a6456",
+                        "on-primary-fixed": "#410003",
+                        "inverse-primary": "#ffb3ac",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c6c8bb",
+                        "primary-container": "#ff8a81",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#a3b18a",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed": "#ccead8",
+                        "secondary-container": "#ccead8",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2e3132"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar Shell -->
+<header class="bg-[#a3b18a] dark:bg-[#3a442d] fixed top-0 w-full z-50 h-20 flex justify-between items-center px-8 transition-colors duration-75">
+<div class="flex items-center gap-4">
+<span class="font-['Space_Grotesk'] text-2xl font-black text-[#191c1d] dark:text-[#e1e3e0] tracking-tighter">FORÇA BRASIL</span>
+<span class="text-xs font-['Space_Grotesk'] uppercase tracking-widest font-bold text-[#ba1a20] border-l-2 border-[#ba1a20] pl-4 ml-4">HQ_COMMAND</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex bg-white/10 px-4 py-2 items-center gap-3">
+<span class="material-symbols-outlined text-[#191c1d] dark:text-[#e1e3e0]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-bold tracking-tighter uppercase placeholder:text-on-surface/40" placeholder="GLOBAL_SEARCH" type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#191c1d] dark:text-[#e1e3e0] hover:bg-[#191c1d]/10 p-2 active:translate-y-[1px]">notifications</button>
+<button class="material-symbols-outlined text-[#191c1d] dark:text-[#e1e3e0] hover:bg-[#191c1d]/10 p-2 active:translate-y-[1px]">settings</button>
+<img class="w-10 h-10 border-2 border-[#ba1a20] grayscale hover:grayscale-0 transition-all cursor-pointer" data-alt="Official command avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTGrZRTQsA9eiK5hYXTAXCUdSl5zdOpxfDXtHtLmbTE0EQTwpfia5XEW944YpZunaeoWlHkvJ44tzDXC0TTrsdDhZym8Ms5gfccoktzAaPUvRkPY-g2CgO2AK-iwUhhcA6UmNJ6pqbX-82oE0slMXaBCNmF79edjv0uUIe0z-Er7jsBkHw-QVvDbMrf_SHXtbuPRukPRVQtPuHy9M-fqtBSE_Zy2lts4YVXHo1kv1MS63hVqeePWOAxnxQyzVHYqvYJybNiW1gnWE"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-20 h-[calc(100vh-80px)] w-64 bg-[#f8f9fa] dark:bg-[#191c1d] flex flex-col z-40 transition-colors duration-75">
+<div class="p-6 bg-[#edeeef] dark:bg-[#2d312e]">
+<p class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#ba1a20]">OPERATIONS</p>
+<p class="font-['Space_Grotesk'] text-lg font-bold text-[#191c1d] dark:text-white mt-1">V.01-ALPHA</p>
+</div>
+<nav class="flex-1 mt-4">
+<a class="text-[#191c1d] dark:text-[#e1e3e0] flex items-center px-6 py-4 hover:bg-[#a3b18a]/20 hover:translate-x-1 transition-all duration-75" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-xs font-bold uppercase tracking-[0.1em]">Dashboard</span>
+</a>
+<!-- Active Tab: Pedidos -->
+<a class="bg-[#ba1a20] text-white flex items-center px-6 py-4 transition-all duration-75" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-['Inter'] text-xs font-bold uppercase tracking-[0.1em]">Pedidos</span>
+</a>
+<a class="text-[#191c1d] dark:text-[#e1e3e0] flex items-center px-6 py-4 hover:bg-[#a3b18a]/20 hover:translate-x-1 transition-all duration-75" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="inventory_2">inventory_2</span>
+<span class="font-['Inter'] text-xs font-bold uppercase tracking-[0.1em]">Produtos</span>
+</a>
+<a class="text-[#191c1d] dark:text-[#e1e3e0] flex items-center px-6 py-4 hover:bg-[#a3b18a]/20 hover:translate-x-1 transition-all duration-75" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="group">group</span>
+<span class="font-['Inter'] text-xs font-bold uppercase tracking-[0.1em]">Clientes</span>
+</a>
+<a class="text-[#191c1d] dark:text-[#e1e3e0] flex items-center px-6 py-4 hover:bg-[#a3b18a]/20 hover:translate-x-1 transition-all duration-75" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="settings">settings</span>
+<span class="font-['Inter'] text-xs font-bold uppercase tracking-[0.1em]">Configurações</span>
+</a>
+</nav>
+<div class="p-6">
+<button class="w-full bg-[#ba1a20] text-white py-4 font-bold text-xs uppercase tracking-widest hover:bg-[#86000d] transition-colors active:translate-y-[2px]">
+                NEW ORDER
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-20 p-8 min-h-screen">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="w-2 h-2 bg-primary"></span>
+<span class="font-label text-xs uppercase tracking-[0.2em] font-bold text-tertiary">Logística &amp; Gestão</span>
+</div>
+<h1 class="font-headline text-5xl font-black uppercase tracking-tighter leading-[0.9] text-on-surface">
+                    Gerenciador de <span class="text-primary italic">Pedidos</span>
+</h1>
+</div>
+<button class="bg-primary text-on-primary px-8 py-4 flex items-center gap-3 font-bold uppercase tracking-widest text-sm hover:translate-y-[-2px] hover:translate-x-[2px] transition-transform shadow-[4px_4px_0px_#191c1d] active:translate-y-[0px] active:translate-x-[0px] active:shadow-none">
+<span class="material-symbols-outlined">file_download</span>
+                + Exportar Relatório
+            </button>
+</div>
+<!-- Filters Section -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 bg-surface-container p-6">
+<div class="md:col-span-2 relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="w-full pl-12 py-3 bg-surface border-none text-xs font-bold uppercase tracking-widest focus:ring-2 focus:ring-tertiary" placeholder="BUSCAR POR PEDIDO OU CLIENTE" type="text"/>
+</div>
+<div class="relative">
+<select class="w-full py-3 bg-surface border-none text-xs font-bold uppercase tracking-widest focus:ring-2 focus:ring-tertiary appearance-none">
+<option disabled="" selected="">STATUS_FILTER</option>
+<option>Processando</option>
+<option>Aguardando Pagamento</option>
+<option>Enviado</option>
+<option>Cancelado</option>
+</select>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="w-full py-3 bg-surface border-none text-xs font-bold uppercase tracking-widest focus:ring-2 focus:ring-tertiary appearance-none">
+<option disabled="" selected="">PERÍODO_TIME</option>
+<option>Últimas 24h</option>
+<option>Últimos 7 dias</option>
+<option>Este mês</option>
+</select>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined pointer-events-none">calendar_today</span>
+</div>
+</div>
+<!-- Orders Table Layout -->
+<div class="bg-surface overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-tertiary-container text-on-tertiary-container">
+<th class="p-4 font-headline text-xs uppercase tracking-widest font-black">ID_ORDER</th>
+<th class="p-4 font-headline text-xs uppercase tracking-widest font-black">CUSTOMER_NAME</th>
+<th class="p-4 font-headline text-xs uppercase tracking-widest font-black">DATE_ENTRY</th>
+<th class="p-4 font-headline text-xs uppercase tracking-widest font-black text-right">TOTAL_VALUE</th>
+<th class="p-4 font-headline text-xs uppercase tracking-widest font-black text-center">STATUS</th>
+<th class="p-4 font-headline text-xs uppercase tracking-widest font-black text-center">COMMANDS</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="p-5 font-headline font-bold text-primary">#FB-9921</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container flex items-center justify-center text-[10px] font-black uppercase">JS</div>
+<span class="font-bold text-sm">João Silva Rodrigues</span>
+</div>
+</td>
+<td class="p-5 text-sm font-medium">22/04/2024</td>
+<td class="p-5 text-right font-headline font-bold">R$ 1.450,90</td>
+<td class="p-5 text-center">
+<span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-[10px] font-black uppercase tracking-tighter">Processando</span>
+</td>
+<td class="p-5">
+<div class="flex justify-center gap-4">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" title="Detalhes">visibility</button>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" title="Etiqueta">local_shipping</button>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" title="Editar">edit</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low hover:bg-surface-container-high transition-colors group">
+<td class="p-5 font-headline font-bold text-primary">#FB-9918</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container flex items-center justify-center text-[10px] font-black uppercase">MA</div>
+<span class="font-bold text-sm">Mariana Almeida Costa</span>
+</div>
+</td>
+<td class="p-5 text-sm font-medium">21/04/2024</td>
+<td class="p-5 text-right font-headline font-bold">R$ 890,00</td>
+<td class="p-5 text-center">
+<span class="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-[10px] font-black uppercase tracking-tighter">Aguardando Pagamento</span>
+</td>
+<td class="p-5">
+<div class="flex justify-center gap-4">
+<button class="material-symbols-outlined text-outline hover:text-primary">visibility</button>
+<button class="material-symbols-outlined text-outline hover:text-primary">local_shipping</button>
+<button class="material-symbols-outlined text-outline hover:text-primary">edit</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="p-5 font-headline font-bold text-primary">#FB-9915</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container flex items-center justify-center text-[10px] font-black uppercase">RC</div>
+<span class="font-bold text-sm">Ricardo Camargo</span>
+</div>
+</td>
+<td class="p-5 text-sm font-medium">21/04/2024</td>
+<td class="p-5 text-right font-headline font-bold">R$ 2.120,45</td>
+<td class="p-5 text-center">
+<span class="inline-block px-3 py-1 bg-green-100 text-green-800 text-[10px] font-black uppercase tracking-tighter">Enviado</span>
+</td>
+<td class="p-5">
+<div class="flex justify-center gap-4">
+<button class="material-symbols-outlined text-outline hover:text-primary">visibility</button>
+<button class="material-symbols-outlined text-outline hover:text-primary">local_shipping</button>
+<button class="material-symbols-outlined text-outline hover:text-primary">edit</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low hover:bg-surface-container-high transition-colors group">
+<td class="p-5 font-headline font-bold text-primary">#FB-9909</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container flex items-center justify-center text-[10px] font-black uppercase">FB</div>
+<span class="font-bold text-sm">Felipe Barbosa</span>
+</div>
+</td>
+<td class="p-5 text-sm font-medium">20/04/2024</td>
+<td class="p-5 text-right font-headline font-bold">R$ 345,10</td>
+<td class="p-5 text-center">
+<span class="inline-block px-3 py-1 bg-red-100 text-red-800 text-[10px] font-black uppercase tracking-tighter">Cancelado</span>
+</td>
+<td class="p-5">
+<div class="flex justify-center gap-4">
+<button class="material-symbols-outlined text-outline hover:text-primary">visibility</button>
+<button class="material-symbols-outlined text-outline hover:text-primary">local_shipping</button>
+<button class="material-symbols-outlined text-outline hover:text-primary">edit</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="p-5 font-headline font-bold text-primary">#FB-9904</td>
+<td class="p-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container flex items-center justify-center text-[10px] font-black uppercase">AS</div>
+<span class="font-bold text-sm">Amanda Souza</span>
+</div>
+</td>
+<td class="p-5 text-sm font-medium">20/04/2024</td>
+<td class="p-5 text-right font-headline font-bold">R$ 5.600,00</td>
+<td class="p-5 text-center">
+<span class="inline-block px-3 py-1 bg-green-100 text-green-800 text-[10px] font-black uppercase tracking-tighter">Enviado</span>
+</td>
+<td class="p-5">
+<div class="flex justify-center gap-4">
+<button class="material-symbols-outlined text-outline hover:text-primary">visibility</button>
+<button class="material-symbols-outlined text-outline hover:text-primary">local_shipping</button>
+<button class="material-symbols-outlined text-outline hover:text-primary">edit</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer Table -->
+<div class="p-6 bg-surface-container flex justify-between items-center border-t-4 border-primary">
+<span class="text-[10px] font-black uppercase tracking-widest text-on-surface/60">Showing 05 of 1,240 records</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 bg-surface flex items-center justify-center border-none hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-bold">1</button>
+<button class="w-10 h-10 bg-surface flex items-center justify-center hover:bg-tertiary-container transition-colors font-bold">2</button>
+<button class="w-10 h-10 bg-surface flex items-center justify-center hover:bg-tertiary-container transition-colors font-bold">3</button>
+<button class="w-10 h-10 bg-surface flex items-center justify-center border-none hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Widgets Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+<div class="bg-tertiary-container p-6 relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-headline text-xs font-bold uppercase tracking-widest mb-4">Metas do Dia</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black font-headline">82%</span>
+<span class="text-[10px] font-bold text-on-tertiary-container/60 tracking-widest">+12% vs ONTEM</span>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 opacity-10 scale-150 pointer-events-none">
+<span class="material-symbols-outlined text-9xl">trending_up</span>
+</div>
+</div>
+<div class="bg-surface-container-highest p-6">
+<p class="font-headline text-xs font-bold uppercase tracking-widest mb-4">Pending Issues</p>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="text-xs font-bold">Aguardando Logística</span>
+<span class="text-xs font-black text-primary">12</span>
+</div>
+<div class="w-full h-1 bg-outline-variant/30">
+<div class="h-full bg-primary" style="width: 45%;"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs font-bold">Devoluções Abertas</span>
+<span class="text-xs font-black text-primary">04</span>
+</div>
+<div class="w-full h-1 bg-outline-variant/30">
+<div class="h-full bg-primary" style="width: 15%;"></div>
+</div>
+</div>
+</div>
+<div class="bg-[#191c1d] p-6 text-white group cursor-pointer overflow-hidden relative">
+<div class="relative z-10">
+<p class="font-headline text-xs font-bold uppercase tracking-widest mb-2 text-primary">SYSTEM_STATUS</p>
+<p class="text-xl font-bold font-headline mb-4 leading-tight">Servidores Operando em Capacidade Máxima</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+<span class="text-[10px] uppercase font-bold tracking-widest opacity-60">Uptime 99.98%</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 bg-primary p-4 translate-x-12 translate-y-12 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform">
+<span class="material-symbols-outlined text-white">bolt</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Side View Detail Tray (Partial Visibility Overlay Example) -->
+<div class="fixed right-0 top-20 bottom-0 w-[400px] bg-white shadow-[-20px_0px_60px_rgba(0,0,0,0.05)] border-l-4 border-primary z-30 translate-x-full lg:translate-x-full transition-transform duration-500">
+<!-- Hidden by default, can be toggled by JS in a real app -->
+</div>
+</body></html>

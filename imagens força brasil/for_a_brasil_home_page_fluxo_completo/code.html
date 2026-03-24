@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#141f05",
+              "on-secondary": "#ffffff",
+              "surface-container": "#edeeef",
+              "on-background": "#191c1d",
+              "background": "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#ffb3ac",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "on-surface": "#191c1d",
+              "surface": "#f8f9fa",
+              "on-secondary-fixed": "#062015",
+              "surface-variant": "#e1e3e4",
+              "surface-bright": "#f8f9fa",
+              "secondary-fixed": "#ccead8",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary-container": "#384425",
+              "outline-variant": "#c6c8bb",
+              "on-primary-fixed": "#410003",
+              "on-surface-variant": "#45483f",
+              "primary-container": "#ff8a81",
+              "primary": "#ba1a20",
+              "tertiary": "#566342",
+              "on-primary-container": "#86000d",
+              "secondary-container": "#ccead8",
+              "error": "#ba1a1a",
+              "primary-fixed": "#ffdad6",
+              "tertiary-container": "#a3b18a",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "outline": "#76786e",
+              "secondary": "#4a6456",
+              "on-secondary-fixed-variant": "#324c3f",
+              "tertiary-fixed-dim": "#becca3",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed-dim": "#b0cdbc",
+              "error-container": "#ffdad6",
+              "tertiary-fixed": "#dae8be",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-error-container": "#93000a",
+              "on-primary-fixed-variant": "#930010",
+              "surface-tint": "#ba1a20",
+              "on-secondary-container": "#4f6a5c"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .sharp-shadow:hover {
+        box-shadow: 2px 2px 0px #191c1d;
+      }
+      .cta-gradient {
+        background: linear-gradient(135deg, #ba1a20 0%, #86000d 100%);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body">
+<!-- TopNavBar -->
+<header class="bg-[#a3b18a] flex justify-between items-center w-full px-8 py-4 sticky top-0 z-50">
+<div class="text-2xl font-black tracking-tighter text-[#191c1d] font-headline uppercase">
+        FORÇA BRASIL
+    </div>
+<nav class="hidden md:flex items-center gap-12">
+<a class="font-headline uppercase tracking-widest font-bold text-[#191c1d] border-b-4 border-[#ba1a20] pb-1" href="{{DATA:SCREEN:SCREEN_4}}">HOME</a>
+<a class="font-headline uppercase tracking-widest font-bold text-[#191c1d]/80 hover:text-[#191c1d] transition-colors" href="{{DATA:SCREEN:SCREEN_26}}">LOJA</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-[#191c1d] hover:bg-[#191c1d]/5 p-2 transition-colors active:scale-95 duration-100" data-icon="search">search</button>
+<button class="material-symbols-outlined text-[#191c1d] hover:bg-[#191c1d]/5 p-2 transition-colors active:scale-95 duration-100" data-icon="person">person</button>
+<button class="material-symbols-outlined text-[#191c1d] hover:bg-[#191c1d]/5 p-2 transition-colors active:scale-95 duration-100" data-icon="shopping_cart">shopping_cart</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[870px] w-full overflow-hidden bg-inverse-surface">
+<img alt="Cinematic image of hiker with tactical gear" class="absolute inset-0 w-full h-full object-cover" data-alt="Cinematic shot of professional hiker using olive tactical backpack and gear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPkT1Wzl7iZDzMGF9kVbu4dHZDpL1R8TMMHQ6Nx1RL8ovgBmGhg70nMGcFUZmeLvNDh1jj20yaxi2oZoLIDrgKsGjdzYH-h16q10Yex2i3WxolIQ_AF1iEdf9c7KaDodzJ0kLZHXl5RUStvrJsWcajkTlK-_duPbMnHAVhXV_ALjST6Mf2jEkWsWldLD9w_w8Jgx5qeSoc-oYFJXkYng6h3JPqQvuBIyKTDcOfBaX9JegTRpzJRTlyj8z5Cb1OC6LxVbocDv0Sacw"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+<div class="relative h-full flex flex-col justify-center px-12 md:px-24 max-w-7xl mx-auto">
+<span class="inline-block py-1 px-3 bg-primary text-on-primary font-headline font-bold text-xs tracking-[0.2em] mb-6 uppercase">PRECISION ENGINEERED</span>
+<h1 class="font-headline font-black text-6xl md:text-8xl text-white mb-8 leading-[1.1] uppercase max-w-4xl tracking-tighter">
+            EQUIPAMENTOS DE ELITE
+        </h1>
+<p class="text-white/90 text-xl max-w-xl mb-12 font-light leading-relaxed">
+            Designed for high-intensity operations and extreme environments. Elevate your tactical readiness with mission-critical gear.
+        </p>
+<div class="flex gap-4">
+<button class="bg-[#ba1a20] text-on-primary font-headline font-bold uppercase tracking-widest px-12 py-5 border-0 sharp-shadow transition-all hover:bg-[#86000d]" onclick="window.location.href='{{DATA:SCREEN:SCREEN_26}}'">
+                BUY NOW
+            </button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/40 font-headline font-bold uppercase tracking-widest px-12 py-5 hover:bg-white/20 transition-all" onclick="window.location.href='{{DATA:SCREEN:SCREEN_35}}'">
+                EXPLORE SPECS
+            </button>
+</div>
+</div>
+</section>
+<!-- Top Sellers Section -->
+<section class="py-24 px-12 md:px-24 bg-surface">
+<div class="flex justify-between items-end mb-16 border-l-8 border-primary pl-8">
+<div>
+<h2 class="font-headline text-4xl font-black text-on-surface uppercase tracking-tighter">TOP SELLERS</h2>
+<p class="text-on-surface-variant mt-2 font-label uppercase tracking-widest text-sm">Most Field-Tested Gear of 2024</p>
+</div>
+<a class="text-primary font-bold font-headline uppercase tracking-widest text-sm hover:translate-x-2 transition-transform inline-flex items-center gap-2" href="{{DATA:SCREEN:SCREEN_26}}">
+            View Catalog <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Product Card 1 -->
+<div class="group bg-surface-container-low p-6 transition-all hover:bg-surface-container-high relative">
+<div class="absolute top-4 left-4 z-10">
+<span class="flex items-center gap-1.5 bg-primary text-white px-2 py-1 text-[10px] font-bold tracking-widest font-headline">
+<span class="w-1 h-1 bg-white"></span> NEW
+                </span>
+</div>
+<div class="aspect-square bg-white mb-6 overflow-hidden">
+<img alt="Tactical Vest" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Tactical modular vest in olive drab camouflage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi989xcV-n89icZvLQ1L1OoC7q4_AGRQBSvxpzcFFz4Spuq2haLLR6KLnUk_lRR2YwCpSL6cxzHBt_3ayOrVhthUndNf4LLYi_Yc5Y3sPtMOoGJSNYWVLpQP-p5NV6lvL2UxKwzJxzk5m85_WY-JDa26KAfXg5Tt1yBbL6kjxkTqlsqzRU1ZfFu1Kr1LQHzmg-75gMgCnq04ACmS1wHlVCmHk4Kd3uITSP7PAkh716YrZDoENmN0F-0cKb0CQV2UMuLBE3H0WMHU0"/>
+</div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2 uppercase">V2 Modular Vest</h3>
+<p class="text-on-surface-variant text-sm mb-6 h-10 overflow-hidden line-clamp-2 uppercase font-label">Grade 4 Ballistic Protection / Quick-Release System</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-headline font-black text-2xl">R$ 1.250,00</span>
+<button class="bg-[#191c1d] text-surface w-12 h-12 flex items-center justify-center hover:bg-primary transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_35}}'">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group bg-surface-container-low p-6 transition-all hover:bg-surface-container-high relative">
+<div class="aspect-square bg-white mb-6 overflow-hidden">
+<img alt="Field Watch" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Rugged military field watch with black nylon strap" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDys_xveAthIAMO8eXYzXOs9zrWxuK4rw-AIwZ3LAGp59LvCcICbwjeNITAzHYTiO3lhm6FLVtgexoC5hD7sNrs6h6QgVFVWnCB-c1r1Gx4OHCs0e-M21vum1KgRUjYdtXkIMY8dPwmASlOGr99K8rmgnh9I_n7ge3a53WyrQxVn9rZtIkpv4EU_hW7AyZgs7QLI9p4pt4s3KVNM1UXqlPzSywMKkmVFZcmiw2PnyTIUDw579EKJRAzNL9y9LJz67c-KyMa6TRDeFg"/>
+</div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2 uppercase">Stealth Field Watch</h3>
+<p class="text-on-surface-variant text-sm mb-6 h-10 overflow-hidden line-clamp-2 uppercase font-label">Titanium Case / 200m Water Resistance</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-headline font-black text-2xl">R$ 890,00</span>
+<button class="bg-[#191c1d] text-surface w-12 h-12 flex items-center justify-center hover:bg-primary transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_35}}'">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group bg-surface-container-low p-6 transition-all hover:bg-surface-container-high relative">
+<div class="aspect-square bg-white mb-6 overflow-hidden">
+<img alt="Tactical Backpack" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Tactical assault backpack in black cordura fabric" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABqfQYd6sZhM04r5OmcGYFs55arY9cvq60_Sl0mOKL7TvqFQsn0CU3gBj042dueUA4nXOAbbSiBTSnLr4-UbSroK_6EPBmXqkXAuBWyLFnFEsxRjCwbD59lox3LVPdz5NkgDTIp9hWARus9tmBt67lSfGuA_hqqcmwAXu0-2NTK-LA2Roj3GOBxjf9VI3vXAVGFVhmFyDXyDH6rwPPVuZtu1Mj64ojs0CvpJXgnFPxoedsyvKl1W-XkabWBTDRWFXhNGXscLR4clE"/>
+</div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2 uppercase">Operator Pack 45L</h3>
+<p class="text-on-surface-variant text-sm mb-6 h-10 overflow-hidden line-clamp-2 uppercase font-label">Cordura 1000D / Laser-Cut MOLLE Grid</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-headline font-black text-2xl">R$ 640,00</span>
+<button class="bg-[#191c1d] text-surface w-12 h-12 flex items-center justify-center hover:bg-primary transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_35}}'">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group bg-surface-container-low p-6 transition-all hover:bg-surface-container-high relative">
+<div class="aspect-square bg-white mb-6 overflow-hidden">
+<img alt="Performance Footwear" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="High-performance red athletic boots for outdoor terrain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN1mT6aKwwN9td4qQyXWYh-cYmTNt-_Ey1Lzv60TUdHKUGNGinaz_EJ62eOaJdTURC_O8OlY_DUqUK5TnhVRYIo_Bo9WXeu3xlN1x9TNaeEnxcW7mNrgHi9GzNAsWtI2sCLpK_L3i4dhzfc1NgiNj7t88_dHLnv7_M0XD3oQ_wWB9qeMVmcleEpPM1hCkWUqSj96NFf7xeBGW48AVN_lkxa2QnkJnk8Phg1-ZBOxaXVmptJxxSRDUlNTgniCVBu4SBSELT9FMMO_s"/>
+</div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2 uppercase">Apex Response Boot</h3>
+<p class="text-on-surface-variant text-sm mb-6 h-10 overflow-hidden line-clamp-2 uppercase font-label">Vibram Sole / Waterproof Gore-Tex Lining</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-headline font-black text-2xl">R$ 1.420,00</span>
+<button class="bg-[#191c1d] text-surface w-12 h-12 flex items-center justify-center hover:bg-primary transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_35}}'">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Asymmetric Category Grid -->
+<section class="bg-[#a3b18a] py-24">
+<div class="px-12 md:px-24 max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+<!-- Left Column: Tactical Gear -->
+<div class="md:col-span-7 bg-white p-12 flex flex-col justify-between border-l-[12px] border-[#4a6456]">
+<div>
+<h2 class="font-headline text-5xl font-black text-on-surface mb-6 uppercase tracking-tighter">TACTICAL GEAR</h2>
+<p class="text-on-surface-variant max-w-md text-lg leading-relaxed font-light mb-12">
+                        Precision tools designed for professionals who demand excellence. Our tactical range is engineered to survive the most punishing environments on earth.
+                    </p>
+<div class="grid grid-cols-2 gap-4 mb-12">
+<div class="p-4 bg-tertiary-container/20 border border-tertiary/10">
+<span class="block text-primary font-headline font-black text-2xl mb-1">01.</span>
+<span class="block font-headline font-bold uppercase tracking-widest text-xs">Load Bearing</span>
+</div>
+<div class="p-4 bg-tertiary-container/20 border border-tertiary/10">
+<span class="block text-primary font-headline font-black text-2xl mb-1">02.</span>
+<span class="block font-headline font-bold uppercase tracking-widest text-xs">Active Optics</span>
+</div>
+<div class="p-4 bg-tertiary-container/20 border border-tertiary/10">
+<span class="block text-primary font-headline font-black text-2xl mb-1">03.</span>
+<span class="block font-headline font-bold uppercase tracking-widest text-xs">Field Comms</span>
+</div>
+<div class="p-4 bg-tertiary-container/20 border border-tertiary/10">
+<span class="block text-primary font-headline font-black text-2xl mb-1">04.</span>
+<span class="block font-headline font-bold uppercase tracking-widest text-xs">Surveillance</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-[#191c1d] text-white py-5 font-headline font-bold uppercase tracking-widest transition-all hover:bg-primary" onclick="window.location.href='{{DATA:SCREEN:SCREEN_26}}'">
+                    SHOP THE COLLECTION
+                </button>
+</div>
+<!-- Right Column: Images and Small Category -->
+<div class="md:col-span-5 flex flex-col gap-8">
+<div class="relative h-64 bg-on-surface group overflow-hidden">
+<img alt="Outdoor Sports" class="w-full h-full object-cover opacity-70 group-hover:scale-110 transition-transform duration-700" data-alt="Extreme mountaineering gear laid out on snowy terrain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5q4VFQlSBBas9vf1j38h0Ay3qJ9YmTMZwl-CgzPdfpS1n-NVolzYgJWrJDPCnJOLrK_1ZvraL59q5cV7TImg2wkT-sqTYRn1AZHO9Nv1lUuYsngXQMwAynkBnYQ9rlOpK2uATmgGOCBYdSj2jz9234xXojYby8FJ1zJJMA9EW0tA0EAyMGoMJOf8Sdvv3Vw1lBpBa9nbibXhm_3sSuCghi6Ci22RQs2z-7T4UbqH2Teq072X14LlN2NMXU5pWTj0v1GXYfE5O4Nw"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<h3 class="text-white font-headline font-black text-4xl uppercase tracking-widest">OUTDOOR SPORTS</h3>
+</div>
+</div>
+<div class="bg-surface-container p-12 flex-1 border-t-8 border-primary">
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-4 uppercase">PRECISION TRAINING</h3>
+<p class="text-on-surface-variant mb-8 uppercase text-sm font-label tracking-wider">High performance training gear for elite physical readiness.</p>
+<a class="inline-block border-b-2 border-primary pb-1 font-headline font-bold uppercase text-sm tracking-widest hover:border-[#86000d]" href="#">Explore Series</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Grid with Tonal Shift -->
+<section class="py-24 bg-surface-container-low px-12 md:px-24">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<span class="text-primary font-headline font-black tracking-[.3em] text-sm uppercase">Engineered Utility</span>
+<h2 class="font-headline text-5xl font-black text-on-surface mt-4 uppercase tracking-tighter">NEW ARRIVALS</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Tech Specs Card 1 -->
+<div class="group bg-white border border-outline-variant/20 p-8 hover:translate-y-[-8px] transition-all duration-300">
+<div class="aspect-video bg-surface-container mb-8 overflow-hidden">
+<img alt="Tactical Knife" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Fixed blade tactical knife with kydex sheath" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc3T8HEdSUq4GlAgXB2AxITJ-M6bzBjoiLPp-W4cYCXLtuDn7qiN6Qc0f28kwzYwEKuwYGJ7zOpY2AhntnuXhcig7WOZTuWjuTMVJTg52aYUwNolBm3KP4r2ElU3Y0S2nEDVbUigFOpS_oTndeNu_juiO2QWHLo2FV9kPEtNobNPlcgMTlqVB1UWNr1q2NeMnDGeuneCGA4o5H8POhEpLyMyR8-YFKRAxCN3pxLyuC1fsIq_AfbS5LxebmQJTCfQKudPrRhovnR9g"/>
+</div>
+<div class="flex items-center gap-4 mb-4">
+<span class="text-[10px] font-bold font-label text-on-surface-variant uppercase tracking-widest">MAT: S30V STEEL</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold font-label text-on-surface-variant uppercase tracking-widest">WT: 240G</span>
+</div>
+<h4 class="font-headline font-bold text-2xl text-on-surface mb-2 uppercase">K-Series Fixed Blade</h4>
+<p class="text-primary font-headline font-black text-xl mb-6">R$ 480,00</p>
+<button class="w-full border-2 border-[#191c1d] py-3 font-headline font-bold uppercase tracking-widest hover:bg-[#191c1d] hover:text-white transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_35}}'">
+                    VIEW DETAILS
+                </button>
+</div>
+<!-- Tech Specs Card 2 -->
+<div class="group bg-white border border-outline-variant/20 p-8 hover:translate-y-[-8px] transition-all duration-300">
+<div class="aspect-video bg-surface-container mb-8 overflow-hidden">
+<img alt="Flashlight" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Tactical LED flashlight with high-lumen output" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmCy0_nrptuw0v3EhAvF2hnJ1sRp6ea0SAU7cd8pIR6FO-iSZEeKSbg1TD7e_DBgIKOLX6IDKwm_tM5w-jX79-dNMhuaY1LD-Nlg0U5THPdYrNZNxODeqe3djYJPbuuKeFlq85Q5j8iEbz0jhR1xIT3a14WMNq2cTUbW8toXXj26j_YjLpSGI9tXS-CxugLFTUB4OqSUYXrEvzTvnkoEbV3er8LxiT3TVS9CH5Pfb-9Gnu42T5yFwRx-zwYjHVN8n5JC80lTCpMEk"/>
+</div>
+<div class="flex items-center gap-4 mb-4">
+<span class="text-[10px] font-bold font-label text-on-surface-variant uppercase tracking-widest">MAT: ALUM-6061</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold font-label text-on-surface-variant uppercase tracking-widest">LUM: 1200LM</span>
+</div>
+<h4 class="font-headline font-bold text-2xl text-on-surface mb-2 uppercase">Interceptor Torch</h4>
+<p class="text-primary font-headline font-black text-xl mb-6">R$ 320,00</p>
+<button class="w-full border-2 border-[#191c1d] py-3 font-headline font-bold uppercase tracking-widest hover:bg-[#191c1d] hover:text-white transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_35}}'">
+                    VIEW DETAILS
+                </button>
+</div>
+<!-- Tech Specs Card 3 -->
+<div class="group bg-white border border-outline-variant/20 p-8 hover:translate-y-[-8px] transition-all duration-300">
+<div class="aspect-video bg-surface-container mb-8 overflow-hidden">
+<img alt="Gloves" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Tactical gloves with knuckle protection" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAvYNtXzEalza2ybzlmGyaFkW3o6BGhevifx0Z4Mq-XZhKlivK--DMAPARTSejf0wumko0CaUQ7PSxKLrOP_8qtywQLaMhrvPErsnySqC6euLCE6M_HuuCpSXdieOxSb3Diktr3HVgbtiBJn_xYvqaLIkZy6oM1cQpmEiDU92-ZSFZpyxJJgNPn0cT_ed-ETVQO4NqS5HNS3MR7v7pUOhYE_cYFK2adiE1lKHL0gs2zSax4y7ftaoq-RUV7l_8MebAnBaA136jYQc"/>
+</div>
+<div class="flex items-center gap-4 mb-4">
+<span class="text-[10px] font-bold font-label text-on-surface-variant uppercase tracking-widest">MAT: NOMEX/KEVLAR</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold font-label text-on-surface-variant uppercase tracking-widest">FT: IMPACT REZ</span>
+</div>
+<h4 class="font-headline font-bold text-2xl text-on-surface mb-2 uppercase">Recon Combat Gloves</h4>
+<p class="text-primary font-headline font-black text-xl mb-6">R$ 215,00</p>
+<button class="w-full border-2 border-[#191c1d] py-3 font-headline font-bold uppercase tracking-widest hover:bg-[#191c1d] hover:text-white transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_35}}'">
+                    VIEW DETAILS
+                </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#a3b18a] grid grid-cols-1 md:grid-cols-4 gap-8 px-12 py-16 w-full mt-auto">
+<div class="md:col-span-1">
+<div class="text-xl font-bold font-headline text-[#191c1d] mb-6 uppercase">FORÇA BRASIL</div>
+<p class="text-[#191c1d]/70 font-body text-sm leading-relaxed mb-6">
+            Elite performance equipment designed for the most demanding missions. Engineered for durability, precision, and tactical superiority.
+        </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-[#191c1d]">public</span>
+<span class="material-symbols-outlined text-[#191c1d]">military_tech</span>
+<span class="material-symbols-outlined text-[#191c1d]">security</span>
+</div>
+</div>
+<div>
+<h4 class="font-headline font-bold uppercase tracking-widest text-[#191c1d] mb-6">INSTITUCIONAL</h4>
+<ul class="space-y-4">
+<li><a class="text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 inline-block uppercase text-xs font-bold tracking-widest" href="{{DATA:SCREEN:SCREEN_14}}">SOBRE NÓS</a></li>
+<li><a class="text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 inline-block uppercase text-xs font-bold tracking-widest" href="{{DATA:SCREEN:SCREEN_7}}">PRIVACIDADE</a></li>
+<li><a class="text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 inline-block uppercase text-xs font-bold tracking-widest" href="{{DATA:SCREEN:SCREEN_13}}">TERMOS</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline font-bold uppercase tracking-widest text-[#191c1d] mb-6">SUPORTE</h4>
+<ul class="space-y-4">
+<li><a class="text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 inline-block uppercase text-xs font-bold tracking-widest" href="{{DATA:SCREEN:SCREEN_34}}">ENVIO</a></li>
+<li><a class="text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 inline-block uppercase text-xs font-bold tracking-widest" href="{{DATA:SCREEN:SCREEN_34}}">DEVOLUÇÕES</a></li>
+<li><a class="text-[#191c1d]/70 hover:text-[#ba1a20] transition-all hover:translate-x-1 inline-block uppercase text-xs font-bold tracking-widest" href="{{DATA:SCREEN:SCREEN_27}}">CONTATO</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline font-bold uppercase tracking-widest text-[#191c1d] mb-6">INTEL</h4>
+<p class="text-[#191c1d]/70 text-sm mb-4">Join our briefing for technical updates or visit our <a class="underline hover:text-[#ba1a20]" href="{{DATA:SCREEN:SCREEN_10}}">Support &amp; FAQ</a>.</p>
+<form class="flex">
+<input class="bg-white/20 border-0 text-[#191c1d] placeholder-[#191c1d]/50 font-headline font-bold text-xs p-3 focus:ring-1 focus:ring-primary w-full" placeholder="ENTER EMAIL" type="email"/>
+<button class="bg-[#ba1a20] text-white px-4 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</form>
+<div class="mt-8 pt-8 border-t border-[#191c1d]/10">
+<p class="text-[#191c1d]/50 text-[10px] uppercase font-bold tracking-widest">
+                © 2024 FORÇA BRASIL. TACTICAL PRECISION ENGINEERED.
+            </p>
+</div>
+</div>
+</footer>
+</body></html>

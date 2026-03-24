@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#191c1d",
+              "background": "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#ffb3ac",
+              "surface-container-low": "#f3f4f5",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#141f05",
+              "surface-container": "#edeeef",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "on-surface": "#191c1d",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#e1e3e4",
+              "surface-bright": "#f8f9fa",
+              "surface": "#f8f9fa",
+              "on-secondary-fixed": "#062015",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary-container": "#384425",
+              "secondary-fixed": "#ccead8",
+              "inverse-on-surface": "#f0f1f2",
+              "primary": "#ba1a20",
+              "tertiary": "#566342",
+              "on-primary-container": "#86000d",
+              "outline-variant": "#c6c8bb",
+              "primary-container": "#ff8a81",
+              "on-surface-variant": "#45483f",
+              "on-primary-fixed": "#410003",
+              "primary-fixed": "#ffdad6",
+              "tertiary-container": "#a3b18a",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "secondary-container": "#ccead8",
+              "error": "#ba1a1a",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed-dim": "#b0cdbc",
+              "error-container": "#ffdad6",
+              "outline": "#76786e",
+              "tertiary-fixed-dim": "#becca3",
+              "secondary": "#4a6456",
+              "on-secondary-fixed-variant": "#324c3f",
+              "surface-tint": "#ba1a20",
+              "on-secondary-container": "#4f6a5c",
+              "tertiary-fixed": "#dae8be",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-primary-fixed-variant": "#930010",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .btn-primary-tactical {
+            background: linear-gradient(135deg, #ba1a20 0%, #86000d 100%);
+        }
+        .btn-primary-tactical:hover {
+            transform: translate(2px, -2px);
+            box-shadow: -2px 2px 0px 0px rgba(25, 28, 29, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fa] dark:bg-[#191c1d]">
+<div class="flex justify-between items-center px-6 py-4 max-w-[1920px] mx-auto">
+<div class="text-2xl font-black text-[#191c1d] dark:text-[#f8f9fa] tracking-tighter font-headline">FORÇA BRASIL</div>
+<nav class="hidden md:flex gap-8 font-headline font-bold tracking-tight uppercase">
+<a class="text-[#ba1a20] border-b-2 border-[#ba1a20] pb-1" href="#">EQUIPMENT</a>
+<a class="text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20] transition-colors duration-200" href="#">APPAREL</a>
+<a class="text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20] transition-colors duration-200" href="#">ACCESSORIES</a>
+<a class="text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20] transition-colors duration-200" href="#">SUPPORT</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container border-none text-xs font-label uppercase tracking-widest pl-10 pr-4 py-2 w-64 focus:ring-1 focus:ring-tertiary" placeholder="PESQUISAR EQUIPAMENTO..." type="text"/>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface cursor-pointer hover:text-primary transition-colors">person</span>
+<span class="material-symbols-outlined text-on-surface cursor-pointer hover:text-primary transition-colors">shopping_cart</span>
+</div>
+</div>
+</div>
+<div class="bg-[#a3b18a] dark:bg-[#3a4d39] h-[4px]"></div>
+</header>
+<main class="pt-24 pb-16 max-w-[1440px] mx-auto px-6">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8 text-[10px] font-label uppercase tracking-[0.2em] text-on-surface-variant">
+<a class="hover:text-primary" href="#">EQUIPMENT</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<a class="hover:text-primary" href="#">TACTICAL GEAR</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-on-surface">MODULAR TACTICAL VEST V2</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Product Gallery: Bento Style -->
+<div class="lg:col-span-7">
+<div class="grid grid-cols-4 gap-4">
+<div class="col-span-4 aspect-[4/5] bg-surface-container relative overflow-hidden group">
+<img class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all duration-700" data-alt="Front view of a military tactical vest on a soldier" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEs9tz2oOpu4K9n50FHAB9_uIdiVB66MIeIIwOVaeuObndfSIQLqzyKQ9BRM4-P_zBK2zs-MdjRZ_qs7pMzfCiyaKVWzevTC6dEfwvioum7rZFMtWUsezeAzGVGivmyCYa2pqwUEjJ8RTGqK7wDpBsLlagrDD_l5r3VIEl2tsHYB1_MY_1SjMw7Dd9xGwUhABTsFumh3GON0p3DIHBngHOMbtHmSwtku0w47UA69g9mQETwkyy89GPzmu7JxwWHkTFvVTafqiCzRg"/>
+<div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 font-headline font-bold text-xs tracking-tighter">ELITE SPEC</div>
+</div>
+<div class="aspect-square bg-surface-container cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="Side profile detail of tactical vest straps" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-Da_aQ4Hqpi7ZqQq5fQiSK__J1s0sRuIE3ZFMnM9bb3Ve_HI4LeXDe0RpFV0NxmRYOeQHR4wcmpclh8uCBCDvB9i5BZGhvXomXUtEa6jmE-PakbgqcH1IDzGNFAKgxvMapvgum7y80fVTYEoauHwgxYF3VKDKRnxvKIvtIPLNfmoVEYyZgEUALxQlSJJErwcZvaQZFYkmPl2QCbCyBacFCTuaknrlOWPt6E7guF7retDJMcDZ4DUut4FZBg1318ZO76ao1H5oVBg"/>
+</div>
+<div class="aspect-square bg-surface-container cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="Close up of tactical vest fabric weave" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAygXY66k5eqFX02iwmOZWz7NHjEXe-MDI8YcmqNGMDydZmdOzfotkqOczyBZeSUkzZ2rYkjF8zKuxin2cFtz9vCa4XuL54FRPQveFbjfeBTh56dzLFprKxVZIqbV9Eob0Sp_eUbtPGiQzgMAIyQNtDD8P9LAXZMrdbRp2bJ86dI_cdxn-oDdjWOFcBbAc7pdjA8igivn8u7WvrBmwCFoY1ugpngywnBC61VUIEbON9yM137s8YNDJGzDKcNPruIHsxIh_3q6YnnIc"/>
+</div>
+<div class="aspect-square bg-surface-container cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="Back panel of modular tactical vest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfvjK5llZ5Y488IPTWCakYfJC_CWlWDn9Ddmvrr4IDr2YyULIB9T3FBbxPzmh5HDNh2Jp7dkDPIvxXa1mvIrcco-2LWFTo2vWXvSxUHHmf7CFSOmqzL-HpfvS16ZfjsoUr7xYqFHD_2DwidbSb2T90yWUfK1ZuEPjBRiuZGo4fonkz56FcTMeDSNWTB2-GTbKQiy9LV3v5m-KxlnYYLUk3srt23ZyeS_J1oJDIXoaPYMlaIQWrF4MJm3V8qBeNLIoBQj3jTHe8rdY"/>
+</div>
+<div class="aspect-square bg-surface-container relative cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover opacity-50" data-alt="MOLLE attachment system detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4f-9kwYmkTWv94d-x8okJ7Vh-TCFAymsnpL456aMtV-mIb_SqdK5GIrXXJ5epcVQejHTEdbb-QdOEuxlQq2C2d36cG2ebtkMPwlxT4U5uoQDQkX-9Xun8sY4uEZ0MyWebhI0ZgEaLM9WwJny-fkrRgBd7Zq-segKTsncRqm73XvtUkgccm1WVxpZmWqtjivwp7mvJtk6g8cz0j-d0iRllsDMfksAAN9-IglrTdy9bFc3PKcP9W-JXKscMiOk5hBTRKeMU3d1L1S0"/>
+<div class="absolute inset-0 flex items-center justify-center font-headline font-bold text-xs">+4</div>
+</div>
+</div>
+</div>
+<!-- Product Info Column -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<div>
+<div class="flex items-center gap-4 mb-2">
+<span class="text-[10px] font-label font-bold tracking-[0.2em] text-tertiary bg-tertiary-container px-2 py-0.5">IN STOCK</span>
+<span class="text-[10px] font-label text-on-surface-variant tracking-widest uppercase">SKU: FB-V2-8821</span>
+</div>
+<h1 class="font-headline font-black text-4xl lg:text-5xl tracking-tighter text-on-surface leading-[0.95] mb-4">MODULAR TACTICAL VEST V2</h1>
+<div class="flex items-center gap-4">
+<div class="flex text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+<span class="text-xs font-label uppercase tracking-widest text-on-surface-variant">(48 REVIEWS)</span>
+</div>
+</div>
+<div class="text-4xl font-headline font-black tracking-tight text-on-surface">R$ 1.250,00</div>
+<!-- Color Selection -->
+<div>
+<h3 class="text-xs font-label font-bold uppercase tracking-widest mb-4">COLOR: <span class="text-on-surface-variant font-normal">OLIVE DRAB</span></h3>
+<div class="flex gap-3">
+<button class="w-10 h-10 bg-[#556b2f] border-2 border-primary ring-2 ring-background"></button>
+<button class="w-10 h-10 bg-[#1a1a1a] hover:ring-2 ring-outline-variant transition-all"></button>
+<button class="w-10 h-10 bg-[#c2b280] hover:ring-2 ring-outline-variant transition-all"></button>
+</div>
+</div>
+<!-- Size Selection -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-xs font-label font-bold uppercase tracking-widest">SIZE</h3>
+<button class="text-[10px] font-label uppercase tracking-widest text-primary hover:underline">SIZE GUIDE</button>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-3 border border-outline-variant font-headline font-bold text-sm hover:border-on-surface transition-colors">S</button>
+<button class="py-3 bg-on-surface text-surface border border-on-surface font-headline font-bold text-sm">M</button>
+<button class="py-3 border border-outline-variant font-headline font-bold text-sm hover:border-on-surface transition-colors">L</button>
+<button class="py-3 border border-outline-variant font-headline font-bold text-sm hover:border-on-surface transition-colors">XL</button>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="flex flex-col gap-4">
+<button class="btn-primary-tactical w-full py-5 text-on-primary font-headline font-black text-lg tracking-tighter flex items-center justify-center gap-3 transition-all duration-150 uppercase">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        ADICIONAR AO CARRINHO
+                    </button>
+<button class="w-full py-4 border-2 border-on-surface text-on-surface font-headline font-bold text-sm tracking-widest hover:bg-surface-container transition-colors uppercase">
+                        ADD TO WISHLIST
+                    </button>
+</div>
+<!-- Shipping Calculator -->
+<div class="bg-surface-container p-6">
+<h3 class="text-[10px] font-label font-bold uppercase tracking-widest mb-3">SHIPPING ESTIMATE</h3>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-lowest border-none font-label text-sm px-4 py-2 focus:ring-1 focus:ring-tertiary" placeholder="CEP: 00000-000" type="text"/>
+<button class="bg-on-surface text-surface px-6 py-2 text-xs font-headline font-bold tracking-widest uppercase">CALCULAR</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Specs & Description Section -->
+<div class="mt-24 grid grid-cols-1 lg:grid-cols-2 gap-16 border-t border-outline-variant/20 pt-16">
+<div>
+<h2 class="font-headline font-black text-2xl tracking-tight uppercase mb-6">MISSION PROFILE</h2>
+<p class="text-on-surface-variant leading-relaxed font-body text-sm">
+                    Engineered for high-intensity operations, the Modular Tactical Vest V2 provides unparalleled durability and customization. Constructed from industrial-grade materials, it features a streamlined profile designed to maximize mobility without sacrificing ballistic protection potential.
+                </p>
+<div class="mt-8 grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-4 bg-surface-container-low">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+<div class="text-[10px] font-label font-bold tracking-widest uppercase">BATTLE TESTED</div>
+</div>
+<div class="flex items-center gap-3 p-4 bg-surface-container-low">
+<span class="material-symbols-outlined text-tertiary">shield</span>
+<div class="text-[10px] font-label font-bold tracking-widest uppercase">CORDURA 1000D</div>
+</div>
+</div>
+</div>
+<div class="bg-on-surface text-surface p-8">
+<h2 class="font-headline font-black text-xl tracking-widest uppercase mb-8 border-b border-surface-variant/20 pb-4">TECHNICAL SPECS</h2>
+<dl class="space-y-4">
+<div class="flex justify-between border-b border-surface-variant/10 pb-2">
+<dt class="text-[10px] font-label text-surface-variant uppercase tracking-[0.2em]">MATERIAL</dt>
+<dd class="text-xs font-headline font-bold">CORDURA 1000D NYLON</dd>
+</div>
+<div class="flex justify-between border-b border-surface-variant/10 pb-2">
+<dt class="text-[10px] font-label text-surface-variant uppercase tracking-[0.2em]">WEIGHT</dt>
+<dd class="text-xs font-headline font-bold">1.2 KG (EMPTY)</dd>
+</div>
+<div class="flex justify-between border-b border-surface-variant/10 pb-2">
+<dt class="text-[10px] font-label text-surface-variant uppercase tracking-[0.2em]">SYSTEM</dt>
+<dd class="text-xs font-headline font-bold">MOLLE / PALS COMPATIBLE</dd>
+</div>
+<div class="flex justify-between border-b border-surface-variant/10 pb-2">
+<dt class="text-[10px] font-label text-surface-variant uppercase tracking-[0.2em]">BUCKLES</dt>
+<dd class="text-xs font-headline font-bold">DURAFLEX® STEALTH</dd>
+</div>
+<div class="flex justify-between">
+<dt class="text-[10px] font-label text-surface-variant uppercase tracking-[0.2em]">SIZE RANGE</dt>
+<dd class="text-xs font-headline font-bold">ADJUSTABLE CUMMERBUND</dd>
+</div>
+</dl>
+</div>
+</div>
+<!-- Frequently Bought Together -->
+<section class="mt-24">
+<h2 class="font-headline font-black text-2xl tracking-tight uppercase mb-12">FREQUENTLY BOUGHT TOGETHER</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container relative overflow-hidden mb-4">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="Tactical mag pouch accessory" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqaf0lgpcxuHIQeLPz8gzCZc-kU9N1dzusrRrNx_Foe-IdWWcWOC79XriERiD5Tc-dgu7S5zM2zWz0OEjPCqrmSRwMiv7Tn9L2pFbdmiRoz-t4PXGir-0sOWYFmQc7uO9jjs0Jf5grSFBoJJ--TLVNavN2GnDZZg9rSO-JkbvJuoYzCsnbZOxU91E6q8aI7UIbzhR6SSUDRYnqWtsJjBVlmBBTOvhxzkhb4toJEE25k54Lva90qFTLoJLTOewb5dOx0rzt1OaHLts"/>
+<div class="absolute bottom-4 left-4 right-4 translate-y-12 group-hover:translate-y-0 transition-transform">
+<button class="w-full bg-primary text-on-primary py-2 text-[10px] font-headline font-bold tracking-widest uppercase">QUICK ADD</button>
+</div>
+</div>
+<div class="text-[10px] font-label text-on-surface-variant tracking-widest uppercase mb-1">ACCESSORIES</div>
+<h3 class="font-headline font-bold text-sm tracking-tight mb-2">TRI-MAG POUCH SYSTEM</h3>
+<div class="font-headline font-black text-primary">R$ 185,00</div>
+</div>
+<!-- Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container relative overflow-hidden mb-4">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="Military tactical gloves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp-Oijgg2heKscTWZWpGcDdi_4PpuzSu6TLILu687VqPSiLtmwsOixSvAs3kZgj6fIrQlYHg3CFYu9zj8x0io0TGSu3IxA_7LEVJb6lrK416KwEVsAekHaG9GXj_rZMcn0aNq8rPx5BNPhNa4aGkkM_Vgfokrg0pIkIOFTQqiy58lbYwVKq5_06-lWupruvNyJt23l5848sKk0p-Y06MaETy-mUNJOam-nuscXiLuw6I1eCse5Fi51graeXsifnxjXgZk5oJS_sLc"/>
+<div class="absolute bottom-4 left-4 right-4 translate-y-12 group-hover:translate-y-0 transition-transform">
+<button class="w-full bg-primary text-on-primary py-2 text-[10px] font-headline font-bold tracking-widest uppercase">QUICK ADD</button>
+</div>
+</div>
+<div class="text-[10px] font-label text-on-surface-variant tracking-widest uppercase mb-1">APPAREL</div>
+<h3 class="font-headline font-bold text-sm tracking-tight mb-2">OPERATOR GLOVES GEN 4</h3>
+<div class="font-headline font-black text-primary">R$ 320,00</div>
+</div>
+<!-- Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container relative overflow-hidden mb-4">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="Technical tactical backpack" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX-Sb4Uz5XMYOBBHssnnfysDEiXtN3UfNjl44JmY5ZUGQIwYMD6Rcl501ZUJFzIm088JoMLuadHib2SIkWhAahUwO7IQdKYJT4W_5C8PrIeYzw4i79hNodgN1qnHUUFKf3zsOCaybHi6L5RIkyDdBXtVNn9ASjQaM9f6y_x-vDVfVf3KAyF1Qw8n6qUe-W9mCbjoBx0E8fkNvwLUlnomTlRVsLA9cJL824w0zQsotnFNXcjEc1YViJmPbOnRtA60iuWkmo4YM9C6s"/>
+<div class="absolute bottom-4 left-4 right-4 translate-y-12 group-hover:translate-y-0 transition-transform">
+<button class="w-full bg-primary text-on-primary py-2 text-[10px] font-headline font-bold tracking-widest uppercase">QUICK ADD</button>
+</div>
+</div>
+<div class="text-[10px] font-label text-on-surface-variant tracking-widest uppercase mb-1">EQUIPMENT</div>
+<h3 class="font-headline font-bold text-sm tracking-tight mb-2">ASSAULT PACK 25L</h3>
+<div class="font-headline font-black text-primary">R$ 745,00</div>
+</div>
+<!-- Item 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container relative overflow-hidden mb-4">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="Hydration bladder system" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsZsjUOV5byhHP3YBBBQALZdZo5if1MiwUknlF4tqUpq3GZYoGlEpn05mPC4fKIeXfwO1vLVW0cohQrgfUbdEOZPa30xbmDe6tN2kYQAFHW3UfPwCyLhKyYkePC3hl6xZUSs7ze8ejPHYsVcCdDUzP4a5QSB5AZJp_gAAzBxXnv4WzdGtrV6_Gd8NGfJR0THJDnz9CHJqeby4CCzHtb26jrqIbHa1G4t6PqhLppn3Y4zno7xlV4NZjHKVSxcdLa_SLVgfq8j2aW8Q"/>
+<div class="absolute bottom-4 left-4 right-4 translate-y-12 group-hover:translate-y-0 transition-transform">
+<button class="w-full bg-primary text-on-primary py-2 text-[10px] font-headline font-bold tracking-widest uppercase">QUICK ADD</button>
+</div>
+</div>
+<div class="text-[10px] font-label text-on-surface-variant tracking-widest uppercase mb-1">ACCESSORIES</div>
+<h3 class="font-headline font-bold text-sm tracking-tight mb-2">HYDRA-BLADDER 3.0</h3>
+<div class="font-headline font-black text-primary">R$ 210,00</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full mt-auto bg-[#a3b18a] dark:bg-[#3a4d39]">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-12 py-16 w-full text-[#191c1d]">
+<div>
+<div class="font-['Space_Grotesk'] font-black text-xl mb-6 uppercase tracking-tighter">FORÇA BRASIL</div>
+<p class="text-sm font-['Inter'] opacity-80 leading-relaxed max-w-xs">
+                    BRAZILIAN ELITE TACTICAL SOLUTIONS. ENGINEERED FOR SUPREMACY IN EVERY TERRAIN.
+                </p>
+</div>
+<div>
+<h4 class="font-headline font-black text-xs tracking-widest uppercase mb-6">OPERATIONS</h4>
+<nav class="flex flex-col gap-3 font-['Inter'] text-sm">
+<a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Tech Support</a>
+<a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Shipping Policy</a>
+<a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Returns</a>
+</nav>
+</div>
+<div>
+<h4 class="font-headline font-black text-xs tracking-widest uppercase mb-6">PROTOCOL</h4>
+<nav class="flex flex-col gap-3 font-['Inter'] text-sm">
+<a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Privacy Protocol</a>
+<a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">FAQ</a>
+<a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Terms of Engagement</a>
+</nav>
+</div>
+<div>
+<h4 class="font-headline font-black text-xs tracking-widest uppercase mb-6">INTEL FEED</h4>
+<div class="flex gap-2 mb-4">
+<input class="bg-surface-container-low border-none text-[10px] px-3 py-2 flex-1 focus:ring-1 focus:ring-primary" placeholder="ENTER ENCRYPTED EMAIL" type="email"/>
+<button class="bg-[#191c1d] text-white px-4 py-2 text-[10px] font-bold">JOIN</button>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-xl opacity-80 cursor-pointer hover:text-primary">rss_feed</span>
+<span class="material-symbols-outlined text-xl opacity-80 cursor-pointer hover:text-primary">shield</span>
+</div>
+</div>
+</div>
+<div class="border-t border-[#191c1d]/10 px-12 py-6 text-center">
+<p class="text-[10px] font-label opacity-60 uppercase tracking-widest font-bold">© 2024 FORÇA BRASIL | TACTICAL ARCHITECT SPEC</p>
+</div>
+</footer>
+</body></html>

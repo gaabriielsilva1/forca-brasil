@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#ccead8",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "on-surface-variant": "#45483f",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed": "#410003",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed-dim": "#b0cdbc",
+                        "secondary-container": "#ccead8",
+                        "on-primary-fixed-variant": "#930010",
+                        "primary": "#ba1a20",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-highest": "#e1e3e4",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#becca3",
+                        "on-error-container": "#93000a",
+                        "secondary": "#4a6456",
+                        "surface-container": "#edeeef",
+                        "surface-tint": "#ba1a20",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c8bb",
+                        "inverse-surface": "#2e3132",
+                        "outline": "#76786e",
+                        "on-secondary-container": "#4f6a5c",
+                        "tertiary": "#566342",
+                        "on-secondary-fixed": "#062015",
+                        "tertiary-fixed": "#dae8be",
+                        "on-surface": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-container": "#ff8a81",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "inverse-primary": "#ffb3ac",
+                        "tertiary-container": "#a3b18a",
+                        "on-tertiary-container": "#384425",
+                        "on-tertiary-fixed": "#141f05",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#86000d",
+                        "surface-variant": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "background": "#f8f9fa",
+                        "primary-fixed": "#ffdad6",
+                        "on-secondary-fixed-variant": "#324c3f",
+                        "on-tertiary-fixed-variant": "#3f4b2c"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-[#f8f9fa] dark:bg-zinc-900 border-b-0 bg-[#edeeef] dark:bg-zinc-800 sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black text-[#191c1d] dark:text-zinc-100 tracking-tighter font-['Space_Grotesk'] uppercase">
+                OPERAÇÃO TÁTICA
+            </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-[#191c1d] dark:text-zinc-400 font-medium font-['Space_Grotesk'] uppercase tracking-tighter hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-100 px-2 py-1" href="#">Home</a>
+<a class="text-[#191c1d] dark:text-zinc-400 font-medium font-['Space_Grotesk'] uppercase tracking-tighter hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-100 px-2 py-1" href="#">Loja</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all" data-icon="search">search</button>
+<button class="material-symbols-outlined p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all" data-icon="person">person</button>
+<button class="material-symbols-outlined p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all" data-icon="shopping_cart">shopping_cart</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-12">
+<div class="flex flex-col lg:flex-row gap-12">
+<!-- Left Column: Multi-step Flow -->
+<div class="flex-1 space-y-12">
+<!-- Progress Indicator -->
+<div class="flex items-center gap-4 mb-8">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary font-bold text-sm">01</span>
+<span class="font-headline font-bold text-xs uppercase tracking-widest text-on-surface">ENVIO</span>
+</div>
+<div class="h-px flex-1 bg-outline-variant opacity-30"></div>
+<div class="flex items-center gap-2 opacity-40">
+<span class="w-8 h-8 flex items-center justify-center bg-surface-container-highest text-on-surface-variant font-bold text-sm">02</span>
+<span class="font-headline font-bold text-xs uppercase tracking-widest text-on-surface">PAGAMENTO</span>
+</div>
+<div class="h-px flex-1 bg-outline-variant opacity-30"></div>
+<div class="flex items-center gap-2 opacity-40">
+<span class="w-8 h-8 flex items-center justify-center bg-surface-container-highest text-on-surface-variant font-bold text-sm">03</span>
+<span class="font-headline font-bold text-xs uppercase tracking-widest text-on-surface">REVISÃO</span>
+</div>
+</div>
+<!-- Section 1: Shipping Address -->
+<section class="bg-surface-container p-8 border-l-4 border-tertiary">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-tertiary" data-icon="local_shipping">local_shipping</span>
+<h2 class="text-2xl font-black font-headline uppercase tracking-tighter">Dados de Entrega</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+<div class="md:col-span-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">CEP</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm" placeholder="00000-000" type="text"/>
+</div>
+<div class="md:col-span-4">
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">Endereço</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm" placeholder="Rua, Avenida, Praça..." type="text"/>
+</div>
+<div class="md:col-span-1">
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">Nº</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm" placeholder="123" type="text"/>
+</div>
+<div class="md:col-span-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">Complemento</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm" placeholder="Apto, Bloco..." type="text"/>
+</div>
+<div class="md:col-span-3">
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">Bairro</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm" placeholder="Ex: Centro" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section 2: Payment Method -->
+<section class="bg-surface-container p-8 border-l-4 border-outline-variant">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="payments">payments</span>
+<h2 class="text-2xl font-black font-headline uppercase tracking-tighter">Forma de Pagamento</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+<label class="relative flex items-center gap-4 p-4 bg-surface cursor-pointer group hover:bg-surface-container-high transition-colors">
+<input checked="" class="text-primary focus:ring-primary border-outline-variant" name="payment" type="radio"/>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-sm uppercase">Cartão de Crédito</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Até 12x sem juros</span>
+</div>
+<span class="material-symbols-outlined ml-auto opacity-40" data-icon="credit_card">credit_card</span>
+</label>
+<label class="relative flex items-center gap-4 p-4 bg-surface cursor-pointer group hover:bg-surface-container-high transition-colors">
+<input class="text-primary focus:ring-primary border-outline-variant" name="payment" type="radio"/>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-sm uppercase">PIX</span>
+<span class="text-[10px] text-primary font-bold uppercase tracking-tighter">Desconto de 5%</span>
+</div>
+<span class="material-symbols-outlined ml-auto opacity-40" data-icon="qr_code_2">qr_code_2</span>
+</label>
+</div>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="md:col-span-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">Nome no Cartão</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm uppercase" type="text"/>
+</div>
+<div class="md:col-span-1">
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">Número do Cartão</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm" placeholder="0000 0000 0000 0000" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">Validade</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm" placeholder="MM/AA" type="text"/>
+</div>
+<div>
+<label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-on-surface-variant">CVV</label>
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-body text-sm" placeholder="123" type="text"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Review (The HUD Tray) -->
+<div class="lg:w-96">
+<div class="sticky top-28 space-y-4">
+<div class="bg-surface-container-highest p-6">
+<h3 class="font-headline font-black text-xl uppercase tracking-tighter mb-6 flex items-center justify-between">
+                            Resumo do Pedido
+                            <span class="bg-tertiary text-on-tertiary text-[10px] px-2 py-0.5 tracking-widest">2 ITENS</span>
+</h3>
+<div class="space-y-6 mb-8">
+<div class="flex gap-4">
+<div class="w-16 h-16 bg-surface flex-shrink-0">
+<img alt="" class="w-full h-full object-cover" data-alt="Tactical black operator backpack" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXR6BFio_uy4WG7WNlZxeXODK712IU7zcrP_ISseXARGM1HIWU-Xy0THUrCbTxy3YzLvm28DAc5dRWVS6iV5Utz5UsYSzrKsgb-CjAdli_GxEsn5wDx3CkaZ-YJH6vsBlSMydOxOb11UrHr7QV4tWAOu7bKfk5A6aF-An-O-PXdGSkOD6qy66ZTpJv8usletkxtgEhpZfpuAMv1vSlIMq91wgh98jen6k6lVHb4dzqgpFaPCDrEKreCcBAwWLyRIf1Lsn1520S9-0"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<span class="font-headline font-bold text-xs uppercase leading-tight">Mochila Tática Operacional 45L</span>
+<span class="text-sm font-black">R$ 489,90</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-16 h-16 bg-surface flex-shrink-0">
+<img alt="" class="w-full h-full object-cover" data-alt="Professional tactical boots dark red accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZUOdZIIKy4Fk-XfrUm3HLZDELBDf6NyVPUqMuj3q8duJmLjo8rsgOrbq6yFHKEbOjDqSH8ya62CgvVt6Mbr_DHihEGuvno9dtsMjFFMqHvkAw-F9CKq-fpDW_ZaCFm3l6g5jcz9gc6_GpsBrBrcDW6tZHjhe56qAuri8O0gNSc7jNvJxUAbB2kmsZvavhxlQv31xNPBnl5NKj9UARXGcMAY9415QvGPCUltvndICvBrDkordM52HNg4jdTyKD6Z66C7RCKMYzNI4"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<span class="font-headline font-bold text-xs uppercase leading-tight">Bota Assault Desert High-Performance</span>
+<span class="text-sm font-black">R$ 724,00</span>
+</div>
+</div>
+</div>
+<div class="space-y-3 pt-6 border-t border-outline-variant">
+<div class="flex justify-between text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+<span>Subtotal</span>
+<span>R$ 1.213,90</span>
+</div>
+<div class="flex justify-between text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+<span>Frete (Tático Express)</span>
+<span>Grátis</span>
+</div>
+<div class="flex justify-between items-end pt-4">
+<span class="font-headline font-black text-sm uppercase tracking-tighter">Total</span>
+<span class="font-headline font-black text-3xl tracking-tighter text-primary">R$ 1.213,90</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-on-primary-container text-on-primary font-headline font-black text-xl py-6 uppercase tracking-tighter shadow-[4px_4px_0px_0px_rgba(25,28,29,0.1)] active:translate-y-0.5 active:shadow-none transition-all">
+                        FINALIZAR COMPRA
+                    </button>
+<div class="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+                        Ambiente 100% Seguro
+                    </div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#a3b18a] dark:bg-[#3a442c] w-full mt-24">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-10 gap-6 max-w-7xl mx-auto">
+<div class="text-lg font-black text-[#191c1d] font-['Space_Grotesk'] uppercase tracking-tighter">
+                OPERAÇÃO TÁTICA
+            </div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Termos</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Privacidade</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Contato</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Envio</a>
+</div>
+<div class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] opacity-80">
+                © 2024 OPERAÇÃO TÁTICA. ELITE PERFORMANCE SECURED.
+            </div>
+</div>
+</footer>
+</body></html>

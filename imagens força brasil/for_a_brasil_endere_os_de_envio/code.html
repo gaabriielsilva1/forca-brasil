@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed": "#ccead8",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-surface-variant": "#45483f",
+              "surface-dim": "#d9dadb",
+              "on-primary-fixed": "#410003",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#f8f9fa",
+              "secondary-fixed-dim": "#b0cdbc",
+              "secondary-container": "#ccead8",
+              "on-primary-fixed-variant": "#930010",
+              "primary": "#ba1a20",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-container-highest": "#e1e3e4",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#becca3",
+              "on-error-container": "#93000a",
+              "secondary": "#4a6456",
+              "surface-container": "#edeeef",
+              "surface-tint": "#ba1a20",
+              "surface-container-high": "#e7e8e9",
+              "on-primary": "#ffffff",
+              "outline-variant": "#c6c8bb",
+              "inverse-surface": "#2e3132",
+              "outline": "#76786e",
+              "on-secondary-container": "#4f6a5c",
+              "tertiary": "#566342",
+              "on-secondary-fixed": "#062015",
+              "tertiary-fixed": "#dae8be",
+              "on-surface": "#191c1d",
+              "surface-container-low": "#f3f4f5",
+              "primary-container": "#ff8a81",
+              "on-secondary": "#ffffff",
+              "on-background": "#191c1d",
+              "inverse-primary": "#ffb3ac",
+              "tertiary-container": "#a3b18a",
+              "on-tertiary-container": "#384425",
+              "on-tertiary-fixed": "#141f05",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#86000d",
+              "surface-variant": "#e1e3e4",
+              "surface-bright": "#f8f9fa",
+              "on-error": "#ffffff",
+              "background": "#f8f9fa",
+              "primary-fixed": "#ffdad6",
+              "on-secondary-fixed-variant": "#324c3f",
+              "on-tertiary-fixed-variant": "#3f4b2c"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .sharp-shadow {
+        box-shadow: 4px 4px 0px 0px rgba(25, 28, 29, 0.1);
+      }
+      .btn-tactical-hover:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0px 0px rgba(25, 28, 29, 0.1);
+      }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="bg-[#f8f9fa] dark:bg-zinc-900 sticky top-0 z-50 border-b-0 bg-[#edeeef] dark:bg-zinc-800">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black text-[#191c1d] dark:text-zinc-100 tracking-tighter font-['Space_Grotesk'] uppercase">
+                OPERAÇÃO TÁTICA
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#191c1d] dark:text-zinc-400 font-medium font-['Space_Grotesk'] uppercase tracking-tighter hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-100 px-2 py-1" href="#">Home</a>
+<a class="text-[#191c1d] dark:text-zinc-400 font-medium font-['Space_Grotesk'] uppercase tracking-tighter hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-100 px-2 py-1" href="#">Loja</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<button class="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all relative">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary"></span>
+</button>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto flex flex-col md:flex-row min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-full md:w-64 bg-surface-container p-6 md:py-12 border-r-0">
+<div class="sticky top-24 space-y-2">
+<div class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6 px-4">Menu Tático</div>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">dashboard</span>
+<span class="font-['Space_Grotesk'] uppercase text-sm tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">package_2</span>
+<span class="font-['Space_Grotesk'] uppercase text-sm tracking-tight">Meus Pedidos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-tertiary-container text-on-tertiary-container font-bold border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="font-['Space_Grotesk'] uppercase text-sm tracking-tight">Endereços</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+<span class="font-['Space_Grotesk'] uppercase text-sm tracking-tight">Configurações</span>
+</a>
+<div class="pt-8 px-4">
+<button class="text-primary font-bold font-['Space_Grotesk'] uppercase text-xs tracking-widest flex items-center gap-2 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-sm">logout</span>
+                        Sair da Operação
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<section class="flex-1 bg-tertiary-container/20 p-6 md:p-12">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+<div>
+<h1 class="font-headline text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none mb-2">
+                        Livro de <span class="text-primary">Endereços</span>
+</h1>
+<p class="font-body text-on-surface-variant max-w-md text-sm uppercase tracking-wide">
+                        Gerencie seus pontos de extração e entrega com precisão milimétrica.
+                    </p>
+</div>
+<button class="bg-primary text-on-primary px-8 py-4 font-headline font-bold uppercase tracking-tighter flex items-center gap-3 btn-tactical-hover transition-all bg-gradient-to-br from-primary to-on-primary-container">
+<span class="material-symbols-outlined">add_location</span>
+                    Novo Endereço
+                </button>
+</div>
+<!-- Address Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+<!-- Address Card 1 (Default) -->
+<div class="bg-surface-container-lowest p-8 relative border-l-8 border-primary group">
+<div class="absolute top-0 right-0 p-4">
+<div class="bg-primary text-on-primary text-[10px] font-bold uppercase tracking-widest px-2 py-1">Padrão</div>
+</div>
+<div class="mb-6">
+<span class="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-2 block">Base de Operações 01</span>
+<h3 class="font-headline text-2xl font-bold tracking-tight uppercase">Residencial Alpha</h3>
+</div>
+<div class="space-y-1 font-body text-on-surface mb-8">
+<p class="text-lg font-medium">Av. das Nações Unidas, 12901</p>
+<p>Brooklin Novo - São Paulo, SP</p>
+<p>CEP: 04578-910</p>
+<p class="text-on-surface-variant text-sm mt-4 italic">Ref: Próximo ao heliponto principal.</p>
+</div>
+<div class="flex items-center gap-4 border-t border-outline-variant/20 pt-6">
+<button class="text-primary font-headline font-bold uppercase text-sm tracking-tighter flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">edit</span> Editar
+                        </button>
+<button class="text-on-surface-variant font-headline font-bold uppercase text-sm tracking-tighter flex items-center gap-1 hover:text-error">
+<span class="material-symbols-outlined text-sm">delete</span> Excluir
+                        </button>
+</div>
+</div>
+<!-- Address Card 2 -->
+<div class="bg-surface-container-lowest p-8 relative group hover:bg-surface-container-high transition-colors">
+<div class="mb-6">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] mb-2 block">Posto Avançado 02</span>
+<h3 class="font-headline text-2xl font-bold tracking-tight uppercase">Escritório Central</h3>
+</div>
+<div class="space-y-1 font-body text-on-surface mb-8">
+<p class="text-lg font-medium">Rua Funchal, 418 - 15º Andar</p>
+<p>Vila Olímpia - São Paulo, SP</p>
+<p>CEP: 04551-060</p>
+</div>
+<div class="flex items-center gap-4 border-t border-outline-variant/20 pt-6">
+<button class="text-primary font-headline font-bold uppercase text-sm tracking-tighter flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">edit</span> Editar
+                        </button>
+<button class="text-on-surface-variant font-headline font-bold uppercase text-sm tracking-tighter flex items-center gap-1 hover:text-error">
+<span class="material-symbols-outlined text-sm">delete</span> Excluir
+                        </button>
+<button class="ml-auto text-on-tertiary-fixed-variant font-headline font-bold uppercase text-[10px] tracking-widest border border-outline-variant px-3 py-1 hover:bg-outline-variant/10">
+                            Definir Padrão
+                        </button>
+</div>
+</div>
+<!-- Address Card 3 -->
+<div class="bg-surface-container-lowest p-8 relative group hover:bg-surface-container-high transition-colors">
+<div class="mb-6">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] mb-2 block">Zona de Treinamento 03</span>
+<h3 class="font-headline text-2xl font-bold tracking-tight uppercase">Casa de Campo</h3>
+</div>
+<div class="space-y-1 font-body text-on-surface mb-8">
+<p class="text-lg font-medium">Rodovia Castelo Branco, Km 68</p>
+<p>Zona Rural - Itu, SP</p>
+<p>CEP: 13300-000</p>
+</div>
+<div class="flex items-center gap-4 border-t border-outline-variant/20 pt-6">
+<button class="text-primary font-headline font-bold uppercase text-sm tracking-tighter flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">edit</span> Editar
+                        </button>
+<button class="text-on-surface-variant font-headline font-bold uppercase text-sm tracking-tighter flex items-center gap-1 hover:text-error">
+<span class="material-symbols-outlined text-sm">delete</span> Excluir
+                        </button>
+<button class="ml-auto text-on-tertiary-fixed-variant font-headline font-bold uppercase text-[10px] tracking-widest border border-outline-variant px-3 py-1 hover:bg-outline-variant/10">
+                            Definir Padrão
+                        </button>
+</div>
+</div>
+<!-- Add New Placeholder -->
+<button class="border-4 border-dashed border-outline-variant/30 p-8 flex flex-col items-center justify-center gap-4 group hover:border-primary/50 transition-all hover:bg-surface-container">
+<div class="w-16 h-16 rounded-full flex items-center justify-center bg-surface-container-highest group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary">add</span>
+</div>
+<div class="text-center">
+<span class="font-headline font-bold uppercase tracking-tighter text-lg block">Adicionar Novo Destino</span>
+<span class="font-body text-[10px] uppercase tracking-widest text-on-surface-variant">Protocolo de Entrega Rápida</span>
+</div>
+</button>
+</div>
+<!-- Tactical Alert -->
+<div class="mt-12 bg-on-surface text-surface p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-headline font-bold uppercase tracking-tighter">Atenção ao Endereço de Entrega</p>
+<p class="font-body text-xs text-surface-variant uppercase tracking-wide">Certifique-se de que o local possui acesso seguro para transportadoras táticas.</p>
+</div>
+</div>
+<button class="text-primary font-headline font-bold uppercase text-sm tracking-widest underline decoration-2 underline-offset-4">Ver Termos de Envio</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#a3b18a] dark:bg-[#3a442c] w-full">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-10 gap-6 max-w-7xl mx-auto">
+<div class="text-lg font-black text-[#191c1d] font-['Space_Grotesk'] uppercase tracking-tighter">
+                OPERAÇÃO TÁTICA
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Termos</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Privacidade</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Contato</a>
+<a class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d] dark:text-zinc-200 hover:text-[#ba1a20] transition-colors" href="#">Envio</a>
+</div>
+<div class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.2em] text-[#191c1d]">
+                © 2024 OPERAÇÃO TÁTICA. ELITE PERFORMANCE SECURED.
+            </div>
+</div>
+</footer>
+</body></html>

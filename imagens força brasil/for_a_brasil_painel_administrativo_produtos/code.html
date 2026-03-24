@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#f8f9fa",
+              "inverse-primary": "#ffb3ac",
+              "tertiary-container": "#a3b18a",
+              "primary-fixed-dim": "#ffb3ac",
+              "surface-dim": "#d9dadb",
+              "on-primary-fixed": "#410003",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "tertiary": "#566342",
+              "on-surface-variant": "#45483f",
+              "on-primary": "#ffffff",
+              "primary": "#ba1a20",
+              "inverse-on-surface": "#f0f1f2",
+              "secondary-fixed": "#ccead8",
+              "on-tertiary-container": "#384425",
+              "on-surface": "#191c1d",
+              "on-secondary-fixed-variant": "#324c3f",
+              "surface-variant": "#e1e3e4",
+              "on-background": "#191c1d",
+              "surface-container": "#edeeef",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#dae8be",
+              "surface-tint": "#ba1a20",
+              "surface-container-lowest": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "surface-container-highest": "#e1e3e4",
+              "outline-variant": "#c6c8bb",
+              "outline": "#76786e",
+              "on-secondary-container": "#4f6a5c",
+              "secondary": "#4a6456",
+              "tertiary-fixed-dim": "#becca3",
+              "surface": "#f8f9fa",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "primary-fixed": "#ffdad6",
+              "background": "#f8f9fa",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-fixed": "#062015",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#b0cdbc",
+              "on-primary-fixed-variant": "#930010",
+              "surface-container-high": "#e7e8e9",
+              "secondary-container": "#ccead8",
+              "on-tertiary-fixed": "#141f05",
+              "primary-container": "#ff8a81",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#86000d"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #a3b18a;
+        }
+        .tactical-gradient {
+            background: linear-gradient(135deg, #ba1a20 0%, #86000d 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-hidden">
+<!-- SIDE NAVIGATION BAR -->
+<aside class="fixed left-0 top-0 flex flex-col h-full py-8 bg-[#edeeef] dark:bg-slate-900 h-screen w-72 border-none z-50">
+<div class="px-8 mb-10">
+<h1 class="text-xl font-black text-[#191c1d] dark:text-white tracking-tighter font-headline">Força Brasil</h1>
+<p class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-[10px] opacity-60">Operação Tática</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<!-- Dashboard -->
+<a class="flex items-center gap-4 px-4 py-3 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm text-[#191c1d] opacity-70 hover:opacity-100 hover:bg-[#a3b18a]/50 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Pedidos -->
+<a class="flex items-center gap-4 px-4 py-3 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm text-[#191c1d] opacity-70 hover:opacity-100 hover:bg-[#a3b18a]/50 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span>Pedidos</span>
+</a>
+<!-- Produtos (ACTIVE) -->
+<a class="flex items-center gap-4 px-4 py-3 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm bg-[#a3b18a] text-[#191c1d] font-bold border-l-4 border-[#ba1a20] transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Produtos</span>
+</a>
+<!-- Clientes -->
+<a class="flex items-center gap-4 px-4 py-3 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm text-[#191c1d] opacity-70 hover:opacity-100 hover:bg-[#a3b18a]/50 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Clientes</span>
+</a>
+<!-- Configurações -->
+<a class="flex items-center gap-4 px-4 py-3 font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm text-[#191c1d] opacity-70 hover:opacity-100 hover:bg-[#a3b18a]/50 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Configurações</span>
+</a>
+</nav>
+<div class="px-8 pt-6 border-t border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">person</span>
+</div>
+<div>
+<p class="text-sm font-bold font-headline uppercase">Admin Avatar</p>
+<p class="text-[10px] opacity-50 uppercase tracking-widest">Master Op</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<main class="ml-72 min-h-screen flex flex-col bg-surface overflow-hidden">
+<!-- TOP NAV BAR -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-10 bg-[#a3b18a] dark:bg-stone-800 w-full h-20 transition-all duration-100">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface/50">search</span>
+<input class="w-full bg-surface-container/30 border-none px-10 py-2 font-headline uppercase text-xs tracking-wider focus:ring-1 focus:ring-primary outline-none" placeholder="PESQUISAR NO ARSENAL..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface">
+<button class="hover:translate-y-[-2px] hover:translate-x-[2px] transition-transform duration-100 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:translate-y-[-2px] hover:translate-x-[2px] transition-transform duration-100 active:scale-95">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="hover:translate-y-[-2px] hover:translate-x-[2px] transition-transform duration-100 active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+<button class="bg-[#ba1a20] text-white px-6 py-3 font-['Space_Grotesk'] font-bold uppercase text-xs tactical-gradient flex items-center gap-2 hover:translate-y-[-2px] hover:translate-x-[2px] transition-transform duration-100 active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">add</span>
+                    + Adicionar Novo Item
+                </button>
+</div>
+</header>
+<!-- DASHBOARD CANVAS -->
+<div class="flex-1 flex overflow-hidden">
+<!-- PRODUCT LIST SECTION -->
+<section class="flex-1 p-10 overflow-y-auto custom-scrollbar">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-4xl font-black font-headline uppercase tracking-tighter text-on-surface mb-2">Gerenciador de Itens</h2>
+<div class="flex gap-4 items-center">
+<span class="w-2 h-2 bg-primary"></span>
+<p class="text-xs font-headline uppercase tracking-[0.2em] opacity-60">Visualizando 128 Produtos Ativos</p>
+</div>
+</div>
+<!-- ADVANCED FILTERS -->
+<div class="flex gap-3">
+<select class="bg-surface-container border-none font-headline uppercase text-[10px] tracking-widest px-4 py-2 outline-none focus:ring-1 focus:ring-primary">
+<option>Categoria: Todas</option>
+<option>Mochilas</option>
+<option>Vestuário</option>
+<option>Acessórios</option>
+</select>
+<select class="bg-surface-container border-none font-headline uppercase text-[10px] tracking-widest px-4 py-2 outline-none focus:ring-1 focus:ring-primary">
+<option>Marca: Força Brasil</option>
+<option>Tactical Lab</option>
+</select>
+<select class="bg-surface-container border-none font-headline uppercase text-[10px] tracking-widest px-4 py-2 outline-none focus:ring-1 focus:ring-primary">
+<option>Status: Em Estoque</option>
+<option>Esgotado</option>
+</select>
+</div>
+</div>
+<!-- TABLE HEAD -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 bg-surface-container border-b-2 border-primary/20 mb-4">
+<div class="col-span-1 text-[10px] font-bold font-headline uppercase tracking-widest opacity-40">Item</div>
+<div class="col-span-2 text-[10px] font-bold font-headline uppercase tracking-widest opacity-40">SKU</div>
+<div class="col-span-4 text-[10px] font-bold font-headline uppercase tracking-widest opacity-40">Produto</div>
+<div class="col-span-2 text-[10px] font-bold font-headline uppercase tracking-widest opacity-40">Estoque</div>
+<div class="col-span-1 text-[10px] font-bold font-headline uppercase tracking-widest opacity-40">Preço</div>
+<div class="col-span-2 text-[10px] font-bold font-headline uppercase tracking-widest opacity-40 text-right">Ações</div>
+</div>
+<!-- TABLE ROWS -->
+<div class="space-y-4">
+<!-- Row 1 (Active/Selected) -->
+<div class="grid grid-cols-12 gap-4 items-center px-6 py-5 bg-surface-container-lowest border-l-4 border-primary hover:bg-surface-container-high transition-colors">
+<div class="col-span-1">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center overflow-hidden">
+<img alt="Mochila Tática" class="w-full h-full object-cover grayscale contrast-125" data-alt="Black modular tactical backpack close-up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTBv9KoRUN-kDcvXzEeyEcV-N33JvezRim-EgpVPXVP4TTz-nf0NB8eNL7XRpL7tnJOvEI2E2g8dFk_NLzERW6tQjxwz2zRN89MHnslE3jFh9Yf_MGUbMg0ecR1Ibp6Fyrv8_eYYQ4pyQd_3qmuzcTMd6y-89NGM305Z9Jd3iRbY0Z7GBrmcEItC-wrqEKqZvOb9TDxZqSY5UspVa3KQfsTLTzvbUghbJSeeyiIWYnirdvqXl4vGhghn8y7jQLNyeia6EJ2ADgdM4"/>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-headline font-bold text-xs tracking-tighter">FB-7742</span>
+</div>
+<div class="col-span-4">
+<h3 class="font-headline font-black uppercase text-sm">Mochila Tática Modular</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[9px] font-headline bg-tertiary-container px-2 py-0.5 text-on-tertiary-container uppercase font-bold tracking-widest">Em Estoque</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-body text-xs opacity-70">45 unidades</span>
+</div>
+<div class="col-span-1 text-primary">
+<span class="font-headline font-black text-xs">R$ 489,90</span>
+</div>
+<div class="col-span-2 flex justify-end gap-4">
+<button class="opacity-30 hover:opacity-100 transition-opacity" title="Duplicate"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="text-primary" title="Edit"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="opacity-30 hover:opacity-100 transition-opacity hover:text-error" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-4 items-center px-6 py-5 bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="col-span-1">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center overflow-hidden">
+<img alt="Bota Militar" class="w-full h-full object-cover grayscale contrast-125" data-alt="Pair of heavy duty military boots" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXkda1x5oDoQ223VSL-wk8y2VJmXrxuip2ojn0qpaXtZRsjNUJBtFWPXqxpOFFXMejzaNFY7nW1Z9OHQzTdKLKby7ZzY7_x89WOHH91N39hpCaVup2oeeMevUaM1EuRjHTlgT6qhfRj3cb6GvAIEwdMn74CfTWk6wteM2deeuQkXhYDnmRh9h0FR8lz0SNbcb7a4LYndNBDhZt6nEbrJG8XyX3T0_Yc7XwMidwYF1slmLnvy_K0d-A0ph50NfGRYUX8s4xpyzesjQ"/>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-headline font-bold text-xs tracking-tighter">FB-2099</span>
+</div>
+<div class="col-span-4">
+<h3 class="font-headline font-black uppercase text-sm">Bota de Combate Desert</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[9px] font-headline bg-tertiary-container px-2 py-0.5 text-on-tertiary-container uppercase font-bold tracking-widest">Em Estoque</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-body text-xs opacity-70">12 unidades</span>
+</div>
+<div class="col-span-1 text-primary">
+<span class="font-headline font-black text-xs">R$ 724,00</span>
+</div>
+<div class="col-span-2 flex justify-end gap-4">
+<button class="opacity-30 hover:opacity-100 transition-opacity" title="Duplicate"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="opacity-30 hover:opacity-100 transition-opacity" title="Edit"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="opacity-30 hover:opacity-100 transition-opacity hover:text-error" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-4 items-center px-6 py-5 bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="col-span-1">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center overflow-hidden">
+<img alt="Coldre" class="w-full h-full object-cover grayscale contrast-125" data-alt="Tactical polymer gun holster" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI_M78aN6g4FZvNyIhSzg-8m5hl6ZChDLasJD72isJRenw0xF-vARaaTkAbhM0f91VWEfzLlBOfrc-bfEdKmlfPIqay_5_z_0DeCeG_njc8wxE4ibJmK1O6vzpcL8p_5UqkUvQUt5WXxRwU6s0aryl9vwOQvMahB_gNJi5lDstnKH-3e1wfZ5dMB_wjFI-1mo-AC-i0XJNFJ2SRXHkbKPFSR_7YeOxlxZxX3Dk8QGKjJstyk_3X85DXbQlKBJowOlIehgMkZvkyHo"/>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-headline font-bold text-xs tracking-tighter">FB-8812</span>
+</div>
+<div class="col-span-4">
+<h3 class="font-headline font-black uppercase text-sm">Coldre Rápido Nível III</h3>
+<div class="flex gap-2 mt-1">
+<span class="text-[9px] font-headline bg-error-container px-2 py-0.5 text-on-error-container uppercase font-bold tracking-widest">Esgotado</span>
+</div>
+</div>
+<div class="col-span-2">
+<span class="font-body text-xs opacity-70">0 unidades</span>
+</div>
+<div class="col-span-1 text-primary">
+<span class="font-headline font-black text-xs">R$ 215,50</span>
+</div>
+<div class="col-span-2 flex justify-end gap-4">
+<button class="opacity-30 hover:opacity-100 transition-opacity" title="Duplicate"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="opacity-30 hover:opacity-100 transition-opacity" title="Edit"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="opacity-30 hover:opacity-100 transition-opacity hover:text-error" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- EDIT PANEL (SIDE MODAL) -->
+<aside class="w-[450px] bg-surface-container-low border-l-2 border-primary/10 overflow-y-auto custom-scrollbar p-10 flex flex-col">
+<div class="flex justify-between items-center mb-10">
+<h3 class="text-xl font-black font-headline uppercase tracking-tight">Editar Arsenal</h3>
+<button class="w-8 h-8 flex items-center justify-center bg-surface-container-highest hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<div class="space-y-8 flex-1">
+<!-- Image Preview -->
+<div class="relative group">
+<div class="aspect-video bg-black/5 flex items-center justify-center overflow-hidden border border-outline-variant/30">
+<img alt="Edit Preview" class="w-full h-full object-cover grayscale" data-alt="Focus on tactical equipment details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-cYysJrwuNGlHCk04whe2wPUFZv8BGclevl2kah6GgucyyHkYVNVPg4JaCCxrmA5BWlch0SkRcEbzTArH8W2csSo99zpwvwhYjRUJJx4cKjMCZ1dFDZbo0Ano1MLYSG0kyCzkcpYTOVyqhVt2yBvyK8XnqeFi9InsyTjtGJhHHL_qSmemi8rxCY4D6cdFnv9Ak5ZvN71JGUh80S_5PjqFbomlDgU3XpCP2Gp7gKQ4TmUtlIQD-s03-SjDtEXNjYnfaQMGV0-B9Tk"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-surface px-4 py-2 font-headline uppercase text-[10px] tracking-widest font-bold">Alterar Mídia</button>
+</div>
+</div>
+</div>
+<!-- Fields -->
+<div class="space-y-6">
+<div class="space-y-1">
+<label class="text-[10px] font-bold font-headline uppercase tracking-[0.2em] opacity-40">Nome do Produto</label>
+<input class="w-full bg-surface-container border-none p-3 font-body text-sm focus:ring-1 focus:ring-primary outline-none" type="text" value="Mochila Tática Modular"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-[10px] font-bold font-headline uppercase tracking-[0.2em] opacity-40">Preço (R$)</label>
+<input class="w-full bg-surface-container border-none p-3 font-headline font-bold text-sm focus:ring-1 focus:ring-primary outline-none" type="text" value="489,90"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold font-headline uppercase tracking-[0.2em] opacity-40">SKU</label>
+<input class="w-full bg-surface-container border-none p-3 font-headline text-sm focus:ring-1 focus:ring-primary outline-none" type="text" value="FB-7742"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold font-headline uppercase tracking-[0.2em] opacity-40">Descrição</label>
+<textarea class="w-full bg-surface-container border-none p-3 font-body text-sm focus:ring-1 focus:ring-primary outline-none resize-none" rows="4">Mochila em Cordura 1000D com sistema MOLLE em todas as faces. Compartimento para refil de hidratação e divisórias internas para organização tática.</textarea>
+</div>
+<!-- Dynamic Attributes: Tamanhos -->
+<div class="space-y-3">
+<label class="text-[10px] font-bold font-headline uppercase tracking-[0.2em] opacity-40">Tamanhos Disponíveis</label>
+<div class="flex flex-wrap gap-2">
+<button class="w-10 h-10 border border-primary text-primary font-headline font-bold text-xs flex items-center justify-center">P</button>
+<button class="w-10 h-10 bg-primary text-white font-headline font-bold text-xs flex items-center justify-center">M</button>
+<button class="w-10 h-10 border border-outline-variant text-on-surface/40 font-headline font-bold text-xs flex items-center justify-center">G</button>
+<button class="w-10 h-10 border border-primary text-primary font-headline font-bold text-xs flex items-center justify-center">GG</button>
+<button class="w-10 h-10 border border-dashed border-outline-variant text-on-surface/40 flex items-center justify-center"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+</div>
+<!-- Categorias / Filtros -->
+<div class="space-y-3">
+<label class="text-[10px] font-bold font-headline uppercase tracking-[0.2em] opacity-40">Categorias &amp; Filtros</label>
+<div class="flex flex-wrap gap-2">
+<span class="bg-[#a3b18a]/30 text-on-tertiary-container px-3 py-1.5 font-headline text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
+                                    Tático <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
+</span>
+<span class="bg-[#a3b18a]/30 text-on-tertiary-container px-3 py-1.5 font-headline text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
+                                    Impermeável <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
+</span>
+<span class="bg-[#a3b18a]/30 text-on-tertiary-container px-3 py-1.5 font-headline text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
+                                    Secagem Rápida <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-10 flex gap-4">
+<button class="flex-1 border border-primary text-primary font-headline font-bold uppercase text-xs py-4 tracking-widest hover:bg-primary/5 active:scale-95 transition-all">Descartar</button>
+<button class="flex-[2] bg-primary text-white font-headline font-bold uppercase text-xs py-4 tracking-widest tactical-gradient hover:translate-y-[-2px] active:scale-95 transition-all">Salvar Alterações</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- STATUS PIPS (Tactical Elements) -->
+<div class="fixed bottom-6 right-6 flex flex-col gap-2">
+<div class="flex items-center gap-3 bg-on-surface text-surface px-4 py-2 font-headline text-[10px] uppercase tracking-widest font-bold">
+<span class="w-2 h-2 bg-primary animate-pulse"></span>
+            System: Mission Ready
+        </div>
+</div>
+</body></html>

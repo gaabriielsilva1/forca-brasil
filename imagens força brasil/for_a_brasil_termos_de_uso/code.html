@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ba1a20",
+              "on-secondary": "#ffffff",
+              "primary-container": "#ff8a81",
+              "on-surface-variant": "#45483f",
+              "on-error-container": "#93000a",
+              "secondary": "#4a6456",
+              "tertiary-container": "#a3b18a",
+              "tertiary-fixed-dim": "#becca3",
+              "primary-fixed": "#ffdad6",
+              "tertiary-fixed": "#dae8be",
+              "on-primary-fixed-variant": "#930010",
+              "on-error": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "on-secondary-fixed-variant": "#324c3f",
+              "background": "#f8f9fa",
+              "on-tertiary-fixed": "#141f05",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-secondary-fixed": "#062015",
+              "secondary-fixed": "#ccead8",
+              "surface-tint": "#ba1a20",
+              "outline-variant": "#c6c8bb",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "on-primary-fixed": "#410003",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "tertiary": "#566342",
+              "surface": "#f8f9fa",
+              "surface-bright": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "on-surface": "#191c1d",
+              "on-background": "#191c1d",
+              "error-container": "#ffdad6",
+              "surface-container-high": "#e7e8e9",
+              "inverse-on-surface": "#f0f1f2",
+              "on-primary-container": "#86000d",
+              "on-tertiary-container": "#384425",
+              "surface-container-low": "#f3f4f5",
+              "inverse-primary": "#ffb3ac",
+              "surface-container": "#edeeef",
+              "secondary-fixed-dim": "#b0cdbc",
+              "secondary-container": "#ccead8",
+              "outline": "#76786e",
+              "surface-container-highest": "#e1e3e4",
+              "on-secondary-container": "#4f6a5c"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: #a3b18a; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="bg-[#f8f9fa] dark:bg-[#191c1d] docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-[#191c1d] dark:text-[#f8f9fa] font-headline uppercase">FORÇA BRASIL</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-headline font-bold tracking-tight uppercase text-[#191c1d] dark:text-[#f8f9fa] opacity-80 hover:opacity-100 transition-colors duration-150" href="#">Home</a>
+<a class="font-headline font-bold tracking-tight uppercase text-[#191c1d] dark:text-[#f8f9fa] opacity-80 hover:opacity-100 transition-colors duration-150" href="#">Loja</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#191c1d] dark:text-[#f8f9fa] cursor-pointer hover:bg-[#a3b18a]/20 p-2 transition-colors">person</span>
+<span class="material-symbols-outlined text-[#191c1d] dark:text-[#f8f9fa] cursor-pointer hover:bg-[#a3b18a]/20 p-2 transition-colors">shopping_cart</span>
+</div>
+</div>
+<div class="bg-[#edeeef] dark:bg-[#2d3132] h-[2px] w-full"></div>
+</nav>
+<!-- Hero Header -->
+<header class="bg-tertiary-container py-24 px-8">
+<div class="max-w-6xl mx-auto">
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface uppercase mb-4 leading-none">
+                Terms of <br/><span class="text-primary">Service</span>
+</h1>
+<p class="font-label text-sm font-bold uppercase tracking-[0.2em] text-on-tertiary-container">TACTICAL ARCHITECT SPEC v.24.1</p>
+</div>
+</header>
+<main class="max-w-6xl mx-auto px-8 py-16 flex flex-col md:flex-row gap-16 relative">
+<!-- Sticky Navigation Index -->
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="md:sticky md:top-24 space-y-4">
+<h3 class="font-headline text-xs font-black uppercase tracking-widest text-primary mb-6">Document Index</h3>
+<nav class="flex flex-col gap-3">
+<a class="font-headline text-sm font-bold uppercase tracking-tight text-primary underline underline-offset-4 hover:translate-x-1 transition-transform" href="#introduction">01. Introduction</a>
+<a class="font-headline text-sm font-bold uppercase tracking-tight text-on-surface opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform" href="#usage">02. Platform Usage</a>
+<a class="font-headline text-sm font-bold uppercase tracking-tight text-on-surface opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform" href="#intellectual">03. Intellectual Property</a>
+<a class="font-headline text-sm font-bold uppercase tracking-tight text-on-surface opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform" href="#liability">04. Liability Limits</a>
+<a class="font-headline text-sm font-bold uppercase tracking-tight text-on-surface opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform" href="#privacy">05. Privacy Policy</a>
+<a class="font-headline text-sm font-bold uppercase tracking-tight text-on-surface opacity-70 hover:opacity-100 hover:translate-x-1 transition-transform" href="#termination">06. Termination</a>
+</nav>
+<div class="pt-8 border-t-2 border-outline-variant/20">
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline">Last Revised</p>
+<p class="text-xs font-bold text-on-surface">OCTOBER 24, 2024</p>
+</div>
+</div>
+</aside>
+<!-- Terms Content -->
+<article class="flex-1 space-y-16">
+<section class="scroll-mt-32" id="introduction">
+<h2 class="font-headline text-3xl font-black uppercase tracking-tight mb-8">01. Introduction</h2>
+<div class="space-y-6 text-on-surface text-lg leading-relaxed max-w-2xl">
+<p>Welcome to FORÇA BRASIL. These Terms of Service ("Terms") govern your access to and use of our tactical hardware procurement platform and specialized services. By deploying our resources, you acknowledge full comprehension of these operational protocols.</p>
+<p>The tactical environment requires precision. These terms are engineered to ensure maximum operational security for both the platform and its elite user base. Failure to adhere to these specifications may result in immediate revocation of clearance.</p>
+</div>
+</section>
+<section class="scroll-mt-32" id="usage">
+<h2 class="font-headline text-3xl font-black uppercase tracking-tight mb-8">02. Platform Usage</h2>
+<div class="bg-surface-container p-8 space-y-6 text-on-surface text-lg leading-relaxed">
+<p>Users are granted a limited, non-exclusive license to utilize the Força Brasil architectural stack for personal or organizational tactical planning. Prohibited actions include:</p>
+<ul class="space-y-4">
+<li class="flex gap-4 items-start">
+<span class="w-2 h-2 bg-primary mt-2.5 flex-shrink-0"></span>
+<span>Unauthorized decryption or reverse engineering of the tactical interface.</span>
+</li>
+<li class="flex gap-4 items-start">
+<span class="w-2 h-2 bg-primary mt-2.5 flex-shrink-0"></span>
+<span>Use of automated extraction tools (bots/scrapers) on product databases.</span>
+</li>
+<li class="flex gap-4 items-start">
+<span class="w-2 h-2 bg-primary mt-2.5 flex-shrink-0"></span>
+<span>Impersonation of high-clearance administrative personnel.</span>
+</li>
+</ul>
+</div>
+</section>
+<section class="scroll-mt-32" id="intellectual">
+<h2 class="font-headline text-3xl font-black uppercase tracking-tight mb-8">03. Intellectual Property</h2>
+<div class="space-y-6 text-on-surface text-lg leading-relaxed max-w-2xl">
+<p>All schematics, visual identity components, and technical specifications found on the Força Brasil platform are the sole property of the Tactical Architect Spec division. Intellectual property is protected under international military-grade copyright standards.</p>
+<p>Reproduction of the "Sharp-Edge" UI components or Space Grotesk implementation patterns without explicit written clearance is strictly forbidden.</p>
+</div>
+</section>
+<section class="scroll-mt-32" id="liability">
+<h2 class="font-headline text-3xl font-black uppercase tracking-tight mb-8">04. Liability Limits</h2>
+<div class="space-y-6 text-on-surface text-lg leading-relaxed max-w-2xl">
+<p>FORÇA BRASIL operates on an "AS-IS" deployment model. While we strive for 100% uptime and precision, we provide no warranties, expressed or implied, regarding the continuous availability of the tactical network during critical operations.</p>
+<p>In no event shall Força Brasil be held liable for tactical failures, logistical misalignments, or hardware malfunctions resulting from user negligence or non-standard deployment methods.</p>
+</div>
+</section>
+<!-- Tactical Divider -->
+<div class="h-12 w-12 bg-primary"></div>
+<section class="scroll-mt-32" id="privacy">
+<h2 class="font-headline text-3xl font-black uppercase tracking-tight mb-8">05. Privacy Policy</h2>
+<div class="space-y-6 text-on-surface text-lg leading-relaxed max-w-2xl">
+<p>Operational security (OPSEC) is our priority. Your data is encrypted using 256-bit standards and stored in hardened silos. We do not sell metadata to non-aligned third parties. For full telemetry details, consult our classified Privacy Addendum.</p>
+</div>
+</section>
+<section class="scroll-mt-32" id="termination">
+<h2 class="font-headline text-3xl font-black uppercase tracking-tight mb-8">06. Termination</h2>
+<div class="space-y-6 text-on-surface text-lg leading-relaxed max-w-2xl pb-24">
+<p>Força Brasil reserves the unilateral right to terminate access to any operative who violates these protocols. Termination is final and results in the immediate purging of session data and procurement history.</p>
+</div>
+</section>
+</article>
+</main>
+<!-- Footer -->
+<footer class="bg-[#a3b18a] dark:bg-[#3e4a36] full-width bottom-0 border-t-0 tonal-shift-boundary">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 gap-6 max-w-[1920px] mx-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-['Space_Grotesk'] text-lg font-black text-[#191c1d] uppercase">FORÇA BRASIL</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.3em] text-[#191c1d] opacity-60">© 2024 FORÇA BRASIL | TACTICAL ARCHITECT SPEC</span>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-[#191c1d] opacity-70 hover:opacity-100 hover:text-[#ba1a20] transition-all duration-200 hover:translate-x-1" href="#">Shopping Cart</a>
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-[#191c1d] opacity-70 hover:opacity-100 hover:text-[#ba1a20] transition-all duration-200 hover:translate-x-1" href="#">My Orders</a>
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-[#ba1a20] underline underline-offset-4" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-widest text-[#191c1d] opacity-70 hover:opacity-100 hover:text-[#ba1a20] transition-all duration-200 hover:translate-x-1" href="#">Login</a>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 bg-[#191c1d] flex items-center justify-center cursor-pointer hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-white text-sm">terminal</span>
+</div>
+<div class="w-8 h-8 bg-[#191c1d] flex items-center justify-center cursor-pointer hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-white text-sm">shield</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

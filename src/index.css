@@ -1,15 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  --color-militar: #3D4D36;
-  --color-escarlate: #B22222;
-  --color-superficie: #F8F9FA;
-  --font-sans: 'Inter', sans-serif;
+  /* Design System Vibrante — Extraído diretamente do logotipo oficial */
+  --color-cta:       #f36f1f;       /* Laranja Vibrante (Silhuetas e Pegadas) */
+  --color-cta-hover: #d35400;       /* Laranja Escuro */
+  --color-sage:      #4c9c24;       /* Verde Vibrante (Círculo Principal do Logo) */
+  --color-sage-dark: #3a7a1c;       /* Verde Escuro para Hover */
+  --color-sage-light:#64b638;       /* Verde Folha Claro */
+  --color-tactical:  #a4b08d;       /* Verde Tático Mudo (Referência imagem) */
+  --color-tactical-muted: #cbd5c0;  /* Verde Tático Suave */
+  --color-cream:     #f4f8f2;       /* Off-white esverdeado muito leve */
+  --color-ink:       #0A2109;       /* Verde quase preto para textos */
+  --color-muted:     #4d5d4d;       /* Cinza esverdeado */
+  --color-border:    #d0d8ce;       /* Borda sutil */
+  --color-white:     #ffffff;
+
+  /* Mantendo legados para compatibilidade */
+  --color-militar:   #4c9c24;
+  --color-escarlate: #f36f1f;
+  --color-superficie:#f4f8f2;
+
+  --font-heading: 'Bebas Neue', sans-serif;
+  --font-sans:    'Space Grotesk', sans-serif;
+  --font-script:  'Caveat', cursive;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
-  background-color: var(--color-superficie);
-  color: #1a1f18;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+
+@keyframes tactical-drop {
+  0% { transform: translateY(-50px) rotate(-10deg); opacity: 0; }
+  100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+}
+
+@keyframes tactical-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.ani-drop {
+  animation: tactical-drop 1.5s ease-out forwards;
+}
+
+.ani-float {
+  animation: tactical-float 4s ease-in-out infinite;
 }

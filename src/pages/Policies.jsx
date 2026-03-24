@@ -8,16 +8,18 @@ const TABS = [
   { id: 'devolucoes', label: 'Trocas e Devoluções', icon: RefreshCw },
 ];
 
-const Policies = () => {
+const Policies = ({ activeTab: initialTab }) => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState('termos');
+  const [activeTab, setActiveTab] = useState(initialTab || 'termos');
 
   useEffect(() => {
     const tab = searchParams.get('tab');
     if (tab && TABS.find(t => t.id === tab)) {
       setActiveTab(tab);
+    } else if (initialTab) {
+      setActiveTab(initialTab);
     }
-  }, [searchParams]);
+  }, [searchParams, initialTab]);
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
@@ -77,10 +79,9 @@ const Policies = () => {
 
               <PolicySection title="2. Produtos e Comercialização">
                 <p>
-                  A Força Brasil comercializa equipamentos táticos, de camping e artigos militares. Alguns
-                  produtos são classificados como <strong>Produtos Controlados pelo Exército (PCE)</strong>,
-                  cuja aquisição está condicionada à apresentação de documentação habilitante (CR, funcional,
-                  comprovante de maioridade, etc.).
+                  A Força Brasil comercializa equipamentos de alta performance, camping e itens especializados. Alguns
+                  produtos seguem normas específicas de aquisição, cuja conclusão está condicionada à apresentação de documentos
+                  exigidos por lei (comprovante de maioridade, etc.).
                 </p>
                 <p className="mt-3">
                   <strong>A Força Brasil reserva-se o direito de cancelar qualquer pedido</strong> cujo comprador
@@ -150,7 +151,7 @@ const Policies = () => {
               <PolicySection title="2. Como usamos seus dados?">
                 <p>
                   Seus dados são utilizados exclusivamente para: processamento de pedidos; comunicação sobre
-                  status de envio; validação de documentos para produtos PCE; cumprimento de obrigações legais.
+                  status de envio; validação de documentos obrigatórios; cumprimento de obrigações legais.
                 </p>
                 <p className="mt-3">
                   <strong>Não vendemos, alugamos ou compartilhamos seus dados pessoais</strong> com terceiros
@@ -254,8 +255,8 @@ const Policies = () => {
                   {[
                     'Produtos com sinais de uso, lavagem ou alteração',
                     'Produtos sob medida ou personalizados',
-                    'Itens de higiene abertos (meias, palmilhas)',
-                    'Produtos controlados (PCE) — sujeitos a análise caso a caso',
+                    'Itens de higienização abertos (meias, palmilhas)',
+                    'Produtos de uso restrito — sujeitos a análise de devolução',
                   ].map((item, i) => (
                     <li key={i} className="flex gap-2 items-start text-gray-600">
                       <span className="text-escarlate font-black mt-0.5">✕</span>

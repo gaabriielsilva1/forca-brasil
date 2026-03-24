@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#191c1d",
+              "background": "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#ffb3ac",
+              "surface-container-low": "#f3f4f5",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#141f05",
+              "surface-container": "#edeeef",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "on-surface": "#191c1d",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#e1e3e4",
+              "surface-bright": "#f8f9fa",
+              "surface": "#f8f9fa",
+              "on-secondary-fixed": "#062015",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary-container": "#384425",
+              "secondary-fixed": "#ccead8",
+              "inverse-on-surface": "#f0f1f2",
+              "primary": "#ba1a20",
+              "tertiary": "#566342",
+              "on-primary-container": "#86000d",
+              "outline-variant": "#c6c8bb",
+              "primary-container": "#ff8a81",
+              "on-surface-variant": "#45483f",
+              "on-primary-fixed": "#410003",
+              "primary-fixed": "#ffdad6",
+              "tertiary-container": "#a3b18a",
+              "on-tertiary-fixed-variant": "#3f4b2c",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "secondary-container": "#ccead8",
+              "error": "#ba1a1a",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed-dim": "#b0cdbc",
+              "error-container": "#ffdad6",
+              "outline": "#76786e",
+              "tertiary-fixed-dim": "#becca3",
+              "secondary": "#4a6456",
+              "on-secondary-fixed-variant": "#324c3f",
+              "surface-tint": "#ba1a20",
+              "on-secondary-container": "#4f6a5c",
+              "tertiary-fixed": "#dae8be",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-primary-fixed-variant": "#930010",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .sharp-shadow { box-shadow: 4px 4px 0px 0px rgba(25, 28, 29, 0.1); }
+      .btn-tactical-hover:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0px 0px rgba(25, 28, 29, 0.1); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-[#f8f9fa] dark:bg-[#191c1d]">
+<div class="flex justify-between items-center px-6 py-4 max-w-[1920px] mx-auto">
+<div class="text-2xl font-black text-[#191c1d] dark:text-[#f8f9fa] tracking-tighter font-headline uppercase">
+                FORÇA BRASIL
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-headline font-bold tracking-tight uppercase text-xs text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20]" href="#">EQUIPMENT</a>
+<a class="font-headline font-bold tracking-tight uppercase text-xs text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20]" href="#">APPAREL</a>
+<a class="font-headline font-bold tracking-tight uppercase text-xs text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20]" href="#">ACCESSORIES</a>
+<a class="font-headline font-bold tracking-tight uppercase text-xs text-[#191c1d] dark:text-[#f8f9fa] hover:text-[#ba1a20]" href="#">SUPPORT</a>
+</div>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-xl cursor-pointer">shopping_cart</span>
+<span class="material-symbols-outlined text-xl cursor-pointer">person</span>
+</div>
+</div>
+<div class="bg-[#a3b18a] dark:bg-[#3a4d39] h-[4px]"></div>
+</nav>
+<!-- Main Content Area -->
+<main class="mt-24 mb-16 px-6 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Checkout Steps & Forms (Left Column) -->
+<div class="lg:col-span-8 space-y-12">
+<!-- Progress Header -->
+<header class="space-y-6">
+<h1 class="font-headline text-4xl font-black tracking-tight uppercase italic">Checkout Protocol</h1>
+<!-- 3-Step Progress Bar -->
+<div class="flex items-center w-full gap-2">
+<div class="flex-1 space-y-2">
+<div class="h-1 bg-primary"></div>
+<span class="font-headline text-[10px] font-bold tracking-widest uppercase text-primary">01 Shipping</span>
+</div>
+<div class="flex-1 space-y-2">
+<div class="h-1 bg-primary"></div>
+<span class="font-headline text-[10px] font-bold tracking-widest uppercase text-primary">02 Payment</span>
+</div>
+<div class="flex-1 space-y-2">
+<div class="h-1 bg-tertiary-container"></div>
+<span class="font-headline text-[10px] font-bold tracking-widest uppercase opacity-50">03 Review</span>
+</div>
+</div>
+</header>
+<!-- Section 1: Shipping Address -->
+<section class="bg-surface-container-low p-8 border-l-4 border-tertiary-container">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-tertiary">local_shipping</span>
+<h2 class="font-headline font-bold text-xl uppercase tracking-wider">Shipping Destination</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="md:col-span-2 flex flex-col space-y-1">
+<label class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Full Name</label>
+<input class="bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-mono text-sm uppercase" type="text" value="SGT. ALEXANDRE SILVA"/>
+</div>
+<div class="md:col-span-2 flex flex-col space-y-1">
+<label class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Delivery Address</label>
+<input class="bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-mono text-sm uppercase" placeholder="AVENIDA PAULISTA, 1000 - APTO 42" type="text"/>
+</div>
+<div class="flex flex-col space-y-1">
+<label class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">City</label>
+<input class="bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-mono text-sm uppercase" placeholder="SÃO PAULO" type="text"/>
+</div>
+<div class="flex flex-col space-y-1">
+<label class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Postal Code</label>
+<input class="bg-surface border-none focus:ring-1 focus:ring-tertiary py-3 px-4 font-mono text-sm uppercase" placeholder="01310-100" type="text"/>
+</div>
+</div>
+<!-- Shipping Methods -->
+<div class="mt-10 space-y-4">
+<h3 class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Logistics Provider</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="relative flex items-center p-4 bg-surface-container-highest cursor-pointer border-2 border-transparent transition-all hover:border-tertiary-container">
+<input checked="" class="hidden peer" name="shipping" type="radio"/>
+<div class="peer-checked:bg-primary w-2 h-2 absolute top-2 right-2"></div>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-sm uppercase">Standard Deployment</span>
+<span class="text-xs opacity-70">5-7 Business Days</span>
+</div>
+<span class="ml-auto font-headline font-bold text-tertiary">FREE</span>
+</label>
+<label class="relative flex items-center p-4 bg-surface border-2 border-tertiary cursor-pointer transition-all">
+<input class="hidden peer" name="shipping" type="radio"/>
+<div class="bg-primary w-2 h-2 absolute top-2 right-2"></div>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-sm uppercase">Rapid Response (Express)</span>
+<span class="text-xs opacity-70">1-2 Business Days</span>
+</div>
+<span class="ml-auto font-headline font-bold text-primary">R$ 45,00</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Section 2: Payment Method -->
+<section class="bg-surface-container-low p-8 border-l-4 border-primary">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+<h2 class="font-headline font-bold text-xl uppercase tracking-wider">Secure Payment Gateway</h2>
+</div>
+<div class="flex gap-4 mb-8 overflow-x-auto no-scrollbar">
+<button class="flex-shrink-0 px-6 py-3 bg-on-background text-surface font-headline font-bold text-xs uppercase tracking-widest">Credit Card</button>
+<button class="flex-shrink-0 px-6 py-3 bg-surface-container-highest font-headline font-bold text-xs uppercase tracking-widest opacity-60">Pix (Instant)</button>
+<button class="flex-shrink-0 px-6 py-3 bg-surface-container-highest font-headline font-bold text-xs uppercase tracking-widest opacity-60">Boleto Bancário</button>
+</div>
+<!-- Card Form -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="md:col-span-2 flex flex-col space-y-1">
+<label class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Cardholder Name</label>
+<input class="bg-surface border-none focus:ring-1 focus:ring-primary py-3 px-4 font-mono text-sm uppercase" placeholder="NAME AS PRINTED ON CARD" type="text"/>
+</div>
+<div class="md:col-span-2 flex flex-col space-y-1">
+<label class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Card Number</label>
+<div class="relative">
+<input class="w-full bg-surface border-none focus:ring-1 focus:ring-primary py-3 px-4 font-mono text-sm uppercase" placeholder="**** **** **** 4421" type="text"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined opacity-40">credit_card</span>
+</div>
+</div>
+<div class="flex flex-col space-y-1">
+<label class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Expiry Date</label>
+<input class="bg-surface border-none focus:ring-1 focus:ring-primary py-3 px-4 font-mono text-sm uppercase" placeholder="MM/YY" type="text"/>
+</div>
+<div class="flex flex-col space-y-1">
+<label class="font-headline text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Security Code (CVV)</label>
+<input class="bg-surface border-none focus:ring-1 focus:ring-primary py-3 px-4 font-mono text-sm uppercase" placeholder="***" type="password"/>
+</div>
+</div>
+<div class="mt-8 flex items-start gap-3 p-4 bg-tertiary-container/10 border border-tertiary-container/30">
+<span class="material-symbols-outlined text-tertiary text-sm">verified_user</span>
+<p class="text-[10px] leading-tight text-on-surface-variant font-medium uppercase tracking-tight">Encryption protocol active. Your financial data is protected by military-grade 256-bit SSL security.</p>
+</div>
+</section>
+</div>
+<!-- Sidebar: Order Summary (Right Column) -->
+<aside class="lg:col-span-4 h-fit sticky top-28 space-y-6">
+<div class="bg-surface-container p-8 sharp-shadow">
+<h3 class="font-headline font-black text-xl uppercase tracking-tighter mb-6 border-b border-on-background/10 pb-4">Manifest Summary</h3>
+<!-- Items -->
+<div class="space-y-6 mb-8">
+<div class="flex gap-4">
+<div class="w-16 h-16 bg-surface-container-highest flex-shrink-0">
+<img alt="Tactical Vest" class="w-full h-full object-cover grayscale" data-alt="Heavy duty tactical combat vest black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsXe4FSdBacldkEy3nfA9_E9-4arvEiYum6UiU4GecS8IuetnTUNdf1zxfNFfem3Tm32cwHwHevTzzTR0MeRVrkxakVKSano6Rj6pwh8u5_8qZsFlEzHXwidBZ8BS-LrBp2uG2DZCccmOw1p9kkV1xDXQlIprg3jtd24GjIGqlH8-IwX5s2ZxBCocMeBGZzxKe_hUD_EdfNG0k5QcEEs_jE8imIfP9h5KzjNOcbnvu19cswuvfsNfctHHLFw_im9wbE6gp1__R2D4"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<span class="font-headline font-bold text-[10px] uppercase tracking-widest">Ares-01 Plate Carrier</span>
+<span class="font-mono text-xs opacity-60">QTY: 01</span>
+<span class="font-headline font-bold text-sm">R$ 1.250,00</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-16 h-16 bg-surface-container-highest flex-shrink-0">
+<img alt="Tactical Boots" class="w-full h-full object-cover grayscale" data-alt="Rugged military style tactical combat boots" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYpSj75uoB-VIc29kpoYRo6o-RpTtyDTDeDP39IOLYmROFyenExI_p6RXIOlBAPQUz0Qhs12yqVg6TkHVIy-V8slqzmKnJZVkHv0H6McDDbotH91ZYiEShTGa0pGmaBy_wtCvEToA0054sKZ0NlEKbCNiVuCkx3feJHjzgB76s9th_4HYVdhrLjnYolQQ3fbte5vLMRG3utdpN24M3PGmWlqaK3csuO2uFpupBV-sMIeX5yUWtg9rHNN7fzKnrsE855BEX-gVNDWQ"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<span class="font-headline font-bold text-[10px] uppercase tracking-widest">Stryker Combat Boots</span>
+<span class="font-mono text-xs opacity-60">QTY: 01</span>
+<span class="font-headline font-bold text-sm">R$ 840,00</span>
+</div>
+</div>
+</div>
+<!-- Totals -->
+<div class="space-y-3 border-t border-on-background/10 pt-6 font-headline font-bold text-xs uppercase tracking-widest">
+<div class="flex justify-between">
+<span class="opacity-60">Subtotal</span>
+<span>R$ 2.090,00</span>
+</div>
+<div class="flex justify-between">
+<span class="opacity-60">Logistics (Express)</span>
+<span>R$ 45,00</span>
+</div>
+<div class="flex justify-between">
+<span class="opacity-60">Taxation</span>
+<span>R$ 180,50</span>
+</div>
+<div class="flex justify-between text-lg text-primary pt-4 font-black">
+<span>Grand Total</span>
+<span>R$ 2.315,50</span>
+</div>
+</div>
+<button class="w-full mt-8 bg-gradient-to-br from-primary to-on-primary-container text-white py-5 font-headline font-black text-sm uppercase tracking-[0.2em] btn-tactical-hover transition-all active:scale-95">
+                    Execute Purchase
+                </button>
+</div>
+<!-- Guarantee Badges -->
+<div class="grid grid-cols-3 gap-2">
+<div class="flex flex-col items-center justify-center p-3 bg-surface-container-low text-center opacity-70">
+<span class="material-symbols-outlined text-lg mb-1">security</span>
+<span class="text-[8px] font-bold uppercase">Safe</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 bg-surface-container-low text-center opacity-70">
+<span class="material-symbols-outlined text-lg mb-1">local_shipping</span>
+<span class="text-[8px] font-bold uppercase">Tracked</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 bg-surface-container-low text-center opacity-70">
+<span class="material-symbols-outlined text-lg mb-1">published_with_changes</span>
+<span class="text-[8px] font-bold uppercase">Return</span>
+</div>
+</div>
+</aside>
+</main>
+<!-- Success Modal Overlay (Hidden by Default, can be toggled in real scenario) -->
+<!-- Removed 'hidden' class to demonstrate requested component -->
+<div class="fixed inset-0 z-[100] bg-on-background/80 flex items-center justify-center p-6 backdrop-blur-sm">
+<div class="bg-surface w-full max-w-xl p-1 px-1 bg-gradient-to-br from-primary to-on-primary-container">
+<div class="bg-surface p-10 flex flex-col items-center text-center">
+<div class="w-20 h-20 bg-tertiary-container flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline font-black text-4xl uppercase tracking-tighter mb-4 italic">Mission Accomplished</h2>
+<p class="font-headline font-bold text-[10px] uppercase tracking-widest text-on-surface-variant mb-10 max-w-xs mx-auto">Your order has been authorized and dispatched to the fulfillment sector.</p>
+<div class="w-full grid grid-cols-2 gap-px bg-surface-container-highest mb-10 text-left">
+<div class="bg-surface p-4">
+<span class="block text-[10px] font-bold uppercase opacity-50 mb-1">Order Identifier</span>
+<span class="font-mono text-sm font-bold">BR-8829-XQ</span>
+</div>
+<div class="bg-surface p-4">
+<span class="block text-[10px] font-bold uppercase opacity-50 mb-1">Estimated Arrival</span>
+<span class="font-mono text-sm font-bold">OCT 24, 2024</span>
+</div>
+</div>
+<div class="flex flex-col w-full gap-3">
+<button class="w-full bg-on-background text-surface py-4 font-headline font-bold text-xs uppercase tracking-widest btn-tactical-hover">Track Operational Status</button>
+<button class="w-full border-2 border-on-background/10 py-4 font-headline font-bold text-xs uppercase tracking-widest hover:bg-surface-container transition-colors">Return to Armory</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="w-full mt-auto bg-[#a3b18a] dark:bg-[#3a4d39] text-[#191c1d]">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-12 py-16 w-full border-t border-[#191c1d]/10">
+<div class="space-y-4">
+<div class="font-['Space_Grotesk'] font-black text-xl">FORÇA BRASIL</div>
+<p class="font-['Inter'] text-sm tracking-normal opacity-80">Equipping the elite since 2012. Built for durability, designed for precision.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold uppercase text-xs tracking-widest">Operations</h4>
+<ul class="space-y-2 font-['Inter'] text-sm tracking-normal">
+<li><a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Tech Support</a></li>
+<li><a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Shipping Policy</a></li>
+<li><a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Returns</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold uppercase text-xs tracking-widest">Legal</h4>
+<ul class="space-y-2 font-['Inter'] text-sm tracking-normal">
+<li><a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">Privacy Protocol</a></li>
+<li><a class="opacity-80 hover:text-[#ba1a20] transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold uppercase text-xs tracking-widest">Connect</h4>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-[#ba1a20]">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#ba1a20]">rss_feed</span>
+</div>
+<div class="pt-4 font-['Inter'] text-[10px] uppercase font-bold opacity-60">© 2024 FORÇA BRASIL | TACTICAL ARCHITECT SPEC</div>
+</div>
+</div>
+</footer>
+</body></html>

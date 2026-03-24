@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useShop } from '../context/ShopContext';
-import { mockData } from '../data/mockData';
 import { ShoppingCart, ChevronRight, Truck, ShieldCheck, ArrowLeft, Plus, Minus, AlertTriangle } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 
 const ProductDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { adicionarAoCarrinho } = useShop();
+  const { products, loading: contextLoading, adicionarAoCarrinho } = useShop();
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState('');
   const [showSizeGuide, setShowSizeGuide] = useState(false);
@@ -17,7 +16,7 @@ const ProductDetail = () => {
   const [calculating, setCalculating] = useState(false);
   const [sizeError, setSizeError] = useState(false);
 
-  const product = mockData.find(p => p.id === parseInt(id));
+  const product = products.find(p => String(p.id) === String(id));
 
   const maskCEP = (value) => {
     return value
@@ -43,6 +42,15 @@ const ProductDetail = () => {
       setCalculating(false);
     }, 1000);
   };
+
+  if (contextLoading) {
+    return (
+      <div className="flex-1 flex flex-col items-center justify-center p-20 text-center bg-[var(--color-cream)]">
+        <div className="w-12 h-12 border-4 border-[var(--color-cta)] border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted)]">Acessando Banco de Dados Operacional...</p>
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -86,14 +94,14 @@ const ProductDetail = () => {
   };
 
   return (
-    <div className="bg-white flex-1 relative">
+    <div className="bg-[var(--color-cream)] flex-1 relative">
       {/* Size Guide Modal */}
       {showSizeGuide && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white w-full max-w-2xl rounded-none shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="bg-militar p-4 flex justify-between items-center">
-              <h2 className="text-white font-black uppercase tracking-widest text-sm">Guia de Medidas - Força Brasil</h2>
-              <button onClick={() => setShowSizeGuide(false)} className="text-white hover:rotate-90 transition-transform">
+          <div className="bg-white w-full max-w-2xl rounded-none shadow-2xl overflow-hidden">
+            <div className="bg-[var(--color-ink)] p-4 flex justify-between items-center">
+              <h2 className="text-white font-bold uppercase tracking-widest text-xs">Guia de Medidas — Força Brasil</h2>
+              <button onClick={() => setShowSizeGuide(false)} className="text-white hover:text-[var(--color-cta)] transition-colors">
                 <Plus size={24} className="rotate-45" />
               </button>
             </div>
@@ -170,226 +178,222 @@ const ProductDetail = () => {
       )}
 
       {/* Breadcrumbs */}
-      <div className="bg-superficie py-3 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-          <Link to="/" className="hover:text-militar">Home</Link>
-          <ChevronRight size={12} />
-          <Link to="/catalogo" className="hover:text-militar">Catálogo</Link>
-          <ChevronRight size={12} />
-          <Link to={`/catalogo?cat=${product.category}`} className="hover:text-militar">{product.category}</Link>
-          <ChevronRight size={12} />
-          <span className="text-gray-800">{product.name}</span>
+      <div className="bg-white border-b border-[var(--color-border)] py-3">
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+          <div className="flex items-center gap-2 text-[9px] font-bold text-[var(--color-muted)] uppercase tracking-widest">
+            <Link to="/" className="hover:text-[var(--color-ink)] transition-colors">Equipamento</Link>
+            <ChevronRight size={10} />
+            <Link to={`/catalogo?cat=${product.category}`} className="hover:text-[var(--color-ink)] transition-colors">{product.category}</Link>
+            <ChevronRight size={10} />
+            <span className="text-[var(--color-ink)]">{product.name}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className={`w-1.5 h-1.5 rounded-full ${product.stock > 0 ? 'bg-emerald-500' : 'bg-red-500'}`} />
+            <span className={`text-[9px] font-bold uppercase tracking-widest ${product.stock > 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+              {product.stock > 0 ? 'Em Estoque. Pronto para Envio' : 'Esgotado em nossa base principal'}
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8 md:py-16">
+      <div className="max-w-7xl mx-auto px-6 py-10 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
           
-          {/* Left: Product Image */}
-          <div className="relative group">
-            <div className="border border-gray-100 rounded-sm overflow-hidden bg-white aspect-square flex items-center justify-center p-8">
+          {/* Left: Product Image Grid */}
+          <div>
+            <div className="bg-white border border-[var(--color-border)] aspect-square overflow-hidden flex items-center justify-center p-8 group">
               <img 
                 src={product.image} 
                 alt={product.name} 
                 className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
               />
             </div>
-            <div className="absolute top-6 left-6 bg-escarlate text-white font-black px-4 py-2 text-xs uppercase tracking-widest shadow-lg">
-              Qualidade Força Brasil
-            </div>
+            <p className="text-[8px] font-bold uppercase tracking-widest text-[var(--color-muted)] mt-2 text-center">Vista Frontal_01</p>
           </div>
 
           {/* Right: Product Info */}
           <div className="flex flex-col">
-            <span className="text-militar font-black text-xs uppercase tracking-[0.2em] mb-4">
-              {product.category} {product.subCategory && `| ${product.subCategory}`}
+            <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--color-muted)] mb-3">
+              Série Elite Performance
             </span>
-            <h1 className="text-4xl md:text-5xl font-black text-gray-900 uppercase tracking-tighter mb-6 leading-none">
-              {product.name}
+            <h1 className="text-5xl md:text-6xl text-[var(--color-ink)] leading-none mb-4">
+              {product.name.toUpperCase()}
             </h1>
             
-            <div className="flex items-center gap-4 mb-8 border-b border-gray-100 pb-8">
-              <span className="text-gray-400 line-through text-lg font-bold">R$ {(product.price * 1.2).toFixed(2)}</span>
-              <span className="text-4xl font-black text-escarlate">R$ {product.price.toFixed(2)}</span>
+            <div className="flex items-baseline gap-4 mb-2">
+              <span className="font-heading text-4xl text-[var(--color-ink)]">R$ {product.price.toFixed(2).replace('.', ',')}</span>
+              <span className="text-[var(--color-muted)] line-through text-lg font-medium">R$ {(product.price * 1.3).toFixed(2).replace('.', ',')}</span>
             </div>
-
-            <p className="text-gray-600 font-medium leading-relaxed mb-8 text-lg border-l-4 border-militar pl-6">
-              {product.description}
+            <p className="text-[10px] font-medium text-[var(--color-muted)] mb-6">
+              ou 12x de R$ {(product.price / 12).toFixed(2).replace('.', ',')} sem juros
             </p>
+
+            {/* PCE Warning */}
+            {product.isControlled && (
+              <div className="mb-6 bg-amber-50 border-l-4 border-amber-500 p-4 flex gap-3 items-start">
+                <AlertTriangle className="text-amber-500 shrink-0" size={16} />
+                <div>
+                  <h4 className="text-amber-800 font-bold text-[9px] uppercase tracking-widest mb-1">Produto Controlado (PCE)</h4>
+                  <p className="text-amber-700 text-[9px] font-medium leading-relaxed">
+                    A venda deste item exige comprovação de maioridade ou documentação técnica (CR/Funcional). A Força Brasil entrará em contato após a compra para validação.
+                  </p>
+                </div>
+              </div>
+            )}
 
             {/* Size Selector */}
             {product.sizes && (
-              <div className="mb-10">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="text-[10px] font-black uppercase tracking-widest text-gray-900">Selecione o Tamanho</h3>
+              <div className="mb-6">
+                <div className="flex justify-between items-center mb-3">
+                  <label className="text-[9px] font-bold uppercase tracking-widest text-[var(--color-muted)]">Tabela_de_Medidas (USA)</label>
                   <button 
                     onClick={() => setShowSizeGuide(true)}
-                    className="text-[10px] text-gray-400 font-bold uppercase cursor-pointer hover:text-escarlate underline"
+                    className="text-[9px] text-[var(--color-cta)] font-bold uppercase tracking-widest hover:underline"
                   >
                     Guia de Medidas
                   </button>
                 </div>
-                <div className={`flex flex-wrap gap-2 p-2 transition-all ${sizeError ? 'bg-red-50 ring-2 ring-escarlate' : ''}`}>
+                <div className={`flex flex-wrap gap-2 ${sizeError ? 'ring-1 ring-[var(--color-cta)] p-2' : ''}`}>
                   {product.sizes.map(size => (
                     <button
                       key={size}
-                      onClick={() => {
-                        setSelectedSize(size);
-                        setSizeError(false);
-                      }}
-                      className={`min-w-[50px] h-12 flex items-center justify-center border-2 font-black transition-all text-xs tracking-widest
+                      onClick={() => { setSelectedSize(size); setSizeError(false); }}
+                      className={`min-w-[56px] h-12 border font-bold text-sm tracking-widest transition-all
                         ${selectedSize === size 
-                          ? 'border-escarlate bg-escarlate text-white' 
-                          : 'border-gray-100 bg-white text-gray-900 hover:border-militar'}`}
+                          ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-white' 
+                          : 'border-[var(--color-border)] text-[var(--color-ink)] hover:border-[var(--color-ink)]'}`}
                     >
                       {size}
                     </button>
                   ))}
                 </div>
                 {sizeError && (
-                  <p className="text-[10px] font-black text-escarlate mt-2 uppercase animate-pulse">
-                    Campo obrigatório para este equipamento
+                  <p className="text-[9px] font-bold text-[var(--color-cta)] mt-2 uppercase tracking-widest">
+                    ⚠ Selecione um tamanho
                   </p>
                 )}
               </div>
             )}
 
-            <div className="flex flex-col gap-6 mb-8">
-              {product.isControlled && (
-                <div className="mb-4 bg-amber-50 border-l-4 border-amber-500 p-4 flex gap-4 items-start">
-                  <AlertTriangle className="text-amber-500 shrink-0" size={24} />
-                  <div>
-                    <h4 className="text-amber-800 font-black text-xs uppercase tracking-widest mb-1">Produto Controlado (PCE)</h4>
-                    <p className="text-amber-700 text-[10px] font-bold uppercase leading-tight">
-                      A venda deste item exige comprovação de maioridade ou documentação técnica (CR/Funcional). 
-                      A Força Brasil entrará em contato após a compra para validação.
-                    </p>
-                  </div>
-                </div>
-              )}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6">
-                <div className="flex items-center border-2 border-gray-100 rounded-none h-14 justify-between sm:justify-start">
-                  <button 
-                    onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                    className="w-12 h-full flex items-center justify-center hover:bg-gray-50 transition-colors"
-                    aria-label="Diminuir quantidade"
-                    title="Diminuir quantidade"
-                  >
-                    <Minus size={16} />
-                  </button>
-                  <span className="w-12 h-full flex items-center justify-center font-black text-lg border-x-2 border-gray-100">
-                    {quantity}
-                  </span>
-                  <button 
-                    onClick={() => setQuantity(q => q + 1)}
-                    className="w-12 h-full flex items-center justify-center hover:bg-gray-50 transition-colors"
-                    aria-label="Aumentar quantidade"
-                    title="Aumentar quantidade"
-                  >
-                    <Plus size={16} />
-                  </button>
-                </div>
-                
-                <button 
-                  onClick={handleAddToCart}
-                  className="flex-1 h-14 bg-escarlate text-white font-black uppercase tracking-widest hover:bg-black transition-all flex items-center justify-center gap-3 shadow-xl hover:shadow-2xl translate-y-0 hover:-translate-y-1"
-                >
-                  <ShoppingCart size={20} />
-                  Adicionar ao carrinho
+            {/* Quantity + Add to Cart */}
+            <div className="flex flex-col gap-3 mb-8">
+              <div className="flex items-center border border-[var(--color-border)] w-fit">
+                <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="w-10 h-12 flex items-center justify-center hover:bg-[var(--color-cream)] transition-colors">
+                  <Minus size={14} />
                 </button>
+                <span className="w-10 h-12 flex items-center justify-center font-bold text-sm border-x border-[var(--color-border)]">{quantity}</span>
+                <button onClick={() => setQuantity(q => q + 1)} className="w-10 h-12 flex items-center justify-center hover:bg-[var(--color-cream)] transition-colors">
+                  <Plus size={14} />
+                </button>
+              </div>
+
+              <button 
+                onClick={handleAddToCart}
+                disabled={product.stock <= 0}
+                className={`w-full h-14 font-bold uppercase tracking-widest text-sm transition-colors flex items-center justify-center gap-3
+                  ${product.stock > 0 
+                    ? 'bg-[var(--color-cta)] text-white hover:bg-[var(--color-cta-hover)]' 
+                    : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
+              >
+                {product.stock > 0 ? (
+                  <>
+                    <ShoppingCart size={18} />
+                    Adicionar ao Carrinho
+                  </>
+                ) : (
+                  'PRODUTO ESGOTADO'
+                )}
+              </button>
+              <button className="w-full h-12 border border-[var(--color-ink)] text-[var(--color-ink)] font-bold uppercase tracking-widest text-[11px] hover:bg-[var(--color-ink)] hover:text-white transition-colors">
+                Reservar em Loja Física
+              </button>
+            </div>
+
+            {/* Tech Specs */}
+            <div className="border-t border-[var(--color-border)] pt-6">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="flex gap-1">
+                  {[...Array(4)].map((_,i) => <div key={i} className="w-1 h-3 bg-[var(--color-ink)]" />)}
+                </div>
+                <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--color-muted)]">Especificações Técnicas</span>
+              </div>
+              <div className="space-y-2">
+                {product.specs && typeof product.specs === 'object' ? (
+                  Object.entries(product.specs).map(([label, value]) => (
+                    <div key={label} className="flex items-center justify-between py-2 border-b border-[var(--color-border)]">
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--color-muted)]">{label.replace(/_/g, ' ')}</span>
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--color-ink)]">
+                        {Array.isArray(value) ? value.join(', ') : String(value)}
+                      </span>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-[9px] text-[var(--color-muted)] italic">Especificações não disponíveis para este item.</p>
+                )}
               </div>
             </div>
 
             {/* Shipping Calculator */}
-            <div className="mb-10 bg-superficie p-6 border border-gray-100 mx-0">
-              <div className="flex items-center gap-2 mb-4">
-                <Truck size={18} className="text-militar" />
-                <h3 className="text-[10px] font-black uppercase tracking-widest text-gray-900">Calcular Frete</h3>
+            <div className="mt-6 bg-white border border-[var(--color-border)] p-5">
+              <div className="flex items-center gap-2 mb-3">
+                <Truck size={14} className="text-[var(--color-sage)]" />
+                <h3 className="text-[9px] font-bold uppercase tracking-widest text-[var(--color-ink)]">Calcular Frete</h3>
               </div>
               <form onSubmit={calculateShipping} className="flex gap-2">
                 <input 
-                  type="text" 
-                  placeholder="00000-000" 
-                  value={cep}
-                  onChange={(e) => setCep(maskCEP(e.target.value))}
-                  className="flex-1 h-12 px-4 border-2 border-gray-100 outline-none focus:border-militar font-bold text-sm"
+                  type="text" placeholder="00000-000" value={cep}
+                  onChange={e => setCep(maskCEP(e.target.value))}
+                  className="flex-1 h-10 px-3 border border-[var(--color-border)] outline-none focus:border-[var(--color-ink)] text-sm font-medium transition-colors"
                 />
-                <button 
-                  type="submit"
-                  disabled={calculating || cep.length < 8}
-                  className="bg-black text-white px-6 h-12 font-black text-[10px] uppercase tracking-widest hover:bg-militar transition-colors disabled:bg-gray-300"
-                >
-                  {calculating ? 'Calculando...' : 'Calcular'}
+                <button type="submit" disabled={calculating || cep.length < 8}
+                  className="bg-[var(--color-ink)] text-white px-5 h-10 font-bold text-[9px] uppercase tracking-widest hover:bg-[var(--color-cta)] transition-colors disabled:bg-[var(--color-border)] disabled:cursor-not-allowed">
+                  {calculating ? '...' : 'Calcular'}
                 </button>
               </form>
-              
               {shippingResult && (
-                <div className="mt-4 animate-in fade-in slide-in-from-top-2 duration-300">
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200 last:border-none">
-                    <div className="flex flex-col">
-                      <span className="text-[10px] font-black uppercase text-gray-900">
-                        {shippingResult.isLocal ? 'Retirada em Loja (Criciúma)' : 'Envio Padrão'}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold text-gray-400">Prazo: {shippingResult.days}</span>
-                    </div>
-                    <span className="text-sm font-black text-militar">
-                      {shippingResult.isLocal ? 'GRÁTIS' : `R$ ${shippingResult.price.toFixed(2)}`}
-                    </span>
-                  </div>
+                <div className="mt-3 flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">
+                  <span className="text-[var(--color-muted)]">{shippingResult.isLocal ? 'Retirada em Loja' : 'Envio Padrão'} · {shippingResult.days}</span>
+                  <span className="text-[var(--color-ink)]">{shippingResult.isLocal ? 'GRÁTIS' : `R$ ${shippingResult.price.toFixed(2)}`}</span>
                 </div>
               )}
-            </div>
-
-            {/* Trust Badges */}
-            <div className="grid grid-cols-2 gap-4 border-t border-gray-100 pt-8">
-              <div className="flex items-center gap-3 text-gray-500">
-                <Truck className="text-militar" size={24} />
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase text-gray-900 mb-0.5">Envio</span>
-                  <span className="text-[10px] uppercase font-bold text-gray-400">Entrega rápida em todo o país</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 text-gray-500">
-                <ShieldCheck className="text-militar" size={24} />
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase text-gray-900 mb-0.5">Garantia Força Brasil</span>
-                  <span className="text-[10px] uppercase font-bold text-gray-400">100% Original e certificado</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
 
-        {/* Extended Description/Specs Placeholder */}
-        <div className="mt-24">
-          <div className="inline-block border-b-4 border-militar pb-2 mb-12">
-            <h2 className="text-2xl font-black text-gray-900 uppercase tracking-tighter">Especificações Técnicas</h2>
+        {/* Field Engineering Banner */}
+        <div className="mt-16 bg-[var(--color-sage-light)] p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-3xl md:text-4xl text-[var(--color-ink)] mb-4">
+              ENGENHARIA DE CAMPO:<br />CONSTRUÍDO PARA A MISSÃO.
+            </h2>
+            <p className="text-sm font-medium text-[var(--color-muted)] leading-relaxed">
+              Este equipamento foi desenvolvido sob os mais rigorosos padrões de qualidade operacional. Sua construção utiliza materiais de alta resistência projetados para suportar situações extremas.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-gray-600 font-medium">
-            <div>
-              <p className="mb-4">Este equipamento foi desenvolvido sob os mais rigorosos padrões de qualidade operacional. Sua construção utiliza materiais de alta resistência projetados para suportar situações extremas de uso tático e sobrevivência.</p>
-              <ul className="space-y-3">
-                <li className="flex gap-2">
-                  <span className="text-militar font-black">●</span>
-                  <span>Material: Nylon 600D de alta densidade</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-militar font-black">●</span>
-                  <span>Resistência: Testado em ambientes hostis</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-militar font-black">●</span>
-                  <span>Versatilidade: Ajuste multidirecional</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p className="mb-4">Instruções de Manutenção: Limpar apenas com pano úmido e sabão neutro. Não utilizar alvejantes. Secar à sombra em local ventilado para preservar a integridade das fibras e cores.</p>
-              <div className="bg-superficie p-6 border-l-4 border-escarlate">
-                <p className="text-sm italic">"Equipamento aprovado para operações em campo e uso tático profissional."</p>
-              </div>
-            </div>
+          <div>
+            <p className="text-sm font-medium text-[var(--color-muted)] leading-relaxed">
+              Equipado com sistemas de última geração, reduz o peso total sem comprometer a capacidade de carga. O interior acolchoado garante ventilação superior em operações prolongadas.
+            </p>
           </div>
+        </div>
+
+        {/* Newsletter */}
+        <div className="mt-6 border border-[var(--color-border)] bg-white p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 className="text-2xl text-[var(--color-ink)]">RELATÓRIOS DE CAMPO</h3>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted)] mt-1">
+              Assine para receber novos lançamentos e briefings técnicos.
+            </p>
+          </div>
+          <form className="flex gap-0 w-full max-w-sm" onSubmit={e => e.preventDefault()}>
+            <input
+              type="email" placeholder="Endereço_de_email"
+              className="flex-1 border border-[var(--color-border)] px-4 py-2.5 text-sm font-medium outline-none focus:border-[var(--color-ink)] transition-colors"
+            />
+            <button className="bg-[var(--color-ink)] text-white px-6 py-2.5 font-bold uppercase tracking-widest text-[10px] hover:bg-[var(--color-cta)] transition-colors shrink-0">
+              Cadastrar
+            </button>
+          </form>
         </div>
       </div>
     </div>
